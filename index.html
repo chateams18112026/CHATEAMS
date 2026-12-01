@@ -10,7 +10,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-  <meta name="theme-color" content="#2e8b57" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json?v=2.0.0" />
@@ -18,8 +18,52 @@
   <title>CHATEAMS — Groups, Broadcast &amp; Status</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
+    const MONO_SCALE = {
+      50: '#fafafa',
+      100: '#f4f4f4',
+      200: '#e5e5e5',
+      300: '#d4d4d4',
+      400: '#a3a3a3',
+      500: '#737373',
+      600: '#525252',
+      700: '#333333',
+      800: '#1f1f1f',
+      900: '#111111',
+      950: '#0a0a0a'
+    };
+    const BW_ACCENT = {
+      50: '#f7f7f7',
+      100: '#efefef',
+      200: '#e2e2e2',
+      300: '#d4d4d4',
+      400: '#a3a3a3',
+      500: '#262626',
+      600: '#111111',
+      700: '#000000',
+      800: '#1f1f1f',
+      900: '#141414',
+      950: '#181818'
+    };
     tailwind.config = {
-      darkMode: 'class'
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: MONO_SCALE,
+            gray: MONO_SCALE,
+            zinc: MONO_SCALE,
+            indigo: BW_ACCENT,
+            violet: BW_ACCENT,
+            purple: BW_ACCENT,
+            blue: BW_ACCENT,
+            sky: BW_ACCENT,
+            cyan: BW_ACCENT,
+            teal: BW_ACCENT,
+            emerald: BW_ACCENT,
+            amber: BW_ACCENT
+          }
+        }
+      }
     };
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -110,51 +154,134 @@
     .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.375rem); }
   
     :root {
-      --ch-accent: #2e8b57;
-      --ch-accent-hover: #247347;
-      --ch-accent-soft: rgba(46, 139, 87, 0.14);
+      --ch-accent: #111111;
+      --ch-accent-hover: #000000;
+      --ch-accent-soft: rgba(17, 17, 17, 0.08);
     }
-    /* Fresh Sage-Mint Botanical Chat Wallpaper & Soft Mint Outgoing Bubbles */
+    html.dark {
+      --ch-accent: #ffffff;
+      --ch-accent-hover: #e5e5e5;
+      --ch-accent-soft: rgba(255, 255, 255, 0.12);
+    }
+    /* Pure White & Black Exterior, Interior & Shell */
+    html, body {
+      background-color: #ffffff;
+      color: #111111;
+    }
+    @media (min-width: 768px) {
+      body { background-color: #f4f4f4 !important; }
+      html.dark body { background-color: #000000 !important; }
+    }
+    html.dark, html.dark body {
+      background-color: #000000;
+      color: #ffffff;
+    }
+    #app-shell, #auth-screen {
+      background-color: #ffffff !important;
+      border-color: #eaeaea !important;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    }
+    html.dark #app-shell, html.dark #auth-screen {
+      background-color: #0a0a0a !important;
+      border-color: #1f1f1f !important;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    /* Pure White & Black Minimal Chat Wallpaper */
     #messages {
-      background: linear-gradient(155deg, #dce7b8 0%, #a8cfa2 48%, #7db796 100%) !important;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%) !important;
     }
-    /* Dark Mode Palette matched to user's Midnight Slate reference */
     html.dark #messages {
-      background: linear-gradient(160deg, #0e1621 0%, #131d29 55%, #0e1621 100%) !important;
+      background: linear-gradient(180deg, #000000 0%, #0a0a0a 100%) !important;
     }
-    html.dark .ch-rich-header {
-      background: linear-gradient(135deg, #17212b 0%, #1e2c3a 100%) !important;
-      box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.45);
+    /* Composer Bar */
+    #chat-form {
+      background: #ffffff !important;
+      border-top-color: #ececec !important;
+    }
+    #chat-form > div.flex-1 {
+      background: #f4f4f4 !important;
+      border: 1px solid #e8e8e8;
     }
     html.dark #chat-form {
-      background: #17212b !important;
-      border-top-color: #22303e !important;
+      background: #0a0a0a !important;
+      border-top-color: #1f1f1f !important;
     }
     html.dark #chat-form > div.flex-1 {
-      background: #212e3b !important;
+      background: #171717 !important;
+      border: 1px solid #262626;
     }
+    /* High-Contrast Monochrome Bubbles */
     .msg-bubble-me {
-      background: #effdde !important;
+      background: #111111 !important;
       background-image: none !important;
-      color: #132a1c !important;
-      border: 1px solid #cbe9bb !important;
-      box-shadow: 0 1px 3px rgba(24, 62, 39, 0.08) !important;
+      color: #ffffff !important;
+      border: 1px solid #111111 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10) !important;
+    }
+    .msg-bubble-me *, .msg-bubble-me .msg-text {
+      color: #ffffff !important;
+    }
+    .msg-bubble-me .text-slate-400, .msg-bubble-me .text-slate-500 {
+      color: rgba(255, 255, 255, 0.68) !important;
     }
     html.dark .msg-bubble-me {
-      background: #2b82e0 !important;
-      color: #ffffff !important;
-      border: 1px solid #358eed !important;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+      background: #ffffff !important;
+      color: #0a0a0a !important;
+      border: 1px solid #ffffff !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+    }
+    html.dark .msg-bubble-me *, html.dark .msg-bubble-me .msg-text {
+      color: #0a0a0a !important;
+    }
+    html.dark .msg-bubble-me .text-slate-400, html.dark .msg-bubble-me .text-slate-500 {
+      color: rgba(10, 10, 10, 0.58) !important;
     }
     .msg-bubble-them {
       background: #ffffff !important;
-      color: #16261d !important;
-      border: 1px solid rgba(46, 139, 87, 0.14) !important;
+      color: #111111 !important;
+      border: 1px solid #e8e8e8 !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
     }
     html.dark .msg-bubble-them {
-      background: #1c2733 !important;
-      color: #f1f5f9 !important;
-      border: 1px solid #283747 !important;
+      background: #181818 !important;
+      color: #ffffff !important;
+      border: 1px solid #2a2a2a !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+    }
+    /* Inverted High-Contrast Primary Buttons in Dark Mode */
+    html.dark .ch-accent-bg {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
+    html.dark .ch-accent-bg:hover {
+      background-color: #e5e5e5 !important;
+    }
+    html.dark .bg-indigo-600, html.dark .bg-emerald-600 {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
+    html.dark .bg-indigo-600:hover, html.dark .bg-emerald-600:hover {
+      background-color: #e5e5e5 !important;
+    }
+    /* Floating Bottom Nav Pill (Editorial White & Black) */
+    #bottom-nav {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: #eaeaea !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.09) !important;
+    }
+    html.dark #bottom-nav {
+      background: rgba(18, 18, 18, 0.96) !important;
+      border-color: #262626 !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55) !important;
+    }
+    /* Clean Profile Hero Fade (matching reference screenshots) */
+    #contact-info-modal .profile-hero-bg,
+    #cinfo-header-banner {
+      background: linear-gradient(180deg, #ebe9e6 0%, #f7f6f5 55%, #ffffff 100%) !important;
+    }
+    html.dark #contact-info-modal .profile-hero-bg,
+    html.dark #cinfo-header-banner {
+      background: linear-gradient(180deg, #1f1f1f 0%, #121212 55%, #0a0a0a 100%) !important;
     }
     .ch-accent-bg { background-color: var(--ch-accent) !important; }
     .ch-accent-bg:hover { background-color: var(--ch-accent-hover) !important; }
@@ -225,20 +352,36 @@
   
     html, body { overflow-x: hidden; max-width: 100vw; }
     .ch-rich-header {
-      background: linear-gradient(135deg, var(--ch-accent) 0%, #4da970 55%, #68b684 100%) !important;
-      color: #ffffff !important;
-      border-bottom: none !important;
-      box-shadow: 0 4px 18px -4px rgba(46, 139, 87, 0.28);
+      background: #ffffff !important;
+      color: #111111 !important;
+      border-bottom: 1px solid #eeeeee !important;
+      box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.05);
     }
-    .ch-rich-header h2, .ch-rich-header p { color: #ffffff !important; }
-    .ch-rich-header p { opacity: 0.85; }
+    .ch-rich-header h2 { color: #111111 !important; }
+    .ch-rich-header p { color: #666666 !important; opacity: 1; }
     .ch-rich-header .hdr-icon-btn {
-      background: rgba(255, 255, 255, 0.16) !important;
-      color: #ffffff !important;
-      border-color: rgba(255, 255, 255, 0.22) !important;
+      background: #f3f3f3 !important;
+      color: #111111 !important;
+      border-color: #e6e6e6 !important;
     }
     .ch-rich-header .hdr-icon-btn:hover {
-      background: rgba(255, 255, 255, 0.28) !important;
+      background: #e8e8e8 !important;
+    }
+    html.dark .ch-rich-header {
+      background: #0a0a0a !important;
+      color: #ffffff !important;
+      border-bottom: 1px solid #1f1f1f !important;
+      box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.55);
+    }
+    html.dark .ch-rich-header h2 { color: #ffffff !important; }
+    html.dark .ch-rich-header p { color: #a3a3a3 !important; }
+    html.dark .ch-rich-header .hdr-icon-btn {
+      background: #1a1a1a !important;
+      color: #ffffff !important;
+      border-color: #2c2c2c !important;
+    }
+    html.dark .ch-rich-header .hdr-icon-btn:hover {
+      background: #262626 !important;
     }
     #settings-modal {
       width: 100%;
@@ -274,13 +417,30 @@
     }
   
     .ch-rich-header [data-hdr-btn="1"] {
-      background: rgba(255, 255, 255, 0.18) !important;
+      background: #f3f3f3 !important;
+      color: #111111 !important;
+      border-color: #e6e6e6 !important;
+    }
+    .ch-rich-header [data-hdr-btn="1"]:hover {
+      background: #e7e7e7 !important;
+    }
+    html.dark .ch-rich-header [data-hdr-btn="1"] {
+      background: #1a1a1a !important;
       color: #ffffff !important;
-      border-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: #2b2b2b !important;
+    }
+    html.dark .ch-rich-header [data-hdr-btn="1"]:hover {
+      background: #262626 !important;
     }
     .ch-rich-header #room-avatar {
-      background: rgba(255, 255, 255, 0.22) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: #111111 !important;
+      color: #ffffff !important;
+      border: 1.5px solid #e5e5e5;
+    }
+    html.dark .ch-rich-header #room-avatar {
+      background: #ffffff !important;
+      color: #0a0a0a !important;
+      border: 1.5px solid #2c2c2c;
     }
 
   
@@ -840,7 +1000,8 @@
             <div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">App Accent Color</p>
               <div class="flex items-center gap-2.5 flex-wrap">
-                <button type="button" data-accent="indigo" class="w-8 h-8 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Indigo"></button>
+                <button type="button" data-accent="mono" style="background:linear-gradient(135deg,#111111 50%,#ffffff 50%);border:1.5px solid #333333;" class="w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent cursor-pointer" title="White &amp; Black (Default)"></button>
+                <button type="button" data-accent="indigo" style="background:#4f46e5;" class="w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Indigo"></button>
                 <button type="button" data-accent="emerald" class="w-8 h-8 rounded-full bg-emerald-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="WhatsApp Green"></button>
                 <button type="button" data-accent="sky" class="w-8 h-8 rounded-full bg-sky-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Telegram Blue"></button>
                 <button type="button" data-accent="violet" class="w-8 h-8 rounded-full bg-violet-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Royal Violet"></button>
@@ -2661,14 +2822,17 @@
 
     // --- Theme ---
     function applyTheme() {
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (isNightMode) {
         document.documentElement.classList.add('dark');
         themeToggleBtn.textContent = '🌙';
         authThemeToggleBtn.textContent = '🌙 Night';
+        if (metaTheme) metaTheme.setAttribute('content', '#000000');
       } else {
         document.documentElement.classList.remove('dark');
         themeToggleBtn.textContent = '☀️';
         authThemeToggleBtn.textContent = '☀️ Day';
+        if (metaTheme) metaTheme.setAttribute('content', '#ffffff');
       }
     }
 
@@ -8964,6 +9128,7 @@
     // === CHATEAMS v2.1 Interface & Settings Controller ===
     (function initInterfaceAndFab() {
       const ACCENT_MAP = {
+        mono:    { c: '#111111', h: '#000000', s: 'rgba(17,17,17,0.08)' },
         indigo:  { c: '#4f46e5', h: '#4338ca', s: 'rgba(79,70,229,0.12)' },
         emerald: { c: '#2e8b57', h: '#247347', s: 'rgba(46,139,87,0.14)' },
         sky:     { c: '#0284c7', h: '#0369a1', s: 'rgba(2,132,199,0.12)' },
@@ -8973,13 +9138,14 @@
       };
 
       const defaultPrefs = {
-        accent: 'emerald',
+        accent: 'mono',
         listStyle: 'clean',
         defaultFilter: 'all',
         fontSize: 'md',
         bubbleStyle: 'pill',
         showNavLabels: true,
-        pillMigrated: true
+        pillMigrated: true,
+        bwThemeMigrated: true
       };
 
       try {
@@ -8989,9 +9155,9 @@
           window.uiPrefs.bubbleStyle = 'pill';
           window.uiPrefs.pillMigrated = true;
         }
-        if (!storedPrefs.sageThemeMigrated) {
-          window.uiPrefs.accent = 'emerald';
-          window.uiPrefs.sageThemeMigrated = true;
+        if (!storedPrefs.bwThemeMigrated) {
+          window.uiPrefs.accent = 'mono';
+          window.uiPrefs.bwThemeMigrated = true;
         }
       } catch {
         window.uiPrefs = Object.assign({}, defaultPrefs);
@@ -8999,8 +9165,8 @@
       window.activeChatFilter = window.uiPrefs.defaultFilter || 'all';
 
       function saveAndApplyUiPrefs() {
-        localStorage.setItem('chateams_ui_prefs', JSON.stringify(window.uiPrefs));
-        const acc = ACCENT_MAP[window.uiPrefs.accent] || ACCENT_MAP.indigo;
+        try { localStorage.setItem('chateams_ui_prefs', JSON.stringify(window.uiPrefs)); } catch {}
+        const acc = ACCENT_MAP[window.uiPrefs.accent] || ACCENT_MAP.mono;
         document.documentElement.style.setProperty('--ch-accent', acc.c);
         document.documentElement.style.setProperty('--ch-accent-hover', acc.h);
         document.documentElement.style.setProperty('--ch-accent-soft', acc.s);
@@ -9077,13 +9243,13 @@
 
       // Wire Interface Settings Controls
       document.getElementById('ui-theme-light-btn')?.addEventListener('click', () => {
-        isDarkMode = false;
-        localStorage.setItem('chateams_dark', 'false');
+        isNightMode = false;
+        try { localStorage.setItem('chateams_dark', 'false'); } catch {}
         if (typeof applyTheme === 'function') applyTheme();
       });
       document.getElementById('ui-theme-dark-btn')?.addEventListener('click', () => {
-        isDarkMode = true;
-        localStorage.setItem('chateams_dark', 'true');
+        isNightMode = true;
+        try { localStorage.setItem('chateams_dark', 'true'); } catch {}
         if (typeof applyTheme === 'function') applyTheme();
       });
       document.querySelectorAll('[data-accent]').forEach(btn => {

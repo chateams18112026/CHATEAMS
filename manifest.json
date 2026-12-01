@@ -2,13 +2,13 @@
   "id": "/chateams-v2.7",
   "name": "CHATEAMS",
   "short_name": "CHATEAMS",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "CHATEAMS \u2014 Cloud Messenger, Voice & Video Calls, Status & Takeaways.",
-  "start_url": "./index.html?v=2.8.0",
+  "start_url": "./index.html?v=2.9.0",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#4338ca",
-  "theme_color": "#4338ca",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icon-192.png?v=2.8.0",
