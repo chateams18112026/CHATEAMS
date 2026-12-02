@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2.8.0" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2.8.0" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3.0.1" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3.0.1" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#F6F3EC" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.json?v=2.0.0" />
-  <link rel="icon" href="./icon.svg?v=2.8.0" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.json?v=3.0.1" />
+  <link rel="icon" href="./icon.svg?v=3.0.1" type="image/svg+xml" />
   <title>CHATEAMS — Groups, Broadcast &amp; Status</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -154,126 +154,263 @@
     .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.375rem); }
   
     :root {
-      --ch-accent: #111111;
-      --ch-accent-hover: #000000;
-      --ch-accent-soft: rgba(17, 17, 17, 0.08);
+      --ch-accent: #C5E876;
+      --ch-accent-hover: #B4DC5D;
+      --ch-accent-soft: rgba(197, 232, 118, 0.24);
+      --ch-accent-ink: #16332B;
+      --ch-coral: #F47448;
+      --ch-coral-hover: #E56235;
+      --ch-peach-soft: #F7E3D7;
+      --ch-cream: #F6F3EC;
+      --ch-card: #FFFFFF;
     }
     html.dark {
-      --ch-accent: #ffffff;
-      --ch-accent-hover: #e5e5e5;
-      --ch-accent-soft: rgba(255, 255, 255, 0.12);
+      --ch-accent: #BCEB5E;
+      --ch-accent-hover: #A8DD42;
+      --ch-accent-soft: rgba(188, 235, 94, 0.16);
+      --ch-accent-ink: #0C1A14;
+      --ch-coral: #FF7A4D;
+      --ch-coral-hover: #F56436;
+      --ch-peach-soft: #2E211C;
+      --ch-cream: #0F1613;
+      --ch-card: #17221D;
     }
-    /* Pure White & Black Exterior, Interior & Shell */
+    /* Warm Cream + Matcha Lime + Coral Exterior, Interior & Shell */
     html, body {
-      background-color: #ffffff;
-      color: #111111;
+      background-color: #F6F3EC;
+      color: #16332B;
     }
     @media (min-width: 768px) {
-      body { background-color: #f4f4f4 !important; }
-      html.dark body { background-color: #000000 !important; }
+      body { background-color: #D2EA90 !important; }
+      html.dark body { background-color: #09100D !important; }
     }
     html.dark, html.dark body {
-      background-color: #000000;
-      color: #ffffff;
+      background-color: #0F1613;
+      color: #F4F2EB;
     }
     #app-shell, #auth-screen {
-      background-color: #ffffff !important;
-      border-color: #eaeaea !important;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      background-color: #F6F3EC !important;
+      border-color: #E6E0D4 !important;
+      box-shadow: 0 18px 48px rgba(22, 51, 43, 0.14);
     }
     html.dark #app-shell, html.dark #auth-screen {
-      background-color: #0a0a0a !important;
-      border-color: #1f1f1f !important;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+      background-color: #0F1613 !important;
+      border-color: #213029 !important;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.68);
     }
-    /* Pure White & Black Minimal Chat Wallpaper */
+    #app-shell > div, #chat-history-view, #calls-view, #status-view, #notes-view {
+      background-color: #F6F3EC !important;
+    }
+    html.dark #app-shell > div, html.dark #chat-history-view, html.dark #calls-view, html.dark #status-view, html.dark #notes-view {
+      background-color: #0F1613 !important;
+    }
+    /* Floating White Chat Cards on Warm Cream Canvas (inspired by Reference #3) */
+    #chat-history-view .tg-row-anim,
+    #chat-history-view > div > div[role="button"] {
+      background-color: #FFFFFF !important;
+      border: 1px solid #ECE7DC !important;
+      border-radius: 20px !important;
+      box-shadow: 0 4px 14px rgba(22, 51, 43, 0.045) !important;
+      margin-bottom: 8px !important;
+    }
+    html.dark #chat-history-view .tg-row-anim,
+    html.dark #chat-history-view > div > div[role="button"] {
+      background-color: #17221D !important;
+      border: 1px solid #24342C !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34) !important;
+    }
+    /* Warm Cream Chat Canvas (allows custom room wallpapers) */
     #messages {
-      background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%) !important;
+      background-color: #F6F3EC;
+      background-image: linear-gradient(180deg, #F6F3EC 0%, #F2EEE4 100%);
     }
     html.dark #messages {
-      background: linear-gradient(180deg, #000000 0%, #0a0a0a 100%) !important;
+      background-color: #0F1613;
+      background-image: linear-gradient(180deg, #0F1613 0%, #121B17 100%);
     }
-    /* Composer Bar */
+    /* Reference #1 Inspired Composer Bar (Peach Attach · White Input · Matcha Send) */
     #chat-form {
-      background: #ffffff !important;
-      border-top-color: #ececec !important;
+      background: #FFFFFF !important;
+      border-top-color: #EAE5DA !important;
+      padding: 10px 12px !important;
     }
     #chat-form > div.flex-1 {
-      background: #f4f4f4 !important;
-      border: 1px solid #e8e8e8;
+      background: #FAF8F4 !important;
+      border: 1px solid #E5DFD3;
+      border-radius: 18px !important;
+    }
+    #attach-btn {
+      background: var(--ch-peach-soft) !important;
+      color: #C85A32 !important;
+      border-radius: 14px !important;
+    }
+    html.dark #attach-btn {
+      background: var(--ch-peach-soft) !important;
+      color: #FF9A76 !important;
+    }
+    #send-btn-wrap > div.inline-flex {
+      background: var(--ch-accent) !important;
+      color: var(--ch-accent-ink) !important;
+      border-radius: 14px !important;
+    }
+    #send-btn-wrap > div.inline-flex button {
+      color: var(--ch-accent-ink) !important;
     }
     html.dark #chat-form {
-      background: #0a0a0a !important;
-      border-top-color: #1f1f1f !important;
+      background: #17221D !important;
+      border-top-color: #23332B !important;
     }
     html.dark #chat-form > div.flex-1 {
-      background: #171717 !important;
-      border: 1px solid #262626;
+      background: #0F1613 !important;
+      border: 1px solid #25362E;
     }
-    /* High-Contrast Monochrome Bubbles */
+    /* Reference #1 Coral Call Button in Chat Header */
+    #voice-call-btn {
+      background: var(--ch-coral) !important;
+      border-color: var(--ch-coral) !important;
+      color: #FFFFFF !important;
+      border-radius: 14px !important;
+      box-shadow: 0 4px 12px rgba(244, 116, 72, 0.28);
+    }
+    #voice-call-btn:hover {
+      background: var(--ch-coral-hover) !important;
+    }
+    #video-call-btn {
+      background: var(--ch-accent-soft) !important;
+      border-color: var(--ch-accent) !important;
+      color: #16332B !important;
+      border-radius: 14px !important;
+    }
+    html.dark #video-call-btn {
+      color: #BCEB5E !important;
+    }
+    /* Reference #3 Sleek Rounded-Square Dark '+' FAB */
+    #chat-fab-btn {
+      background: #1D2421 !important;
+      color: #FFFFFF !important;
+      border-radius: 16px !important;
+      box-shadow: 0 8px 22px rgba(22, 51, 43, 0.28) !important;
+    }
+    html.dark #chat-fab-btn {
+      background: var(--ch-accent) !important;
+      color: var(--ch-accent-ink) !important;
+    }
+    /* Reference #1 Matcha Outgoing & Crisp White Incoming Chat Bubbles */
     .msg-bubble-me {
-      background: #111111 !important;
+      background: var(--ch-accent) !important;
       background-image: none !important;
-      color: #ffffff !important;
-      border: 1px solid #111111 !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10) !important;
+      color: var(--ch-accent-ink) !important;
+      border: 1px solid rgba(22, 51, 43, 0.06) !important;
+      box-shadow: 0 4px 14px rgba(154, 198, 67, 0.22) !important;
     }
     .msg-bubble-me *, .msg-bubble-me .msg-text {
-      color: #ffffff !important;
+      color: var(--ch-accent-ink) !important;
     }
     .msg-bubble-me .text-slate-400, .msg-bubble-me .text-slate-500 {
-      color: rgba(255, 255, 255, 0.68) !important;
+      opacity: 0.72;
     }
     html.dark .msg-bubble-me {
-      background: #ffffff !important;
-      color: #0a0a0a !important;
-      border: 1px solid #ffffff !important;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+      background: var(--ch-accent) !important;
+      color: var(--ch-accent-ink) !important;
+      border: 1px solid rgba(188, 235, 94, 0.25) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42) !important;
     }
     html.dark .msg-bubble-me *, html.dark .msg-bubble-me .msg-text {
-      color: #0a0a0a !important;
+      color: var(--ch-accent-ink) !important;
     }
     html.dark .msg-bubble-me .text-slate-400, html.dark .msg-bubble-me .text-slate-500 {
-      color: rgba(10, 10, 10, 0.58) !important;
+      opacity: 0.72;
     }
     .msg-bubble-them {
-      background: #ffffff !important;
-      color: #111111 !important;
-      border: 1px solid #e8e8e8 !important;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+      background: #FFFFFF !important;
+      color: #16332B !important;
+      border: 1px solid #ECE7DC !important;
+      box-shadow: 0 3px 12px rgba(22, 51, 43, 0.05) !important;
     }
     html.dark .msg-bubble-them {
-      background: #181818 !important;
-      color: #ffffff !important;
-      border: 1px solid #2a2a2a !important;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+      background: #17221D !important;
+      color: #F4F2EB !important;
+      border: 1px solid #25362E !important;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.38) !important;
     }
-    /* Inverted High-Contrast Primary Buttons in Dark Mode */
+    /* Theme-Aware Primary Buttons in Light & Dark Mode */
+    .ch-accent-bg {
+      background-color: var(--ch-accent) !important;
+      color: var(--ch-accent-ink) !important;
+    }
+    .ch-accent-bg:hover {
+      background-color: var(--ch-accent-hover) !important;
+    }
     html.dark .ch-accent-bg {
-      background-color: #ffffff !important;
-      color: #000000 !important;
+      background-color: var(--ch-accent) !important;
+      color: var(--ch-accent-ink) !important;
     }
     html.dark .ch-accent-bg:hover {
-      background-color: #e5e5e5 !important;
+      background-color: var(--ch-accent-hover) !important;
     }
     html.dark .bg-indigo-600, html.dark .bg-emerald-600 {
-      background-color: #ffffff !important;
-      color: #000000 !important;
+      background-color: var(--ch-accent) !important;
+      color: var(--ch-accent-ink) !important;
     }
     html.dark .bg-indigo-600:hover, html.dark .bg-emerald-600:hover {
-      background-color: #e5e5e5 !important;
+      background-color: var(--ch-accent-hover) !important;
     }
-    /* Floating Bottom Nav Pill (Editorial White & Black) */
+    /* Coral Unread Dots & Badges */
+    .ch-coral-btn {
+      background: linear-gradient(135deg, #F97316 0%, #F47448 100%) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 10px 24px rgba(244, 116, 72, 0.34);
+    }
+    .ch-coral-btn:hover { filter: brightness(0.96); }
+    /* Floating Bottom Nav Pill */
     #bottom-nav {
       background: rgba(255, 255, 255, 0.96) !important;
-      border-color: #eaeaea !important;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.09) !important;
+      border-color: #EAE5DA !important;
+      box-shadow: 0 8px 28px rgba(22, 51, 43, 0.10) !important;
     }
     html.dark #bottom-nav {
-      background: rgba(18, 18, 18, 0.96) !important;
-      border-color: #262626 !important;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55) !important;
+      background: rgba(23, 34, 29, 0.96) !important;
+      border-color: #25362E !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.58) !important;
     }
+    /* Animated Sign-In Meeting Illustration Keyframes */
+    @keyframes chBobA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes chBobB {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(3px); }
+    }
+    @keyframes chWaveLeft {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-16deg); }
+      55% { transform: rotate(10deg); }
+      80% { transform: rotate(-10deg); }
+    }
+    @keyframes chWaveRight {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(15deg); }
+      60% { transform: rotate(-12deg); }
+      85% { transform: rotate(8deg); }
+    }
+    @keyframes chFloatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.06); }
+    }
+    @keyframes chBubblePop {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.95; }
+      50% { transform: translateY(-5px) scale(1.05); opacity: 1; }
+    }
+    .ch-anim-bob-a { animation: chBobA 3.2s ease-in-out infinite; }
+    .ch-anim-bob-b { animation: chBobB 3.4s ease-in-out infinite; }
+    .ch-anim-wave-l { transform-origin: 112px 134px; animation: chWaveLeft 2.2s ease-in-out infinite; }
+    .ch-anim-wave-r { transform-origin: 228px 134px; animation: chWaveRight 2.3s ease-in-out infinite; }
+    .ch-anim-orb-1 { animation: chFloatOrb 3.6s ease-in-out infinite; }
+    .ch-anim-orb-2 { animation: chFloatOrb 4.2s ease-in-out 0.6s infinite; }
+    .ch-anim-orb-3 { animation: chFloatOrb 3.8s ease-in-out 1.1s infinite; }
+    .ch-anim-bpop-1 { animation: chBubblePop 2.8s ease-in-out infinite; }
+    .ch-anim-bpop-2 { animation: chBubblePop 2.8s ease-in-out 1.2s infinite; }
     /* Clean Profile Hero Fade (matching reference screenshots) */
     #contact-info-modal .profile-hero-bg,
     #cinfo-header-banner {
@@ -352,41 +489,87 @@
   
     html, body { overflow-x: hidden; max-width: 100vw; }
     .ch-rich-header {
-      background: #ffffff !important;
-      color: #111111 !important;
-      border-bottom: 1px solid #eeeeee !important;
-      box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.05);
+      background: #F6F3EC !important;
+      color: #16332B !important;
+      border-bottom: 1px solid #EAE5DA !important;
+      box-shadow: none;
     }
-    .ch-rich-header h2 { color: #111111 !important; }
-    .ch-rich-header p { color: #666666 !important; opacity: 1; }
+    .ch-rich-header h2 { color: #16332B !important; }
+    .ch-rich-header p { color: #6E746C !important; opacity: 1; }
     .ch-rich-header .hdr-icon-btn {
-      background: #f3f3f3 !important;
-      color: #111111 !important;
-      border-color: #e6e6e6 !important;
+      background: #FFFFFF !important;
+      color: #16332B !important;
+      border-color: #E7E1D5 !important;
     }
     .ch-rich-header .hdr-icon-btn:hover {
-      background: #e8e8e8 !important;
+      background: #EFECE3 !important;
     }
     html.dark .ch-rich-header {
-      background: #0a0a0a !important;
-      color: #ffffff !important;
-      border-bottom: 1px solid #1f1f1f !important;
-      box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.55);
+      background: #131C18 !important;
+      color: #F4F2EB !important;
+      border-bottom: 1px solid #22322A !important;
+      box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.45);
     }
-    html.dark .ch-rich-header h2 { color: #ffffff !important; }
-    html.dark .ch-rich-header p { color: #a3a3a3 !important; }
+    html.dark .ch-rich-header h2 { color: #F4F2EB !important; }
+    html.dark .ch-rich-header p { color: #9AA69F !important; }
     html.dark .ch-rich-header .hdr-icon-btn {
-      background: #1a1a1a !important;
-      color: #ffffff !important;
-      border-color: #2c2c2c !important;
+      background: #1B2822 !important;
+      color: #F4F2EB !important;
+      border-color: #2A3D34 !important;
     }
     html.dark .ch-rich-header .hdr-icon-btn:hover {
-      background: #262626 !important;
+      background: #24352D !important;
     }
     #settings-modal {
       width: 100%;
       max-width: 100vw;
       overflow-x: hidden;
+      background-color: #F6F3EC !important;
+    }
+    html.dark #settings-modal {
+      background-color: #0F1613 !important;
+    }
+    #settings-scroll-body > div > div {
+      background-color: #FFFFFF !important;
+      border: 1px solid #EAE5DA !important;
+      border-radius: 20px !important;
+      box-shadow: 0 4px 14px rgba(22, 51, 43, 0.045) !important;
+      padding: 14px !important;
+    }
+    html.dark #settings-scroll-body > div > div {
+      background-color: #17221D !important;
+      border: 1px solid #24342C !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34) !important;
+    }
+    #settings-scroll-body > p {
+      color: #6E746C !important;
+      letter-spacing: 0.08em;
+      padding-top: 8px !important;
+    }
+    html.dark #settings-scroll-body > p {
+      color: #9AA69F !important;
+    }
+    #settings-scroll-body select,
+    #settings-scroll-body input[type="text"],
+    #settings-scroll-body input[type="email"],
+    #settings-scroll-body input[type="password"],
+    #settings-scroll-body textarea {
+      background-color: #FAF8F4 !important;
+      border: 1px solid #E5DFD3 !important;
+      color: #16332B !important;
+      border-radius: 14px !important;
+    }
+    html.dark #settings-scroll-body select,
+    html.dark #settings-scroll-body input[type="text"],
+    html.dark #settings-scroll-body input[type="email"],
+    html.dark #settings-scroll-body input[type="password"],
+    html.dark #settings-scroll-body textarea {
+      background-color: #0F1613 !important;
+      border: 1px solid #263830 !important;
+      color: #F4F2EB !important;
+    }
+    #settings-scroll-body input[type="checkbox"] {
+      accent-color: #F47448 !important;
     }
     #settings-modal *, #settings-scroll-body, #settings-scroll-body * {
       max-width: 100%;
@@ -948,14 +1131,14 @@
   </div>
 
   <!-- Settings, Security, Storage, Cloud Sync & OTA Update Modal -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-50 dark:bg-black flex flex-col overflow-hidden">
-    <div class="w-full max-w-lg mx-auto h-full bg-white dark:bg-black flex flex-col overflow-hidden min-w-0">
-      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-[#F6F3EC] dark:bg-[#0F1613] flex flex-col overflow-hidden">
+    <div class="w-full max-w-lg mx-auto h-full bg-[#F6F3EC] dark:bg-[#0F1613] flex flex-col overflow-hidden min-w-0">
+      <div class="px-4 py-3.5 bg-[#F6F3EC] dark:bg-[#131C18] border-b border-[#EAE5DA] dark:border-[#22322A] flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">⚙️ Settings</h3>
-          <span id="settings-cloud-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">🟢 Cloud Active</span>
+          <h3 class="text-lg font-extrabold tracking-tight text-[#16332B] dark:text-[#F4F2EB]">Settings</h3>
+          <span id="settings-cloud-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#C5E876] text-[#16332B]">● Cloud Active</span>
         </div>
-        <button id="close-settings-btn" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg leading-none cursor-pointer">✕</button>
+        <button id="close-settings-btn" type="button" class="w-8 h-8 rounded-xl bg-white dark:bg-[#17221D] border border-[#EAE5DA] dark:border-[#25362E] text-[#16332B] dark:text-[#F4F2EB] flex items-center justify-center text-sm font-bold shadow-xs cursor-pointer">✕</button>
       </div>
 
       <!-- OTA Update Banner inside Settings (Shown automatically when an update is available) -->
@@ -967,20 +1150,20 @@
         <button id="banner-apply-update-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold shrink-0 cursor-pointer">Update Now</button>
       </div>
 
-      <!-- Profile Summary Card -->
+      <!-- Profile Summary Card (Warm Matcha & Pine Style) -->
       <div class="px-4 pt-3 pb-2 shrink-0">
-        <div class="p-3 rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-green-500 text-white flex items-center gap-3 shadow-sm">
+        <div id="settings-profile-card" class="p-3.5 rounded-[22px] bg-[#C5E876] dark:bg-[#1C2D25] border border-[#B7DC62] dark:border-[#2C4237] text-[#16332B] dark:text-[#F4F2EB] flex items-center gap-3 shadow-sm">
           <div class="relative shrink-0">
-            <div id="settings-profile-avatar" class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center font-bold text-base overflow-hidden border-2 border-white/40">ME</div>
-            <button id="change-avatar-btn" type="button" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white text-indigo-700 text-[10px] font-bold flex items-center justify-center shadow cursor-pointer" title="Change Profile Photo">📷</button>
+            <div id="settings-profile-avatar" class="w-12 h-12 rounded-2xl bg-white/80 dark:bg-[#0F1613] text-[#16332B] dark:text-[#BCEB5E] flex items-center justify-center font-bold text-base overflow-hidden border-2 border-white dark:border-[#BCEB5E]/40 shadow-xs">ME</div>
+            <button id="change-avatar-btn" type="button" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#F47448] text-white text-[10px] font-bold flex items-center justify-center shadow cursor-pointer" title="Change Profile Photo">📷</button>
             <input id="profile-avatar-input" type="file" accept="image/*" class="hidden" />
           </div>
           <div class="min-w-0 flex-1">
-            <p id="settings-profile-name" class="text-sm font-bold truncate">My Profile</p>
-            <p id="settings-profile-email" class="text-[11px] text-indigo-100 truncate">Signed in with Google</p>
-            <p id="settings-profile-bio" class="text-[10px] text-indigo-200 truncate">Available on CHATEAMS</p>
+            <p id="settings-profile-name" class="text-sm font-extrabold truncate">My Profile</p>
+            <p id="settings-profile-email" class="text-[11px] opacity-80 truncate">Signed in with Google</p>
+            <p id="settings-profile-bio" class="text-[10px] opacity-70 truncate">Available on CHATEAMS</p>
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 shrink-0">v2.0</span>
+          <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-white/75 dark:bg-[#BCEB5E] text-[#16332B] shrink-0">v3.0</span>
         </div>
       </div>
 
@@ -989,27 +1172,8 @@
         <!-- TAB: ACCOUNT & GOOGLE CLOUD SYNC -->
         
         <!-- TAB: INTERFACE & APPEARANCE -->
-        <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1 pt-1">🎨 Interface &amp; Theme</p>
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1 pt-1">📱 Interface &amp; Layout</p>
         <div id="stab-interface" class="space-y-3">
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
-            <p class="font-bold text-slate-800 dark:text-slate-100">🎨 Theme &amp; Accent Color</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="ui-theme-light-btn" type="button" class="py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white text-slate-800 font-bold cursor-pointer">☀️ Light Mode</button>
-              <button id="ui-theme-dark-btn" type="button" class="py-2 px-3 rounded-xl border border-slate-700 bg-slate-900 text-white font-bold cursor-pointer">🌙 Dark Mode</button>
-            </div>
-            <div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">App Accent Color</p>
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <button type="button" data-accent="mono" style="background:linear-gradient(135deg,#111111 50%,#ffffff 50%);border:1.5px solid #333333;" class="w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent cursor-pointer" title="White &amp; Black (Default)"></button>
-                <button type="button" data-accent="indigo" style="background:#4f46e5;" class="w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Indigo"></button>
-                <button type="button" data-accent="emerald" class="w-8 h-8 rounded-full bg-emerald-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="WhatsApp Green"></button>
-                <button type="button" data-accent="sky" class="w-8 h-8 rounded-full bg-sky-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Telegram Blue"></button>
-                <button type="button" data-accent="violet" class="w-8 h-8 rounded-full bg-violet-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Royal Violet"></button>
-                <button type="button" data-accent="rose" class="w-8 h-8 rounded-full bg-rose-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Rose"></button>
-                <button type="button" data-accent="amber" class="w-8 h-8 rounded-full bg-amber-600 ring-2 ring-offset-2 ring-transparent cursor-pointer" title="Amber"></button>
-              </div>
-            </div>
-          </div>
 
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs">
             <p class="font-bold text-slate-800 dark:text-slate-100">📱 Layout &amp; Readability</p>
@@ -1127,14 +1291,6 @@
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
             <p class="font-bold text-slate-800 dark:text-slate-100">🎨 Chat Appearance &amp; Controls</p>
             <div class="flex items-center justify-between">
-              <span class="text-slate-700 dark:text-slate-200 font-bold">🌗 Theme Mode</span>
-              <select id="theme-mode-select" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white rounded-lg px-2 py-1 font-bold">
-                <option value="auto">Auto (Night after 6 PM)</option>
-                <option value="light">Light Mode Always</option>
-                <option value="dark">Dark Mode (AMOLED Black)</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
               <span class="text-slate-700 dark:text-slate-200 font-bold">🔤 Chat Font Size</span>
               <select id="chat-fontsize-select" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white rounded-lg px-2 py-1 font-bold">
                 <option value="sm">Small</option>
@@ -1230,9 +1386,17 @@
           </div>
 
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-800 dark:text-slate-100">🔔 Background &amp; Call Notifications</span>
-              <button id="enable-push-btn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold cursor-pointer">Enable Alerts</button>
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-bold text-slate-800 dark:text-slate-100 block">🔔 Background &amp; Call Notifications</span>
+                <span id="notif-perm-status" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Checking permission...</span>
+              </div>
+              <button id="enable-push-btn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold cursor-pointer shrink-0">Enable Alerts</button>
+            </div>
+            <div id="notif-blocked-help" class="hidden p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-[11px] text-amber-900 dark:text-amber-200 space-y-1">
+              <p class="font-bold">🚫 Notifications Blocked</p>
+              <p>• <b>Chrome / PWA:</b> Address bar 🔒 icon → Permissions → Notifications → <b>Allow</b> → Reload.</p>
+              <p>• <b>Android App:</b> Phone Settings → Apps → CHATEAMS → Notifications → <b>Allow</b>.</p>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
               <button id="test-msg-notif-btn" type="button" class="py-1.5 px-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-800 dark:text-white text-[10px] font-bold cursor-pointer">💬 Test Alert</button>
@@ -1606,100 +1770,224 @@
   <!-- Hidden File Input (100+ multi-select enabled) -->
   <input id="hidden-file-input" type="file" multiple class="hidden" />
 
-  <!-- SCREEN 1: Google Account Sign-In -->
-  <div id="auth-screen" class="relative w-full h-[100dvh] md:h-auto md:max-w-sm bg-white dark:bg-slate-950 rounded-none md:rounded-3xl shadow-none md:shadow-xl border-0 md:border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-6 overflow-y-auto safe-top safe-bottom transition-colors">
-    <button
-      id="auth-theme-toggle-btn"
-      type="button"
-      class="absolute top-4 right-4 text-xs font-bold px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-      title="Switch Day / Night Contrast"
-    >
-      ☀️ Day
-    </button>
-
-    <div class="w-16 h-16 rounded-2xl bg-white dark:bg-black text-black dark:text-white border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-md transition-colors">
-      <svg class="w-10 h-10" viewBox="0 0 32 32" fill="currentColor" aria-label="CHATEAMS 3-person logo">
-        <circle cx="8" cy="11" r="3" opacity="0.82" />
-        <path d="M2.5 22.5c0-3.2 2.4-5.5 5.5-5.5 1.1 0 2.1.3 3 .9-1.4 1.3-2.2 3.1-2.2 5.1v1H2.5v-1.5z" opacity="0.82" />
-        <circle cx="24" cy="11" r="3" opacity="0.82" />
-        <path d="M29.5 22.5c0-3.2-2.4-5.5-5.5-5.5-1.1 0-2.1.3-3 .9 1.4 1.3 2.2 3.1 2.2 5.1v1h6.3v-1.5z" opacity="0.82" />
-        <circle cx="16" cy="9.5" r="3.8" />
-        <path d="M9.5 23.5c0-3.8 2.9-6.5 6.5-6.5s6.5 2.7 6.5 6.5v1.5h-13v-1.5z" />
-      </svg>
-    </div>
-
-    <div class="space-y-1.5">
-      <div class="flex items-center justify-center gap-2">
-        <h1 class="text-xl font-bold text-slate-900 dark:text-white">CHATEAMS</h1>
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Web &amp; App</span>
+  <!-- SCREEN 1: Google Account Sign-In (Animated Man & Woman Meeting Illustration) -->
+  <div id="auth-screen" class="relative w-full h-[100dvh] md:h-auto md:min-h-[620px] md:max-w-[400px] bg-[#FAF6F0] dark:bg-[#0F1613] rounded-none md:rounded-[34px] shadow-none md:shadow-2xl border-0 md:border border-[#EAE4D8] dark:border-[#213029] px-6 py-5 sm:px-7 sm:py-7 flex flex-col justify-between text-center overflow-y-auto safe-top safe-bottom transition-colors">
+    <!-- Top Bar -->
+    <div class="relative z-10 w-full flex items-center justify-between">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-[#17221D] border border-[#EAE4D8] dark:border-[#24342C] shadow-xs">
+        <span class="w-2 h-2 rounded-full bg-[#C5E876] ring-2 ring-[#16332B]/20 dark:ring-[#BCEB5E]/30"></span>
+        <span class="text-[11px] font-extrabold tracking-wider uppercase text-[#16332B] dark:text-[#F4F2EB]">CHATEAMS</span>
       </div>
-      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-        Sign in with Google or link via QR Code like WhatsApp / Telegram Web.
-      </p>
-      <div class="flex items-center justify-center gap-1.5 pt-1">
-        <button id="auth-mode-google-btn" type="button" class="px-3 py-1 rounded-xl text-[11px] font-bold bg-indigo-600 text-white cursor-pointer">Google Sign-In</button>
-        <button id="auth-mode-qr-btn" type="button" class="px-3 py-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">📱 Link via QR</button>
-      </div>
-    </div>
-
-    <div id="auth-qr-panel" class="hidden w-full flex flex-col items-center space-y-3 py-2">
-      <div class="p-3 bg-white rounded-2xl border-2 border-indigo-200 shadow-sm">
-        <svg class="w-36 h-36 text-slate-900" viewBox="0 0 25 25" fill="currentColor" aria-label="CHATEAMS Web QR Code">
-          <rect x="1" y="1" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <rect x="3" y="3" width="3" height="3"/>
-          <rect x="17" y="1" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <rect x="19" y="3" width="3" height="3"/>
-          <rect x="1" y="17" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <rect x="3" y="19" width="3" height="3"/>
-          <rect x="10" y="2" width="2" height="2"/><rect x="13" y="4" width="2" height="2"/><rect x="10" y="7" width="3" height="2"/>
-          <rect x="2" y="10" width="2" height="3"/><rect x="6" y="11" width="3" height="2"/><rect x="11" y="11" width="3" height="3"/>
-          <rect x="16" y="10" width="2" height="2"/><rect x="20" y="11" width="3" height="2"/><rect x="10" y="16" width="2" height="3"/>
-          <rect x="14" y="15" width="3" height="2"/><rect x="19" y="16" width="3" height="3"/><rect x="13" y="20" width="4" height="2"/>
-          <rect x="20" y="21" width="3" height="2"/>
-        </svg>
-      </div>
-      <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-        Open <strong>CHATEAMS</strong> on your phone → <strong>Settings (⚙️)</strong> → <strong>Linked Devices</strong> → Scan QR
-      </p>
-      <button id="simulate-qr-link-btn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold shadow cursor-pointer">
-        ✓ Link This Browser (CHATEAMS Web)
-      </button>
-    </div>
-
-    <div id="auth-google-buttons" class="w-full space-y-3 pt-1">
       <button
-        id="google-signin-btn"
+        id="auth-theme-toggle-btn"
         type="button"
-        class="w-full flex items-center justify-center gap-3 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.99] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-sm transition cursor-pointer"
+        class="text-[11px] font-bold px-3 py-1.5 rounded-full border border-[#EAE4D8] dark:border-[#24342C] bg-white dark:bg-[#17221D] text-[#16332B] dark:text-[#F4F2EB] hover:opacity-90 transition cursor-pointer shadow-xs"
+        title="Switch Day / Night Mode"
       >
-        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-        </svg>
-        <span>Sign in with Google</span>
+        ☀️ Day
       </button>
-
-      <button
-        id="google-signup-btn"
-        type="button"
-        class="w-full flex items-center justify-center gap-3 ch-accent-bg text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-md transition active:scale-[0.99] cursor-pointer"
-      >
-        <svg class="w-5 h-5 shrink-0 bg-white rounded-full p-0.5" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-        </svg>
-        <span>Sign up with Google</span>
-      </button>
-      <p id="auth-error" class="hidden text-[11px] text-rose-500 font-semibold pt-1"></p>
     </div>
 
-    <p class="text-[11px] text-slate-400 leading-relaxed">
-      Groups, Broadcasts &amp; Status · Auto Dark Mode after 6:00 PM
-    </p>
+    <!-- Animated 3D-Styled Illustration: Man & Woman Standing Opposite Each Other & Meeting -->
+    <div class="relative z-10 flex flex-col items-center my-auto py-3 space-y-4">
+      <div class="relative w-full max-w-[320px] mx-auto">
+        <svg viewBox="0 0 340 205" class="w-full h-auto overflow-visible" aria-label="Animated illustration of a man and a woman meeting and greeting each other">
+          <defs>
+            <radialGradient id="chGlowBg" cx="50%" cy="55%" r="52%">
+              <stop offset="0%" stop-color="#C5E876" stop-opacity="0.34"/>
+              <stop offset="65%" stop-color="#F7E3D7" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#FAF6F0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="chSkinMan" cx="42%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#F6C8A4"/>
+              <stop offset="100%" stop-color="#DC9C72"/>
+            </radialGradient>
+            <radialGradient id="chSkinWoman" cx="42%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FAD4B6"/>
+              <stop offset="100%" stop-color="#E3A37C"/>
+            </radialGradient>
+            <linearGradient id="chShirtMan" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C5E876"/>
+              <stop offset="100%" stop-color="#87BD3E"/>
+            </linearGradient>
+            <linearGradient id="chShirtWoman" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF9A5A"/>
+              <stop offset="100%" stop-color="#F4673A"/>
+            </linearGradient>
+            <radialGradient id="chOrbPurple" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#A594FF"/>
+              <stop offset="100%" stop-color="#6B56E8"/>
+            </radialGradient>
+            <radialGradient id="chOrbGreen" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#D7F492"/>
+              <stop offset="100%" stop-color="#8EC742"/>
+            </radialGradient>
+            <radialGradient id="chOrbCoral" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFAC7A"/>
+              <stop offset="100%" stop-color="#F47448"/>
+            </radialGradient>
+            <filter id="chSoftShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#16332B" flood-opacity="0.14"/>
+            </filter>
+          </defs>
+
+          <!-- Warm ambient halo + soft ground shadow -->
+          <ellipse cx="170" cy="112" rx="145" ry="78" fill="url(#chGlowBg)"/>
+          <ellipse cx="170" cy="186" rx="122" ry="11" fill="#16332B" opacity="0.09"/>
+
+          <!-- Floating 3D clay shapes & sparkles (inspired by Reference #2) -->
+          <g class="ch-anim-orb-1">
+            <circle cx="34" cy="74" r="10" fill="url(#chOrbGreen)" filter="url(#chSoftShadow)"/>
+            <circle cx="31" cy="70" r="3" fill="#FFFFFF" opacity="0.55"/>
+          </g>
+          <g class="ch-anim-orb-2">
+            <circle cx="308" cy="96" r="14" fill="url(#chOrbPurple)" filter="url(#chSoftShadow)"/>
+            <circle cx="303" cy="91" r="4" fill="#FFFFFF" opacity="0.45"/>
+          </g>
+          <g class="ch-anim-orb-3">
+            <circle cx="52" cy="40" r="6" fill="url(#chOrbCoral)"/>
+            <path d="M276 42 Q284 32 292 42 T308 42" fill="none" stroke="#6B9BF2" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="170" cy="24" r="5" fill="#F5B73B"/>
+          </g>
+
+          <!-- Animated Meeting Chat Bubbles between Man & Woman -->
+          <g class="ch-anim-bpop-1" filter="url(#chSoftShadow)">
+            <rect x="132" y="42" width="44" height="24" rx="12" fill="#FFFFFF"/>
+            <circle cx="145" cy="54" r="2.6" fill="#16332B"/>
+            <circle cx="154" cy="54" r="2.6" fill="#16332B" opacity="0.6"/>
+            <circle cx="163" cy="54" r="2.6" fill="#F47448"/>
+          </g>
+          <g class="ch-anim-bpop-2" filter="url(#chSoftShadow)">
+            <rect x="166" y="72" width="44" height="24" rx="12" fill="#C5E876"/>
+            <path d="M180 84 l5 5 l10 -10" fill="none" stroke="#16332B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- LEFT CHARACTER: Friendly Man standing on the left, facing right & waving -->
+          <g class="ch-anim-bob-a" filter="url(#chSoftShadow)">
+            <!-- Waving Right Arm reaching across to greet -->
+            <g class="ch-anim-wave-l">
+              <path d="M110 136 Q130 124 140 104" fill="none" stroke="url(#chSkinMan)" stroke-width="14" stroke-linecap="round"/>
+              <!-- Coral Wristband -->
+              <path d="M132 114 L141 118" stroke="#F47448" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Open Waving Hand -->
+              <circle cx="143" cy="99" r="9" fill="url(#chSkinMan)"/>
+            </g>
+            <!-- Torso (Matcha T-Shirt) -->
+            <path d="M58 184 C58 142 74 126 96 126 C116 126 128 142 128 184 Z" fill="url(#chShirtMan)"/>
+            <!-- Collar detail -->
+            <path d="M84 127 Q96 138 108 127" fill="none" stroke="#16332B" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+            <!-- Neck -->
+            <rect x="88" y="110" width="16" height="20" rx="7" fill="url(#chSkinMan)"/>
+            <!-- Head (facing slightly right toward the woman) -->
+            <circle cx="96" cy="88" r="26" fill="url(#chSkinMan)"/>
+            <!-- Left Ear -->
+            <circle cx="71" cy="90" r="6" fill="#DC9C72"/>
+            <!-- Stylish 3D Hair -->
+            <path d="M68 86 C66 64 82 54 102 56 C117 58 124 68 122 80 C115 74 103 71 91 74 C80 77 75 84 72 91 Z" fill="#1D2622"/>
+            <!-- Eyes & Warm Smile facing right -->
+            <circle cx="101" cy="86" r="2.7" fill="#16221D"/>
+            <circle cx="114" cy="86" r="2.7" fill="#16221D"/>
+            <ellipse cx="97" cy="94" rx="4" ry="2.2" fill="#F47448" opacity="0.32"/>
+            <path d="M101 97 Q108 103 114 97" fill="none" stroke="#5A3320" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- RIGHT CHARACTER: Friendly Woman standing opposite on the right, facing left & waving -->
+          <g class="ch-anim-bob-b" filter="url(#chSoftShadow)">
+            <!-- Hair Back / Bob + Top Bun -->
+            <circle cx="258" cy="52" r="13" fill="#1D2622"/>
+            <path d="M214 84 C214 60 230 52 248 54 C266 56 276 74 274 102 C273 112 264 116 254 114 L222 108 Z" fill="#1D2622"/>
+            <!-- Waving Left Arm reaching toward the man -->
+            <g class="ch-anim-wave-r">
+              <path d="M230 136 Q210 124 200 104" fill="none" stroke="url(#chSkinWoman)" stroke-width="13.5" stroke-linecap="round"/>
+              <!-- Matcha Wristband -->
+              <path d="M199 117 L208 113" stroke="#C5E876" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Open Waving Hand -->
+              <circle cx="197" cy="99" r="8.8" fill="url(#chSkinWoman)"/>
+            </g>
+            <!-- Torso (Warm Coral-Orange Top) -->
+            <path d="M212 184 C212 142 224 126 244 126 C266 126 282 142 282 184 Z" fill="url(#chShirtWoman)"/>
+            <!-- Neck -->
+            <rect x="236" y="110" width="16" height="20" rx="7" fill="url(#chSkinWoman)"/>
+            <!-- Head (facing slightly left toward the man) -->
+            <circle cx="242" cy="88" r="25" fill="url(#chSkinWoman)"/>
+            <!-- Right Ear -->
+            <circle cx="266" cy="90" r="5.8" fill="#E3A37C"/>
+            <!-- Front Bangs -->
+            <path d="M217 82 C222 64 242 57 260 66 C266 70 268 78 266 86 C256 76 242 74 226 78 Z" fill="#1D2622"/>
+            <!-- Eyes & Warm Smile facing left -->
+            <circle cx="226" cy="86" r="2.7" fill="#16221D"/>
+            <circle cx="239" cy="86" r="2.7" fill="#16221D"/>
+            <ellipse cx="243" cy="94" rx="4" ry="2.2" fill="#F47448" opacity="0.35"/>
+            <path d="M226 97 Q232 103 239 97" fill="none" stroke="#5A3320" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="space-y-1 max-w-[290px]">
+        <h1 class="text-[28px] leading-tight font-extrabold tracking-tight text-[#16332B] dark:text-[#F4F2EB]">Welcome Back!</h1>
+        <p class="text-xs font-medium text-[#6E746C] dark:text-[#9AA69F]">
+          Let's get you signed in to CHATEAMS
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Sign-In Action Area (Coral Primary CTA + Clean Mode Switcher) -->
+    <div class="relative z-10 w-full space-y-3.5 pt-2">
+      <!-- Segmented Mode Switcher -->
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-white dark:bg-[#17221D] border border-[#EAE4D8] dark:border-[#24342C] shadow-xs">
+        <button id="auth-mode-google-btn" type="button" class="py-2 rounded-xl text-xs font-bold bg-[#C5E876] text-[#16332B] shadow-xs transition cursor-pointer">Google Sign-In</button>
+        <button id="auth-mode-qr-btn" type="button" class="py-2 rounded-xl text-xs font-bold text-[#6E746C] dark:text-[#9AA69F] transition cursor-pointer">Link via QR</button>
+      </div>
+
+      <!-- QR Link Panel -->
+      <div id="auth-qr-panel" class="hidden w-full flex flex-col items-center space-y-3 py-2">
+        <div class="p-3.5 bg-white rounded-2xl border-2 border-[#C5E876] shadow-sm">
+          <svg class="w-36 h-36 text-[#16332B]" viewBox="0 0 25 25" fill="currentColor" aria-label="CHATEAMS Web QR Code">
+            <rect x="1" y="1" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="3" y="3" width="3" height="3"/>
+            <rect x="17" y="1" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="19" y="3" width="3" height="3"/>
+            <rect x="1" y="17" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="3" y="19" width="3" height="3"/>
+            <rect x="10" y="2" width="2" height="2"/><rect x="13" y="4" width="2" height="2"/><rect x="10" y="7" width="3" height="2"/>
+            <rect x="2" y="10" width="2" height="3"/><rect x="6" y="11" width="3" height="2"/><rect x="11" y="11" width="3" height="3"/>
+            <rect x="16" y="10" width="2" height="2"/><rect x="20" y="11" width="3" height="2"/><rect x="10" y="16" width="2" height="3"/>
+            <rect x="14" y="15" width="3" height="2"/><rect x="19" y="16" width="3" height="3"/><rect x="13" y="20" width="4" height="2"/>
+            <rect x="20" y="21" width="3" height="2"/>
+          </svg>
+        </div>
+        <p class="text-[11px] text-[#6E746C] dark:text-[#9AA69F] leading-relaxed">
+          Open <strong>CHATEAMS</strong> on your phone → <strong>Settings</strong> → <strong>Linked Devices</strong> → Scan QR
+        </p>
+        <button id="simulate-qr-link-btn" type="button" class="w-full py-3.5 rounded-2xl ch-coral-btn active:scale-[0.98] text-xs font-bold transition cursor-pointer">
+          ✓ Link This Browser
+        </button>
+      </div>
+
+      <!-- Primary Coral Sign-In Button (Sign In Only) -->
+      <div id="auth-google-buttons" class="w-full space-y-2">
+        <button
+          id="google-signin-btn"
+          type="button"
+          class="w-full flex items-center justify-center gap-3 ch-coral-btn active:scale-[0.98] font-bold text-sm py-3.5 px-5 rounded-2xl transition cursor-pointer"
+        >
+          <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+          </span>
+          <span>Sign in with Google</span>
+        </button>
+        <p id="auth-error" class="hidden text-[11px] text-rose-500 font-semibold pt-1"></p>
+      </div>
+
+      <p class="text-[10px] text-[#8B8F88] dark:text-[#7E8C84] tracking-wide pt-0.5">
+        Instant Chat · HD Voice &amp; Video Calls · Cloud Sync
+      </p>
+    </div>
   </div>
 
   <!-- SCREEN 2: Main App Shell -->
@@ -2827,12 +3115,15 @@
         document.documentElement.classList.add('dark');
         themeToggleBtn.textContent = '🌙';
         authThemeToggleBtn.textContent = '🌙 Night';
-        if (metaTheme) metaTheme.setAttribute('content', '#000000');
+        if (metaTheme) metaTheme.setAttribute('content', '#0F1613');
       } else {
         document.documentElement.classList.remove('dark');
         themeToggleBtn.textContent = '☀️';
         authThemeToggleBtn.textContent = '☀️ Day';
-        if (metaTheme) metaTheme.setAttribute('content', '#ffffff');
+        if (metaTheme) metaTheme.setAttribute('content', '#F6F3EC');
+      }
+      if (typeof window.saveAndApplyUiPrefs === 'function') {
+        window.saveAndApplyUiPrefs();
       }
     }
 
@@ -3241,19 +3532,52 @@
       return URL.createObjectURL(blob);
     }
 
-    async function beginCallRecording(mode) {
-      callRecordedChunks = [];
-      callRecorder = null;
+    async function getOrCreateCallStream(mode) {
       if (callMediaStream) {
-        callMediaStream.getTracks().forEach(t => t.stop());
-        callMediaStream = null;
+        const liveTracks = callMediaStream.getTracks().filter(t => t.readyState === 'live');
+        const hasAudio = liveTracks.some(t => t.kind === 'audio');
+        const hasVideo = liveTracks.some(t => t.kind === 'video');
+        if (hasAudio && (mode !== 'video' || hasVideo)) {
+          return callMediaStream;
+        }
       }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return null;
       try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') return;
+        const audioCfg = {
+          echoCancellation: typeof appSettings === 'undefined' ? true : appSettings.noiseSuppress !== false,
+          noiseSuppression: typeof appSettings === 'undefined' ? true : appSettings.noiseSuppress !== false,
+          autoGainControl: true
+        };
         callMediaStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: mode === 'video'
+          audio: audioCfg,
+          video: mode === 'video' ? { facingMode: 'user' } : false
         });
+        return callMediaStream;
+      } catch (err) {
+        // Fallback to audio-only if camera failed on video call
+        if (mode === 'video') {
+          try {
+            callMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+            showToast('Camera unavailable — continuing with voice audio');
+            return callMediaStream;
+          } catch (e2) {}
+        }
+        showToast('Microphone/Camera permission blocked — please allow in Settings');
+        return null;
+      }
+    }
+    window.getOrCreateCallStream = getOrCreateCallStream;
+
+    async function beginCallRecording(mode, existingStream) {
+      callRecordedChunks = [];
+      if (callRecorder && callRecorder.state !== 'inactive') {
+        try { callRecorder.stop(); } catch (e) {}
+      }
+      callRecorder = null;
+      try {
+        if (typeof MediaRecorder === 'undefined') return;
+        const stream = existingStream || await getOrCreateCallStream(mode);
+        if (!stream) return;
         const mime = mode === 'video' && MediaRecorder.isTypeSupported('video/webm')
           ? 'video/webm'
           : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
@@ -3262,7 +3586,7 @@
           recOpts.audioBitsPerSecond = 16000;
           if (mode === 'video') recOpts.videoBitsPerSecond = 120000;
         }
-        callRecorder = new MediaRecorder(callMediaStream, recOpts);
+        callRecorder = new MediaRecorder(stream, recOpts);
         callRecorder.ondataavailable = (e) => {
           if (e.data && e.data.size > 0) callRecordedChunks.push(e.data);
         };
@@ -3340,7 +3664,9 @@
       activeCallRoomId = room.id;
       currentCallMode = mode;
       callParticipants = [{ name: room.name, avatar: room.avatar, color: room.color || 'from-indigo-500 to-purple-600', email: room.email || '' }];
-      beginCallRecording(mode);
+      if (isAnsweringIncoming && callMediaStream) {
+        beginCallRecording(mode, callMediaStream);
+      }
       callSeconds = 0;
       isMuted = false;
       isCamOff = false;
@@ -4233,10 +4559,16 @@
     }
 
     // --- Render Chat View ---
-    function renderMessages() {
+    let _lastRenderedRoomId = null;
+    let _renderedMsgKeys = new Set();
+    let _lastMessagesRenderSig = '';
+
+    function renderMessages(forceRebuild = false) {
       const room = getActiveRoom();
       if (!room) {
         isChatThreadOpen = false;
+        _lastRenderedRoomId = null;
+        _lastMessagesRenderSig = '';
         renderChatHistory();
         return;
       }
@@ -4294,8 +4626,6 @@
         messagesContainer.style.backgroundSize = '';
         messagesContainer.style.backgroundPosition = '';
       }
-      messagesContainer.innerHTML = '';
-
       const query = searchQuery.trim().toLowerCase();
       const visibleMessages = query
         ? room.messages.filter(m =>
@@ -4305,17 +4635,44 @@
           )
         : room.messages;
 
+      const isRoomSwitch = (_lastRenderedRoomId !== room.id);
+      const renderSig = `${room.id}|${query}|${room.pinnedMessageId || ''}|${room.wallpaper || ''}|` +
+        visibleMessages.map(m => `${m.id}:${m.remoteId || ''}:${m.status || ''}:${m.seenAt || ''}:${m.text || ''}:${m.edited ? 1 : 0}:${m.deleted ? 1 : 0}:${m.reactions ? JSON.stringify(m.reactions) : ''}`).join('~');
+
+      if (!forceRebuild && !isRoomSwitch && renderSig === _lastMessagesRenderSig && messagesContainer.children.length > 0) {
+        return;
+      }
+
+      const prevScrollTop = messagesContainer.scrollTop;
+      const wasNearBottom = isRoomSwitch || ((messagesContainer.scrollHeight - messagesContainer.scrollTop - messagesContainer.clientHeight) < 120);
+      let hasBrandNewMsg = false;
+
+      if (isRoomSwitch) {
+        _renderedMsgKeys = new Set();
+        visibleMessages.forEach(m => _renderedMsgKeys.add(String(m.remoteId || m.id)));
+        _lastRenderedRoomId = room.id;
+      }
+      _lastMessagesRenderSig = renderSig;
+
+      messagesContainer.innerHTML = '';
+
       if (visibleMessages.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'text-center text-xs text-slate-400 py-10';
-        empty.textContent = `No messages matching "${searchQuery}"`;
+        empty.textContent = query ? `No messages matching "${searchQuery}"` : 'No messages yet — say hi!';
         messagesContainer.appendChild(empty);
         return;
       }
 
       visibleMessages.forEach(msg => {
+        const msgKey = String(msg.remoteId || msg.id);
+        const isBrandNew = !isRoomSwitch && !_renderedMsgKeys.has(msgKey);
+        if (isBrandNew) {
+          hasBrandNewMsg = true;
+          _renderedMsgKeys.add(msgKey);
+        }
         const wrapper = document.createElement('div');
-        wrapper.className = `tg-msg-anim group flex flex-col ${msg.isMe ? 'items-end' : 'items-start'}`;
+        wrapper.className = `${isBrandNew ? 'tg-msg-anim ' : ''}group flex flex-col ${msg.isMe ? 'items-end' : 'items-start'}`;
 
         if (!msg.isMe && room.type === 'group') {
           const senderLabel = document.createElement('span');
@@ -4681,7 +5038,11 @@
       });
 
       if (!query) {
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        if (isRoomSwitch || wasNearBottom || hasBrandNewMsg) {
+          messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        } else {
+          messagesContainer.scrollTop = prevScrollTop;
+        }
       }
     }
 
@@ -5883,15 +6244,16 @@
       }
       if (authError) authError.classList.add('hidden');
 
-      // Remember this Google account in device history for 1-tap selection
+      // Remember ONLY this user's own signed-in Google account on this device (never cloud users)
       try {
-        const savedAccts = JSON.parse(localStorage.getItem('chateams_google_accounts') || '[]');
+        localStorage.removeItem('chateams_google_accounts');
+        const savedAccts = JSON.parse(localStorage.getItem('chateams_device_accounts_v2') || '[]');
         const profile = resolveGoogleProfile(cleanEmail);
         const finalName = (displayName || '').trim() || profile.name;
         const idx = savedAccts.findIndex(a => a.email === cleanEmail);
         const entry = { email: cleanEmail, name: finalName, avatar: photoUrl || '' };
         if (idx >= 0) savedAccts[idx] = entry; else savedAccts.unshift(entry);
-        localStorage.setItem('chateams_google_accounts', JSON.stringify(savedAccts.slice(0, 8)));
+        localStorage.setItem('chateams_device_accounts_v2', JSON.stringify(savedAccts.slice(0, 5)));
 
         loadAccountStateForEmail(cleanEmail);
         if (photoUrl && appSettings) {
@@ -5948,53 +6310,60 @@
       if (!list) return;
       list.innerHTML = '';
       if (!accts.length) {
-        list.innerHTML = '<div class="p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-[11px] text-slate-600 dark:text-slate-300 text-center">Tap the box below and select your Gmail ID from your phone\'s Google Autofill strip above the keyboard.</div>';
+        list.innerHTML = '<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 text-center">Enter your Gmail ID below or select it from your phone\'s Google Autofill strip.</div>';
         return;
       }
       accts.forEach(acct => {
+        const row = document.createElement('div');
+        row.className = 'w-full flex items-center gap-2 p-2 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full flex items-center gap-3 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 dark:hover:bg-slate-800 transition text-left cursor-pointer';
+        btn.className = 'flex-1 min-w-0 flex items-center gap-3 text-left cursor-pointer';
         const av = acct.avatar
           ? `<img src="${acct.avatar}" class="w-9 h-9 rounded-full object-cover shrink-0" alt="" />`
           : `<div class="w-9 h-9 rounded-full ch-accent-bg text-white flex items-center justify-center text-xs font-bold shrink-0">${(acct.name || acct.email)[0].toUpperCase()}</div>`;
-        btn.innerHTML = `${av}<div class="min-w-0 flex-1"><p class="text-xs font-bold text-slate-900 dark:text-white truncate">${acct.name || acct.email}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${acct.email}</p></div><span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Tap →</span>`;
+        btn.innerHTML = `${av}<div class="min-w-0 flex-1"><p class="text-xs font-bold text-slate-900 dark:text-white truncate">${acct.name || acct.email}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${acct.email}</p></div>`;
         btn.addEventListener('click', () => {
           modal?.classList.add('hidden');
           completeGoogleLogin(acct.email, acct.name, acct.avatar);
         });
-        list.appendChild(btn);
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.title = 'Remove from this device';
+        rmBtn.className = 'w-7 h-7 rounded-full text-slate-400 hover:text-rose-500 hover:bg-slate-200/70 dark:hover:bg-slate-700 flex items-center justify-center text-xs font-bold shrink-0 cursor-pointer';
+        rmBtn.textContent = '✕';
+        rmBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const remaining = accts.filter(a => a.email !== acct.email);
+          try { localStorage.setItem('chateams_device_accounts_v2', JSON.stringify(remaining)); } catch {}
+          renderChooserAccountList(remaining, modal);
+        });
+        row.appendChild(btn);
+        row.appendChild(rmBtn);
+        list.appendChild(row);
       });
     }
 
     async function openGoogleAccountChooser(modeLabel) {
       const modal = document.getElementById('google-chooser-modal');
       const title = document.getElementById('chooser-title');
-      if (title) title.textContent = modeLabel === 'signup' ? 'Sign up with Google' : 'Choose a Google Account';
+      if (title) title.textContent = 'Sign in with Google';
+
+      // Clear legacy cloud-polluted account list so other users' emails are NEVER shown
+      try { localStorage.removeItem('chateams_google_accounts'); } catch {}
 
       let accts = [];
-      try { accts = JSON.parse(localStorage.getItem('chateams_google_accounts') || '[]'); } catch {}
+      try { accts = JSON.parse(localStorage.getItem('chateams_device_accounts_v2') || '[]'); } catch {}
       renderChooserAccountList(accts, modal);
       modal?.classList.remove('hidden');
 
       const inputEl = document.getElementById('chooser-autofill-email');
-      if (inputEl && accts.length === 0) {
-        setTimeout(() => { try { inputEl.focus(); } catch {} }, 120);
-      }
-
-      // Also merge any accounts found in Firebase Cloud so users can pick their account in 1 tap
-      try {
-        const cloudAccts = await fetchCloudGoogleAccounts();
-        if (cloudAccts.length > 0) {
-          const map = new Map();
-          [...accts, ...cloudAccts].forEach(a => {
-            if (a && a.email && !map.has(a.email)) map.set(a.email, a);
-          });
-          const merged = Array.from(map.values());
-          localStorage.setItem('chateams_google_accounts', JSON.stringify(merged.slice(0, 12)));
-          renderChooserAccountList(merged, modal);
+      if (inputEl) {
+        inputEl.value = '';
+        if (accts.length === 0) {
+          setTimeout(() => { try { inputEl.focus(); } catch {} }, 120);
         }
-      } catch (e) {}
+      }
     }
 
     async function handleGoogleOAuthFlow(modeLabel) {
@@ -6035,7 +6404,6 @@
     }
 
     googleSigninBtn?.addEventListener('click', () => handleGoogleOAuthFlow('signin'));
-    document.getElementById('google-signup-btn')?.addEventListener('click', () => handleGoogleOAuthFlow('signup'));
     document.getElementById('close-chooser-btn')?.addEventListener('click', () => {
       document.getElementById('google-chooser-modal')?.classList.add('hidden');
     });
@@ -6184,6 +6552,7 @@
     });
 
     setInterval(() => {
+      if (appSettings && appSettings.themeMode && appSettings.themeMode !== 'auto') return;
       const autoNight = shouldBeNightNow();
       if (autoNight !== isNightMode) {
         isNightMode = autoNight;
@@ -6780,25 +7149,93 @@
       playRingChime();
       ringtoneInterval = setInterval(playRingChime, 1800);
 
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(`Incoming ${mode === 'video' ? 'Video' : 'Voice'} Call · ${room.name}`, {
-            body: 'Tap to Answer or Decline on CHATEAMS',
-            icon: './icon.svg?v=2.8.0',
-            requireInteraction: true
-          });
-        } catch (e) {}
+      showChateamsSystemNotification(`Incoming ${mode === 'video' ? 'Video' : 'Voice'} Call · ${room.name}`, {
+        body: 'Tap to Answer or Decline on CHATEAMS',
+        tag: 'chateams-incoming-call',
+        requireInteraction: true
+      });
+    }
+
+    async function showChateamsSystemNotification(title, opts = {}) {
+      const notifOpts = {
+        body: opts.body || '',
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        tag: opts.tag || undefined,
+        renotify: !!opts.tag,
+        requireInteraction: !!opts.requireInteraction,
+        vibrate: [180, 80, 180]
+      };
+      if (!('Notification' in window) || Notification.permission !== 'granted') {
+        return false;
+      }
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && typeof reg.showNotification === 'function') {
+            await reg.showNotification(title, notifOpts);
+            return true;
+          }
+        }
+      } catch (e) {}
+      try {
+        new Notification(title, notifOpts);
+        return true;
+      } catch (e) {
+        return false;
       }
     }
+    window.showChateamsSystemNotification = showChateamsSystemNotification;
+
+    function refreshNotificationPermissionUI() {
+      const statusEl = document.getElementById('notif-perm-status');
+      const btn = document.getElementById('enable-push-btn');
+      const helpBox = document.getElementById('notif-blocked-help');
+      if (!statusEl || !btn) return;
+      if (!('Notification' in window)) {
+        statusEl.textContent = '⚠️ In-app alerts active (System push unsupported)';
+        btn.textContent = 'In-App Only';
+        helpBox?.classList.add('hidden');
+        return;
+      }
+      const perm = Notification.permission;
+      if (perm === 'granted') {
+        statusEl.textContent = '✅ Allowed — Background alerts active';
+        statusEl.className = 'text-[10px] font-semibold text-emerald-600 dark:text-emerald-400';
+        btn.textContent = '✓ Enabled';
+        helpBox?.classList.add('hidden');
+      } else if (perm === 'denied') {
+        statusEl.textContent = '🚫 Blocked in browser/phone settings';
+        statusEl.className = 'text-[10px] font-semibold text-rose-600 dark:text-rose-400';
+        btn.textContent = 'How to Unblock';
+        helpBox?.classList.remove('hidden');
+      } else {
+        statusEl.textContent = '⚪ Tap Enable to allow message & call alerts';
+        statusEl.className = 'text-[10px] font-semibold text-slate-500 dark:text-slate-400';
+        btn.textContent = 'Enable Alerts';
+        helpBox?.classList.add('hidden');
+      }
+    }
+    refreshNotificationPermissionUI();
+    window.addEventListener('focus', refreshNotificationPermissionUI);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshNotificationPermissionUI(); });
 
     document.getElementById('decline-incoming-btn').addEventListener('click', () => {
       stopIncomingRingtone();
       document.getElementById('incoming-call-modal').classList.add('hidden');
-      if (pendingIncomingCall && pendingIncomingCall.room) {
-        pendingIncomingCall.room.messages.push({
+      const declinedCall = pendingIncomingCall;
+      pendingIncomingCall = null;
+      if (declinedCall && declinedCall.room) {
+        if (declinedCall.room.email && typeof window.sendCallSignal === 'function') {
+          window.sendCallSignal(declinedCall.room.email.toLowerCase(), {
+            type: 'chateams_call_decline',
+            mode: declinedCall.mode || 'voice'
+          });
+        }
+        declinedCall.room.messages.push({
           id: nextId++,
-          sender: pendingIncomingCall.room.name,
-          text: `📵 Missed ${pendingIncomingCall.mode} call`,
+          sender: declinedCall.room.name,
+          text: `📵 Missed ${declinedCall.mode} call`,
           time: getCurrentTime(),
           isMe: false,
           reactions: {}
@@ -6806,41 +7243,64 @@
         saveState();
         renderApp();
       }
-      pendingIncomingCall = null;
+      if (typeof window.closeIncomingMediaCallOnly === 'function') {
+        window.closeIncomingMediaCallOnly();
+      }
       showToast('Call declined');
     });
 
-    document.getElementById('accept-incoming-btn').addEventListener('click', () => {
+    document.getElementById('accept-incoming-btn').addEventListener('click', async () => {
       stopIncomingRingtone();
       document.getElementById('incoming-call-modal').classList.add('hidden');
-      if (pendingIncomingCall) {
-        const { mode, room } = pendingIncomingCall;
-        pendingIncomingCall = null;
-        startCall(mode, room, true);
+      const incoming = pendingIncomingCall;
+      pendingIncomingCall = null;
+      if (!incoming || !incoming.room) return;
+      const { mode, room } = incoming;
+      if (typeof window.handleAcceptIncomingLiveCall === 'function') {
+        await window.handleAcceptIncomingLiveCall(room, mode);
       }
+      startCall(mode, room, true);
     });
 
     document.getElementById('enable-push-btn').addEventListener('click', async () => {
-      if (!('Notification' in window)) { showToast('Browser notifications not supported here'); return; }
+      if (!('Notification' in window)) {
+        showToast('In-app sound & banner alerts are active');
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        document.getElementById('notif-blocked-help')?.classList.remove('hidden');
+        showToast('Notifications blocked — allow in browser 🔒 or Android App Settings');
+        refreshNotificationPermissionUI();
+        return;
+      }
       try {
         const perm = await Notification.requestPermission();
-        showToast(perm === 'granted' ? 'Background notifications enabled! 🔔' : 'Notification permission not granted');
+        refreshNotificationPermissionUI();
+        if (perm === 'granted') {
+          showToast('Background notifications enabled! 🔔');
+          showChateamsSystemNotification('CHATEAMS Alerts Enabled', {
+            body: 'You will now receive message & call notifications.'
+          });
+        } else {
+          document.getElementById('notif-blocked-help')?.classList.remove('hidden');
+          showToast('Notification permission blocked — enable in Settings');
+        }
       } catch (e) {
-        showToast('Notification permission unavailable in preview');
+        showToast('Notification permission unavailable in this view');
       }
     });
 
-    document.getElementById('test-msg-notif-btn').addEventListener('click', () => {
+    document.getElementById('test-msg-notif-btn').addEventListener('click', async () => {
       settingsModal.classList.add('hidden');
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification('CHATEAMS Cloud Alert', {
-            body: 'Background notifications are active and working!',
-            icon: './icon.svg?v=2.8.0'
-          });
-        } catch (e) {}
+      const sent = await showChateamsSystemNotification('CHATEAMS Cloud Alert', {
+        body: 'Background notifications are active and working!',
+        tag: 'chateams-test'
+      });
+      if (sent) {
+        showToast('🔔 System notification sent!');
+      } else {
+        showToast('🔔 In-app alert active (Enable system notifications in Settings)');
       }
-      showToast('🔔 Background notification test sent!');
     });
 
     document.getElementById('test-voice-ring-btn').addEventListener('click', () => {
@@ -7355,12 +7815,18 @@
           saveState();
           renderApp();
 
-          if (!packet.silent) {
+          if (!packet.silent && !targetRoom.muted) {
             try { playMessageTone(); } catch (e) {}
             if (appSettings.vibrate !== false && navigator.vibrate) {
               try { navigator.vibrate([120, 60, 120]); } catch (e) {}
             }
             showToast(`📩 ${targetRoom.name}: ${String(packet.text || 'Attachment').slice(0, 40)}`);
+            if ((document.hidden || !isViewingNow) && typeof window.showChateamsSystemNotification === 'function') {
+              window.showChateamsSystemNotification(targetRoom.name, {
+                body: String(packet.text || '📎 New attachment').slice(0, 100),
+                tag: `chateams-msg-${targetRoom.id}`
+              });
+            }
           }
 
           // Auto-reply if Busy / Driving mode is enabled
@@ -7459,16 +7925,36 @@
             renderApp();
           }
         } else if (packet.type === 'chateams_call_offer') {
+          // Ignore stale call offers older than 45 seconds (e.g. from Firebase history)
+          if (packet.createdAtMs && (Date.now() - Number(packet.createdAtMs)) > 45000) return;
+          const offerKey = packet.remoteId || `${fromEmail}_${Math.floor((packet.createdAtMs || Date.now()) / 15000)}`;
+          if (processedCallSignalIds.has(offerKey)) return;
+          processedCallSignalIds.add(offerKey);
           const callerRoom = findOrCreateDmRoom(fromEmail, packet.fromName);
           saveState();
           renderSidebar();
-          triggerIncomingCall(packet.mode || 'voice', callerRoom);
+          // Don't re-open incoming modal if already in an active call with this caller
+          if (callModal.classList.contains('hidden') && document.getElementById('incoming-call-modal')?.classList.contains('hidden')) {
+            triggerIncomingCall(packet.mode || 'voice', callerRoom);
+          }
         } else if (packet.type === 'chateams_call_accept') {
+          if (packet.createdAtMs && (Date.now() - Number(packet.createdAtMs)) > 45000) return;
+          const accKey = packet.remoteId || `acc_${fromEmail}_${Math.floor((packet.createdAtMs || Date.now()) / 10000)}`;
+          if (processedCallSignalIds.has(accKey)) return;
+          processedCallSignalIds.add(accKey);
           onRemoteCallAnswered();
+          // If WebRTC media call wasn't established yet (e.g. receiver just came online), dial media now!
+          if (!activeMediaCall && typeof window.dialPeerMediaNow === 'function') {
+            window.dialPeerMediaNow(fromEmail, packet.mode || currentCallMode || 'voice');
+          }
         } else if (packet.type === 'chateams_call_decline') {
+          if (packet.createdAtMs && (Date.now() - Number(packet.createdAtMs)) > 45000) return;
           onRemoteCallDeclined('Call Declined by recipient');
         } else if (packet.type === 'chateams_call_end') {
+          if (packet.createdAtMs && (Date.now() - Number(packet.createdAtMs)) > 45000) return;
           stopIncomingRingtone();
+          acceptedIncomingCallMeta = null;
+          pendingIncomingCall = null;
           document.getElementById('incoming-call-modal')?.classList.add('hidden');
           if (!callModal.classList.contains('hidden')) {
             endCall(true);
@@ -7683,16 +8169,19 @@
 
       function mergeCloudAccountSnapshot(data) {
         if (!data) return;
+        let changed = false;
         if (Array.isArray(data.rooms)) {
           data.rooms.forEach(cloudRoom => {
             if (!cloudRoom || LEGACY_DEMO_IDS.has(cloudRoom.id)) return;
             const localRoom = rooms.find(r => r.id === cloudRoom.id || (r.type === 'dm' && r.email && cloudRoom.email && r.email.toLowerCase() === cloudRoom.email.toLowerCase()));
             if (!localRoom) {
               rooms.push(cloudRoom);
+              changed = true;
             } else if (Array.isArray(cloudRoom.messages)) {
               cloudRoom.messages.forEach(cm => {
                 if (!localRoom.messages.some(lm => (lm.remoteId && lm.remoteId === cm.remoteId) || (lm.text === cm.text && lm.time === cm.time))) {
                   localRoom.messages.push(cm);
+                  changed = true;
                 }
               });
             }
@@ -7702,11 +8191,14 @@
           data.notes.forEach(cn => {
             if (!notes.some(ln => ln.title === cn.title && ln.body === cn.body)) {
               notes.push(cn);
+              changed = true;
             }
           });
         }
-        saveState();
-        renderApp();
+        if (changed) {
+          saveState();
+          renderApp();
+        }
       }
 
       window.syncSingleContactGmailProfile = async function (peerEmail, showFeedback = false) {
@@ -7805,14 +8297,24 @@
         };
       }
 
-      function initFirebaseLive() {
+      let lastFirebaseInitKey = null;
+      const processedCallSignalIds = new Set();
+      let acceptedIncomingCallMeta = null;
+
+      function initFirebaseLive(forceReinit = false) {
+        const fb = appSettings && appSettings.firebase;
+        if (!fb || (!fb.apiKey && !fb.databaseURL && !fb.projectId) || typeof firebase === 'undefined' || !currentUser) return;
+
+        const fbKey = `${currentUser.email.toLowerCase()}|${fb.apiKey || ''}|${fb.projectId || ''}|${fb.databaseURL || ''}`;
+        if (!forceReinit && lastFirebaseInitKey === fbKey && (firestoreDb || realtimeDb)) {
+          return;
+        }
+        lastFirebaseInitKey = fbKey;
+
         if (firestoreUnsub) { try { firestoreUnsub(); } catch (e) {} firestoreUnsub = null; }
         if (rtdbRef) { try { rtdbRef.off(); } catch (e) {} rtdbRef = null; }
         firestoreDb = null;
         realtimeDb = null;
-
-        const fb = appSettings && appSettings.firebase;
-        if (!fb || (!fb.apiKey && !fb.databaseURL && !fb.projectId) || typeof firebase === 'undefined' || !currentUser) return;
 
         try {
           const cfg = {
@@ -7891,6 +8393,39 @@
         });
       };
 
+      window.dialPeerMediaNow = async function (targetEmail, mode) {
+        if (!currentUser || !targetEmail) return;
+        const cleanTo = targetEmail.toLowerCase();
+        if (!peerInstance || peerInstance.destroyed) initPeerLive();
+        const stream = typeof window.getOrCreateCallStream === 'function'
+          ? await window.getOrCreateCallStream(mode)
+          : null;
+        if (stream && typeof beginCallRecording === 'function') {
+          beginCallRecording(mode, stream);
+        }
+        if (!peerInstance || !peerReady || !stream) return;
+        try {
+          const mCall = peerInstance.call(emailToPeerId(cleanTo), stream, {
+            metadata: {
+              fromEmail: currentUser.email.toLowerCase(),
+              fromName: currentUser.name,
+              mode: mode
+            }
+          });
+          if (mCall) {
+            activeMediaCall = mCall;
+            mCall.on('stream', (remoteStream) => {
+              onRemoteCallAnswered();
+              attachRemoteMediaStream(remoteStream, mode);
+            });
+            mCall.on('close', () => {
+              if (!callModal.classList.contains('hidden')) endCall(true);
+            });
+            mCall.on('error', () => {});
+          }
+        } catch (e) {}
+      };
+
       window.initiateLiveNetworkCall = async function (room, mode) {
         if (!currentUser || !room || !room.email) return;
         const targetEmail = room.email.toLowerCase();
@@ -7898,78 +8433,46 @@
         // 1. Send instant signaling offer via DataChannel & Google Cloud
         window.sendCallSignal(targetEmail, {
           type: 'chateams_call_offer',
-          mode: mode
+          mode: mode,
+          createdAtMs: Date.now()
         });
 
-        // 2. Open WebRTC media stream and call target Peer ID
-        if (peerInstance && peerReady && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({
-              audio: {
-                echoCancellation: appSettings.noiseSuppress !== false,
-                noiseSuppression: appSettings.noiseSuppress !== false
-              },
-              video: mode === 'video'
-            });
-            callMediaStream = stream;
-            const mCall = peerInstance.call(emailToPeerId(targetEmail), stream, {
-              metadata: {
-                fromEmail: currentUser.email.toLowerCase(),
-                fromName: currentUser.name,
-                mode: mode
-              }
-            });
-            if (mCall) {
-              activeMediaCall = mCall;
-              mCall.on('stream', (remoteStream) => {
-                onRemoteCallAnswered();
-                attachRemoteMediaStream(remoteStream, mode);
-              });
-              mCall.on('close', () => {
-                if (!callModal.classList.contains('hidden')) endCall(true);
-              });
-            }
-          } catch (e) {}
-        }
+        // 2. Open WebRTC media stream once and call target Peer ID
+        await window.dialPeerMediaNow(targetEmail, mode);
       };
 
-      // Wire Answer / Decline buttons on Incoming Call Screen to notify the caller!
-      document.getElementById('accept-incoming-btn')?.addEventListener('click', async () => {
-        if (pendingIncomingCall && pendingIncomingCall.room && pendingIncomingCall.room.email) {
-          const callerEmail = pendingIncomingCall.room.email.toLowerCase();
-          const mode = pendingIncomingCall.mode || 'voice';
-          window.sendCallSignal(callerEmail, { type: 'chateams_call_accept', mode });
-          if (incomingMediaCall && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            try {
-              const myStream = await navigator.mediaDevices.getUserMedia({
-                audio: { echoCancellation: true, noiseSuppression: true },
-                video: mode === 'video'
-              });
-              callMediaStream = myStream;
-              incomingMediaCall.answer(myStream);
-              incomingMediaCall.on('stream', (remStream) => {
-                attachRemoteMediaStream(remStream, mode);
-              });
-            } catch (e) {
-              try { incomingMediaCall.answer(); } catch (err) {}
-            }
-          }
-        }
-      }, true);
-
-      document.getElementById('decline-incoming-btn')?.addEventListener('click', () => {
-        if (pendingIncomingCall && pendingIncomingCall.room && pendingIncomingCall.room.email) {
-          window.sendCallSignal(pendingIncomingCall.room.email.toLowerCase(), {
-            type: 'chateams_call_decline',
-            mode: pendingIncomingCall.mode || 'voice'
-          });
-        }
+      window.closeIncomingMediaCallOnly = function () {
+        acceptedIncomingCallMeta = null;
         if (incomingMediaCall) {
           try { incomingMediaCall.close(); } catch (e) {}
           incomingMediaCall = null;
         }
-      }, true);
+      };
 
+      window.handleAcceptIncomingLiveCall = async function (room, mode) {
+        if (!room || !room.email) return;
+        const callerEmail = room.email.toLowerCase();
+        acceptedIncomingCallMeta = { email: callerEmail, mode: mode || 'voice', at: Date.now() };
+        window.sendCallSignal(callerEmail, { type: 'chateams_call_accept', mode: mode || 'voice', createdAtMs: Date.now() });
+        const myStream = typeof window.getOrCreateCallStream === 'function'
+          ? await window.getOrCreateCallStream(mode || 'voice')
+          : null;
+        if (incomingMediaCall) {
+          try {
+            if (myStream) incomingMediaCall.answer(myStream);
+            else incomingMediaCall.answer();
+            activeMediaCall = incomingMediaCall;
+            incomingMediaCall.on('stream', (remStream) => {
+              attachRemoteMediaStream(remStream, mode || 'voice');
+            });
+            incomingMediaCall.on('close', () => {
+              if (!callModal.classList.contains('hidden')) endCall(true);
+            });
+          } catch (e) {}
+        }
+      };
+
+      let peerReconnectTimer = null;
       function initPeerLive() {
         if (!currentUser || !currentUser.email || typeof Peer === 'undefined') return;
         const myEmail = currentUser.email.toLowerCase();
@@ -7985,13 +8488,26 @@
             iceServers: [
               { urls: 'stun:stun.l.google.com:19302' },
               { urls: 'stun:stun1.l.google.com:19302' },
-              { urls: 'stun:stun2.l.google.com:19302' }
-            ]
+              { urls: 'stun:stun2.l.google.com:19302' },
+              { urls: 'stun:stun.relay.metered.ca:80' },
+              {
+                urls: 'turn:global.relay.metered.ca:80',
+                username: 'e8dd65b92f6dde43c1230c81',
+                credential: 'q9M2v4F2m8N7p1R3'
+              },
+              {
+                urls: 'turn:global.relay.metered.ca:443?transport=tcp',
+                username: 'e8dd65b92f6dde43c1230c81',
+                credential: 'q9M2v4F2m8N7p1R3'
+              }
+            ],
+            iceCandidatePoolSize: 4
           }
         });
 
         peerInstance.on('open', () => {
           peerReady = true;
+          if (peerReconnectTimer) { clearTimeout(peerReconnectTimer); peerReconnectTimer = null; }
           setCloudStatusUI((firestoreDb || realtimeDb) ? '🟢 Google Cloud Live' : '🟢 Cloud Active', !!(firestoreDb || realtimeDb));
           flushP2PPending();
           // Request history sync from contacts on startup
@@ -8013,26 +8529,68 @@
           conn.on('data', (data) => handleIncomingNetworkData(data));
         });
 
-        peerInstance.on('call', (mediaCall) => {
+        peerInstance.on('call', async (mediaCall) => {
           incomingMediaCall = mediaCall;
           const meta = mediaCall.metadata || {};
-          if (meta.fromEmail) {
-            const callerRoom = findOrCreateDmRoom(meta.fromEmail, meta.fromName);
+          const fromEmail = String(meta.fromEmail || '').toLowerCase();
+          const callMode = meta.mode || 'voice';
+
+          // If user ALREADY tapped Answer via Cloud offer just moments ago, auto-answer media immediately!
+          if (
+            acceptedIncomingCallMeta &&
+            (Date.now() - acceptedIncomingCallMeta.at) < 30000 &&
+            (!fromEmail || acceptedIncomingCallMeta.email === fromEmail)
+          ) {
+            try {
+              const myStream = typeof window.getOrCreateCallStream === 'function'
+                ? await window.getOrCreateCallStream(callMode)
+                : callMediaStream;
+              if (myStream) mediaCall.answer(myStream);
+              else mediaCall.answer();
+              activeMediaCall = mediaCall;
+              mediaCall.on('stream', (remStream) => {
+                attachRemoteMediaStream(remStream, callMode);
+              });
+              mediaCall.on('close', () => {
+                if (!callModal.classList.contains('hidden')) endCall(true);
+              });
+            } catch (e) {}
+            return;
+          }
+
+          if (fromEmail) {
+            const callerRoom = findOrCreateDmRoom(fromEmail, meta.fromName);
             saveState();
             renderSidebar();
-            if (document.getElementById('incoming-call-modal')?.classList.contains('hidden')) {
-              triggerIncomingCall(meta.mode || 'voice', callerRoom);
+            if (callModal.classList.contains('hidden') && document.getElementById('incoming-call-modal')?.classList.contains('hidden')) {
+              triggerIncomingCall(callMode, callerRoom);
             }
           }
         });
 
         peerInstance.on('disconnected', () => {
           peerReady = false;
-          try { peerInstance.reconnect(); } catch (e) {}
+          if (!peerReconnectTimer) {
+            peerReconnectTimer = setTimeout(() => {
+              peerReconnectTimer = null;
+              try { if (peerInstance && !peerInstance.destroyed) peerInstance.reconnect(); } catch (e) {}
+            }, 2500);
+          }
         });
 
-        peerInstance.on('error', () => {
-          peerReady = false;
+        peerInstance.on('error', (err) => {
+          if (err && (err.type === 'peer-unavailable' || err.type === 'network' || err.type === 'server-error')) {
+            // Do not permanently kill peerReady on peer-unavailable (normal when target is offline)
+            if (err.type !== 'peer-unavailable') {
+              peerReady = false;
+              if (!peerReconnectTimer) {
+                peerReconnectTimer = setTimeout(() => {
+                  peerReconnectTimer = null;
+                  try { if (peerInstance && !peerInstance.destroyed) peerInstance.reconnect(); } catch (e) {}
+                }, 4000);
+              }
+            }
+          }
         });
       }
 
@@ -8107,7 +8665,7 @@
         if (document.getElementById('fb-auth-domain')) document.getElementById('fb-auth-domain').value = parsed.databaseURL || parsed.authDomain || '';
         saveSettings();
         syncSettingsUI();
-        initFirebaseLive();
+        initFirebaseLive(true);
         showToast('☁️ Connected to Google Cloud Sync!');
       });
 
@@ -9128,36 +9686,35 @@
     // === CHATEAMS v2.1 Interface & Settings Controller ===
     (function initInterfaceAndFab() {
       const ACCENT_MAP = {
-        mono:    { c: '#111111', h: '#000000', s: 'rgba(17,17,17,0.08)' },
-        indigo:  { c: '#4f46e5', h: '#4338ca', s: 'rgba(79,70,229,0.12)' },
-        emerald: { c: '#2e8b57', h: '#247347', s: 'rgba(46,139,87,0.14)' },
-        sky:     { c: '#0284c7', h: '#0369a1', s: 'rgba(2,132,199,0.12)' },
-        violet:  { c: '#7c3aed', h: '#6d28d9', s: 'rgba(124,58,237,0.12)' },
-        rose:    { c: '#e11d48', h: '#be123c', s: 'rgba(225,29,72,0.12)' },
-        amber:   { c: '#d97706', h: '#b45309', s: 'rgba(217,119,6,0.12)' }
+        matcha:  { c: '#C5E876', h: '#B4DC5D', s: 'rgba(197,232,118,0.24)', ink: '#16332B', darkC: '#BCEB5E', darkH: '#A8DD42', darkInk: '#0C1A14' },
+        mono:    { c: '#111111', h: '#000000', s: 'rgba(17,17,17,0.08)', ink: '#ffffff', darkC: '#ffffff', darkH: '#e5e5e5', darkInk: '#0a0a0a' },
+        indigo:  { c: '#4f46e5', h: '#4338ca', s: 'rgba(79,70,229,0.12)', ink: '#ffffff' },
+        emerald: { c: '#2e8b57', h: '#247347', s: 'rgba(46,139,87,0.14)', ink: '#ffffff' },
+        sky:     { c: '#0284c7', h: '#0369a1', s: 'rgba(2,132,199,0.12)', ink: '#ffffff' },
+        violet:  { c: '#7c3aed', h: '#6d28d9', s: 'rgba(124,58,237,0.12)', ink: '#ffffff' },
+        rose:    { c: '#e11d48', h: '#be123c', s: 'rgba(225,29,72,0.12)', ink: '#ffffff' },
+        amber:   { c: '#d97706', h: '#b45309', s: 'rgba(217,119,6,0.12)', ink: '#ffffff' }
       };
 
       const defaultPrefs = {
-        accent: 'mono',
+        accent: 'matcha',
         listStyle: 'clean',
         defaultFilter: 'all',
         fontSize: 'md',
-        bubbleStyle: 'pill',
+        bubbleStyle: 'modern',
         showNavLabels: true,
         pillMigrated: true,
-        bwThemeMigrated: true
+        bwThemeMigrated: true,
+        matchaThemeMigrated: true
       };
 
       try {
         const storedPrefs = JSON.parse(localStorage.getItem('chateams_ui_prefs') || '{}');
         window.uiPrefs = Object.assign({}, defaultPrefs, storedPrefs);
-        if (!storedPrefs.pillMigrated) {
-          window.uiPrefs.bubbleStyle = 'pill';
-          window.uiPrefs.pillMigrated = true;
-        }
-        if (!storedPrefs.bwThemeMigrated) {
-          window.uiPrefs.accent = 'mono';
-          window.uiPrefs.bwThemeMigrated = true;
+        if (!storedPrefs.matchaThemeMigrated) {
+          window.uiPrefs.accent = 'matcha';
+          window.uiPrefs.bubbleStyle = 'modern';
+          window.uiPrefs.matchaThemeMigrated = true;
         }
       } catch {
         window.uiPrefs = Object.assign({}, defaultPrefs);
@@ -9166,10 +9723,16 @@
 
       function saveAndApplyUiPrefs() {
         try { localStorage.setItem('chateams_ui_prefs', JSON.stringify(window.uiPrefs)); } catch {}
-        const acc = ACCENT_MAP[window.uiPrefs.accent] || ACCENT_MAP.mono;
-        document.documentElement.style.setProperty('--ch-accent', acc.c);
-        document.documentElement.style.setProperty('--ch-accent-hover', acc.h);
+        const isDarkNow = document.documentElement.classList.contains('dark');
+        const accentKey = window.uiPrefs.accent || 'matcha';
+        const acc = ACCENT_MAP[accentKey] || ACCENT_MAP.matcha;
+        const cVal = (isDarkNow && acc.darkC) ? acc.darkC : acc.c;
+        const hVal = (isDarkNow && acc.darkH) ? acc.darkH : acc.h;
+        const ink = (isDarkNow && acc.darkInk) ? acc.darkInk : (acc.ink || '#ffffff');
+        document.documentElement.style.setProperty('--ch-accent', cVal);
+        document.documentElement.style.setProperty('--ch-accent-hover', hVal);
         document.documentElement.style.setProperty('--ch-accent-soft', acc.s);
+        document.documentElement.style.setProperty('--ch-accent-ink', ink);
 
         document.body.classList.remove('font-sm', 'font-md', 'font-lg', 'bubble-pill', 'bubble-modern', 'bubble-classic', 'bubble-minimal', 'hide-nav-labels');
         document.body.classList.add('font-' + (window.uiPrefs.fontSize || 'md'));
@@ -9177,9 +9740,19 @@
         if (!window.uiPrefs.showNavLabels) document.body.classList.add('hide-nav-labels');
 
         document.querySelectorAll('[data-accent]').forEach(btn => {
-          btn.style.outline = btn.dataset.accent === window.uiPrefs.accent ? '2px solid currentColor' : 'none';
+          const isSel = btn.dataset.accent === accentKey;
+          btn.style.outline = isSel ? (isDarkNow ? '2.5px solid #ffffff' : '2.5px solid #111111') : 'none';
           btn.style.outlineOffset = '2px';
         });
+
+        const lBtn = document.getElementById('ui-theme-light-btn');
+        const dBtn = document.getElementById('ui-theme-dark-btn');
+        if (lBtn && dBtn) {
+          lBtn.style.outline = !isDarkNow ? '2px solid #111111' : 'none';
+          lBtn.style.outlineOffset = '1px';
+          dBtn.style.outline = isDarkNow ? '2px solid #ffffff' : 'none';
+          dBtn.style.outlineOffset = '1px';
+        }
 
         const lsSel = document.getElementById('ui-list-style-select');
         const dfSel = document.getElementById('ui-default-filter-select');
@@ -9241,22 +9814,36 @@
         }
       });
 
+      window.saveAndApplyUiPrefs = saveAndApplyUiPrefs;
+
       // Wire Interface Settings Controls
       document.getElementById('ui-theme-light-btn')?.addEventListener('click', () => {
         isNightMode = false;
+        if (typeof appSettings !== 'undefined' && appSettings) appSettings.themeMode = 'light';
+        const tmSel = document.getElementById('theme-mode-select');
+        if (tmSel) tmSel.value = 'light';
         try { localStorage.setItem('chateams_dark', 'false'); } catch {}
+        if (typeof saveSettings === 'function') saveSettings();
         if (typeof applyTheme === 'function') applyTheme();
+        showToast('☀️ Light Mode enabled');
       });
       document.getElementById('ui-theme-dark-btn')?.addEventListener('click', () => {
         isNightMode = true;
+        if (typeof appSettings !== 'undefined' && appSettings) appSettings.themeMode = 'dark';
+        const tmSel = document.getElementById('theme-mode-select');
+        if (tmSel) tmSel.value = 'dark';
         try { localStorage.setItem('chateams_dark', 'true'); } catch {}
+        if (typeof saveSettings === 'function') saveSettings();
         if (typeof applyTheme === 'function') applyTheme();
+        showToast('🌙 Dark Mode enabled');
       });
       document.querySelectorAll('[data-accent]').forEach(btn => {
         btn.addEventListener('click', () => {
           window.uiPrefs.accent = btn.dataset.accent;
           saveAndApplyUiPrefs();
           if (typeof renderChatHistory === 'function') renderChatHistory();
+          if (typeof renderMessages === 'function') renderMessages(true);
+          showToast(`🎨 Accent updated: ${btn.title || btn.dataset.accent}`);
         });
       });
       document.getElementById('ui-list-style-select')?.addEventListener('change', (e) => {
@@ -9538,10 +10125,108 @@
         });
         bar.classList.remove('hidden');
       }
-      const msgObserver = new MutationObserver(() => refreshSmartRepliesAndCounts());
+      let _smartReplyTimer = null;
+      const msgObserver = new MutationObserver(() => {
+        if (_smartReplyTimer) clearTimeout(_smartReplyTimer);
+        _smartReplyTimer = setTimeout(refreshSmartRepliesAndCounts, 160);
+      });
       const msgNode = document.getElementById('messages');
       if (msgNode) msgObserver.observe(msgNode, { childList: true });
       setTimeout(refreshSmartRepliesAndCounts, 300);
+
+      // === CHATEAMS Hardware & Gesture Back Button Controller (Android APK + Mobile PWA) ===
+      let _lastBackExitTap = 0;
+      window.handleChateamsBackButton = function () {
+        try {
+          // 1. Close any open floating menus / popovers
+          const popovers = ['fab-new-menu', 'attach-menu', 'effects-menu', 'send-options-menu', 'emoji-gif-popover', 'mobile-chat-more-menu'];
+          for (const pid of popovers) {
+            const el = document.getElementById(pid);
+            if (el && !el.classList.contains('hidden')) {
+              el.classList.add('hidden');
+              return 'handled';
+            }
+          }
+
+          // 2. Close active modals (highest priority first)
+          const modals = [
+            'google-chooser-modal', 'call-add-modal', 'dev-pin-modal', 'vault-pin-modal',
+            'status-viewers-modal', 'status-viewer-modal', 'album-gallery-modal',
+            'unlimited-share-modal', 'batch-media-modal', 'schedule-modal', 'edit-msg-modal',
+            'poll-modal', 'wallpaper-modal', 'location-modal', 'contact-modal',
+            'dm-modal', 'manage-members-modal', 'broadcast-modal', 'channel-modal',
+            'add-status-modal', 'settings-modal'
+          ];
+          for (const mid of modals) {
+            const el = document.getElementById(mid);
+            if (el && !el.classList.contains('hidden')) {
+              if (mid === 'status-viewer-modal' && typeof closeStatusViewer === 'function') {
+                closeStatusViewer();
+              } else {
+                el.classList.add('hidden');
+              }
+              return 'handled';
+            }
+          }
+
+          // 3. Close Contact Profile page if open
+          const profPage = document.getElementById('contact-profile-page');
+          if (profPage && !profPage.classList.contains('hidden')) {
+            profPage.classList.add('hidden');
+            return 'handled';
+          }
+
+          // 4. Close Search Bar if open
+          const searchWrap = document.getElementById('search-box-wrap');
+          if (searchWrap && !searchWrap.classList.contains('hidden')) {
+            searchWrap.classList.add('hidden');
+            if (typeof searchQuery !== 'undefined') searchQuery = '';
+            const si = document.getElementById('search-input');
+            if (si) si.value = '';
+            if (typeof renderApp === 'function') renderApp();
+            return 'handled';
+          }
+
+          // 5. If inside an open chat thread, go back to Chats list
+          if (typeof activeView !== 'undefined' && activeView === 'chat' && typeof isChatThreadOpen !== 'undefined' && isChatThreadOpen) {
+            isChatThreadOpen = false;
+            if (typeof renderApp === 'function') renderApp();
+            return 'handled';
+          }
+
+          // 6. If on Calls / Status / Takeaways tab, switch back to Chats tab
+          if (typeof activeView !== 'undefined' && activeView !== 'chat') {
+            activeView = 'chat';
+            if (typeof isChatThreadOpen !== 'undefined') isChatThreadOpen = false;
+            if (typeof renderApp === 'function') renderApp();
+            return 'handled';
+          }
+
+          // 7. Already on Home Chats list (or Sign-In screen): double-tap Back within 2s to exit
+          const now = Date.now();
+          if (now - _lastBackExitTap > 2000) {
+            _lastBackExitTap = now;
+            if (typeof showToast === 'function') showToast('Press back again to exit CHATEAMS');
+            return 'handled';
+          }
+          return 'exit';
+        } catch (e) {
+          return 'handled';
+        }
+      };
+
+      // Mobile PWA / Browser Back Swipe Guard via History API
+      try {
+        if (window.history && window.history.pushState) {
+          window.history.pushState({ chateamsGuard: true }, '');
+          window.addEventListener('popstate', () => {
+            const res = window.handleChateamsBackButton();
+            if (res === 'handled') {
+              window.history.pushState({ chateamsGuard: true }, '');
+            }
+          });
+        }
+      } catch (e) {}
     })();
   </script>
 </body>

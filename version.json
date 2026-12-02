@@ -1,7 +1,7 @@
 {
-  "version": "2.9.0",
-  "build": 2900,
-  "releasedAt": "2026-11-29",
+  "version": "3.0.1",
+  "build": 3010,
+  "releasedAt": "2026-12-03",
   "channel": "production",
-  "notes": "CHATEAMS v2.9 \u2014 Pure White & Black Monochrome Theme across exterior, interior, headers, bubbles, and navigation."
+  "notes": "CHATEAMS v3.0.1 \u2014 Updated Settings page to Warm Cream, Matcha & Coral floating card format and removed Themes option."
 }
