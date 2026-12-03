@@ -1,14 +1,11 @@
 {
   "appId": "com.chateams.app",
   "appName": "CHATEAMS",
-  "webDir": "www",
-  "backgroundColor": "#ffffff",
-  "server": {
-    "androidScheme": "https"
-  },
-  "android": {
-    "allowMixedContent": true,
-    "captureInput": true,
-    "webContentsDebuggingEnabled": false
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
   }
 }

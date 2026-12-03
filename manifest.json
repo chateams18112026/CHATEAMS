@@ -1,66 +1,24 @@
 {
-  "id": "/chateams-v2.7",
   "name": "CHATEAMS",
   "short_name": "CHATEAMS",
-  "version": "3.3.0",
-  "description": "CHATEAMS \u2014 Cloud Messenger, Voice & Video Calls, Status & Takeaways.",
-  "start_url": "./index.html?v=3.3.0",
+  "description": "CHATEAMS — Messaging, HD Voice & Video Calls, Status & Cloud Sync",
+  "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#F6F4FB",
   "theme_color": "#F6F4FB",
+  "orientation": "any",
   "icons": [
     {
-      "src": "icon-192.png?v=3.3.0",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "icon-192.png?v=3.3.0",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icon-512.png?v=3.3.0",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png?v=3.3.0",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icon.svg?v=3.3.0",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
-  ],
-  "share_target": {
-    "action": "./index.html?share_target=1",
-    "method": "POST",
-    "enctype": "multipart/form-data",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url",
-      "files": [
-        {
-          "name": "media",
-          "accept": [
-            "image/*",
-            "video/*",
-            "audio/*",
-            "application/pdf",
-            "*/*"
-          ]
-        }
-      ]
-    }
-  }
+  ]
 }
