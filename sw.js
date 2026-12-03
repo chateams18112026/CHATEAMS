@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chateams-prod-v3010';
+const CACHE_NAME = 'chateams-prod-v3300';
 const SHARE_CACHE = 'chateams-share-target';
 const ASSETS = [
   './',

@@ -132,8 +132,8 @@ public class MainActivity extends BridgeActivity {
 const gradleFile = path.join(__dirname, 'android', 'app', 'build.gradle');
 if (fs.existsSync(gradleFile)) {
   let gradle = fs.readFileSync(gradleFile, 'utf8');
-  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 301');
-  gradle = gradle.replace(/versionName\s+"[^"]*"/, 'versionName "3.0.1"');
+  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 330');
+  gradle = gradle.replace(/versionName\s+"[^"]*"/, 'versionName "3.3.0"');
   fs.writeFileSync(gradleFile, gradle, 'utf8');
-  console.log('[CHATEAMS] Updated versionCode 301 & versionName 2.9.5 in build.gradle');
+  console.log('[CHATEAMS] Updated versionCode 330 & versionName 2.9.5 in build.gradle');
 }

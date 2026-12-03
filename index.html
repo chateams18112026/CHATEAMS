@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3.0.1" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3.0.1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3.3.0" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3.3.0" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-  <meta name="theme-color" content="#F6F3EC" />
+  <meta name="theme-color" content="#F6F4FB" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.json?v=3.0.1" />
-  <link rel="icon" href="./icon.svg?v=3.0.1" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.json?v=3.3.0" />
+  <link rel="icon" href="./icon.svg?v=3.3.0" type="image/svg+xml" />
   <title>CHATEAMS — Groups, Broadcast &amp; Status</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -411,6 +411,98 @@
     .ch-anim-orb-3 { animation: chFloatOrb 3.8s ease-in-out 1.1s infinite; }
     .ch-anim-bpop-1 { animation: chBubblePop 2.8s ease-in-out infinite; }
     .ch-anim-bpop-2 { animation: chBubblePop 2.8s ease-in-out 1.2s infinite; }
+    @keyframes chPhoneRing {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-12deg) scale(1.06); }
+      30% { transform: rotate(12deg) scale(1.06); }
+      45% { transform: rotate(-9deg) scale(1.04); }
+      60% { transform: rotate(8deg) scale(1.03); }
+      75% { transform: rotate(0deg) scale(1); }
+    }
+    @keyframes chPulseRing {
+      0% { transform: scale(0.86); opacity: 0.65; }
+      70% { transform: scale(1.26); opacity: 0.08; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+    @keyframes chWaveBar {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.25); }
+    }
+    .ch-anim-ring { transform-origin: center; animation: chPhoneRing 1.5s ease-in-out infinite; }
+    .ch-anim-pulse-1 { transform-origin: center; animation: chPulseRing 2.1s ease-out infinite; }
+    .ch-anim-pulse-2 { transform-origin: center; animation: chPulseRing 2.1s ease-out 0.7s infinite; }
+    .ch-wave-bar { transform-box: fill-box; transform-origin: center; animation: chWaveBar 1.05s ease-in-out infinite; }
+    .ch-wave-bar-2 { animation-delay: 0.18s; }
+    .ch-wave-bar-3 { animation-delay: 0.36s; }
+    .ch-wave-bar-4 { animation-delay: 0.54s; }
+    .ch-wave-bar-5 { animation-delay: 0.72s; }
+    /* Animated Illustrated Icons & Cartoon Stickers */
+    @keyframes chIconFloat { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-2.5px);} }
+    @keyframes chIconWiggle { 0%,100%{transform:rotate(0deg);} 25%{transform:rotate(-8deg);} 75%{transform:rotate(8deg);} }
+    @keyframes chStickerBounce { 0%,100%{transform:translateY(0) scale(1);} 45%{transform:translateY(-6px) scale(1.04);} 70%{transform:translateY(1px) scale(0.98);} }
+    @keyframes chStickerPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.09);} }
+    @keyframes chStickerTilt { 0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(5deg);} }
+    .ch-ico-anim { transition: transform 0.25s cubic-bezier(0.22,1.3,0.36,1); }
+    .ch-ico-anim:hover { transform: scale(1.12) translateY(-1px); }
+    .ch-ico-anim:active { transform: scale(0.92); }
+    .ch-ico-float { animation: chIconFloat 2.8s ease-in-out infinite; }
+    .ch-ico-wiggle { animation: chIconWiggle 2.4s ease-in-out infinite; }
+    .ch-stk-bounce { animation: chStickerBounce 2.0s ease-in-out infinite; }
+    .ch-stk-pulse { animation: chStickerPulse 1.7s ease-in-out infinite; }
+    .ch-stk-tilt { animation: chStickerTilt 2.2s ease-in-out infinite; }
+    .ch-idol-svg { width: 100%; height: 100%; display: block; }
+    /* Full Illustrated Tactile Interface Style (Light & High-Contrast Dark) */
+    #chat-history-view .tg-row-anim,
+    #chat-history-view > div > div[role="button"],
+    #settings-scroll-body > div > div {
+      border: 1.8px solid rgba(22, 51, 43, 0.14) !important;
+      box-shadow: 0 4px 0 rgba(22, 51, 43, 0.08), 0 8px 18px rgba(22, 51, 43, 0.04) !important;
+    }
+    html.dark #chat-history-view .tg-row-anim,
+    html.dark #chat-history-view > div > div[role="button"],
+    html.dark #settings-scroll-body > div > div {
+      border: 1.8px solid rgba(188, 235, 94, 0.18) !important;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 8px 18px rgba(0, 0, 0, 0.25) !important;
+    }
+    .msg-bubble-me {
+      border: 1.8px solid rgba(22, 51, 43, 0.18) !important;
+      box-shadow: 0 3px 0 rgba(22, 51, 43, 0.10) !important;
+    }
+    .msg-bubble-them {
+      border: 1.8px solid rgba(22, 51, 43, 0.12) !important;
+      box-shadow: 0 3px 0 rgba(22, 51, 43, 0.07) !important;
+    }
+    html.dark .msg-bubble-me {
+      border: 1.8px solid rgba(188, 235, 94, 0.45) !important;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.42) !important;
+    }
+    html.dark .msg-bubble-them {
+      border: 1.8px solid rgba(188, 235, 94, 0.16) !important;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.40) !important;
+    }
+    #bottom-nav {
+      border: 1.8px solid rgba(22, 51, 43, 0.15) !important;
+      box-shadow: 0 5px 0 rgba(22, 51, 43, 0.09), 0 12px 26px rgba(22, 51, 43, 0.12) !important;
+    }
+    html.dark #bottom-nav {
+      border: 1.8px solid rgba(188, 235, 94, 0.22) !important;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.50), 0 12px 28px rgba(0, 0, 0, 0.55) !important;
+    }
+    /* Subtle Illustrated Doodle Pattern on Messages Canvas */
+    #messages {
+      background-image:
+        radial-gradient(circle at 24px 24px, rgba(22, 51, 43, 0.045) 2px, transparent 2.5px),
+        radial-gradient(circle at 64px 56px, rgba(244, 116, 72, 0.055) 2.2px, transparent 2.8px),
+        linear-gradient(180deg, #F6F3EC 0%, #F1ECE1 100%);
+      background-size: 88px 88px, 88px 88px, 100% 100%;
+    }
+    html.dark #messages {
+      background-image:
+        radial-gradient(circle at 24px 24px, rgba(188, 235, 94, 0.055) 2px, transparent 2.5px),
+        radial-gradient(circle at 64px 56px, rgba(255, 122, 77, 0.055) 2.2px, transparent 2.8px),
+        linear-gradient(180deg, #0F1613 0%, #121C18 100%);
+      background-size: 88px 88px, 88px 88px, 100% 100%;
+    }
     /* Clean Profile Hero Fade (matching reference screenshots) */
     #contact-info-modal .profile-hero-bg,
     #cinfo-header-banner {
@@ -654,6 +746,250 @@
     #settings-modal:not(.hidden) > div { animation: chPageSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
     #fab-new-menu:not(.hidden) { animation: chMenuPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
     #chat-thread-view:not(.hidden) { animation: chPageSlide 0.22s ease-out both; }
+
+    /* === CLEANCHAT v3.3 3D-CLAY ILLUSTRATED THEME (Light & High-Contrast Dark) === */
+    :root {
+      --ch-accent: #FA9EFF;
+      --ch-accent-hover: #F07CF7;
+      --ch-accent-soft: rgba(250, 158, 255, 0.22);
+      --ch-accent-ink: #FFFFFF;
+      --ch-mint: #6CD8A5;
+      --ch-mint-dark: #4FC38E;
+      --ch-blue: #4B7BFF;
+      --ch-coral: #FA9EFF;
+      --ch-coral-hover: #EE7CF5;
+      --ch-peach-soft: rgba(250, 158, 255, 0.24);
+      --ch-cream: #F6F4FB;
+      --ch-card: #FFFFFF;
+    }
+    html.dark {
+      --ch-accent: #E67EF2;
+      --ch-accent-hover: #D964E8;
+      --ch-accent-soft: rgba(230, 126, 242, 0.20);
+      --ch-accent-ink: #FFFFFF;
+      --ch-mint: #5CD49C;
+      --ch-mint-dark: #45BC84;
+      --ch-blue: #5E8BFF;
+      --ch-coral: #E67EF2;
+      --ch-coral-hover: #D964E8;
+      --ch-peach-soft: rgba(230, 126, 242, 0.22);
+      --ch-cream: #12131F;
+      --ch-card: #1C1E30;
+    }
+    html, body {
+      background-color: #F6F4FB !important;
+      color: #1E2030 !important;
+    }
+    @media (min-width: 768px) {
+      body { background-color: #B8E8FA !important; }
+      html.dark body { background-color: #0B0C15 !important; }
+    }
+    html.dark, html.dark body {
+      background-color: #12131F !important;
+      color: #F5F4FA !important;
+    }
+    #app-shell, #auth-screen, #settings-modal, #gender-idol-modal, #incoming-call-modal, #call-modal {
+      background-color: #F6F4FB !important;
+      border-color: rgba(139, 124, 246, 0.14) !important;
+      color: #1E2030 !important;
+    }
+    html.dark #app-shell, html.dark #auth-screen, html.dark #settings-modal,
+    html.dark #gender-idol-modal, html.dark #incoming-call-modal, html.dark #call-modal {
+      background-color: #12131F !important;
+      border-color: #282B42 !important;
+      color: #F5F4FA !important;
+    }
+    #app-shell > div, #calls-view, #status-view, #notes-view {
+      background-color: #F6F4FB !important;
+    }
+    html.dark #app-shell > div, html.dark #calls-view, html.dark #status-view, html.dark #notes-view {
+      background-color: #12131F !important;
+    }
+    /* Elevated CleanChat White Rounded Sheet for Chats List */
+    #chat-history-view {
+      background-color: #FFFFFF !important;
+      border-top-left-radius: 30px !important;
+      border-top-right-radius: 30px !important;
+      box-shadow: 0 -8px 30px rgba(95, 86, 158, 0.06) !important;
+      padding-top: 14px !important;
+    }
+    html.dark #chat-history-view {
+      background-color: #181A2A !important;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45) !important;
+    }
+    #chat-history-view .tg-row-anim,
+    #chat-history-view > div > div[role="button"] {
+      background-color: #FFFFFF !important;
+      border: 1px solid rgba(139, 124, 246, 0.10) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 4px 16px rgba(95, 86, 158, 0.05) !important;
+    }
+    html.dark #chat-history-view .tg-row-anim,
+    html.dark #chat-history-view > div > div[role="button"] {
+      background-color: #1F2236 !important;
+      border: 1px solid #2C304B !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+    /* CleanChat Header */
+    .ch-rich-header {
+      background: #F6F4FB !important;
+      color: #1E2030 !important;
+      border-bottom: 1px solid rgba(139, 124, 246, 0.10) !important;
+    }
+    .ch-rich-header h2 { color: #1E2030 !important; }
+    .ch-rich-header p { color: #7C7F94 !important; }
+    html.dark .ch-rich-header {
+      background: #141625 !important;
+      color: #F5F4FA !important;
+      border-bottom: 1px solid #262940 !important;
+    }
+    html.dark .ch-rich-header h2 { color: #F5F4FA !important; }
+    html.dark .ch-rich-header p { color: #9DA1BA !important; }
+    /* CleanChat Mint Voice Call & Pastel Orchid Video Call Header Buttons */
+    #voice-call-btn {
+      background: #6CD8A5 !important;
+      border-color: #6CD8A5 !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 6px 16px rgba(108, 216, 165, 0.35) !important;
+    }
+    #video-call-btn {
+      background: #F6B3FF !important;
+      border-color: #F6B3FF !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 6px 16px rgba(246, 179, 255, 0.35) !important;
+    }
+    #mobile-search-toggle-btn {
+      background: #F7B7FF !important;
+      border-color: #F7B7FF !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+    }
+    #chat-fab-btn {
+      background: #4B7BFF !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 8px 22px rgba(75, 123, 255, 0.36) !important;
+    }
+    /* CleanChat Messages Canvas & Pink Outgoing / White Incoming Bubbles */
+    #messages {
+      background-color: #F7F5FC !important;
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(250, 158, 255, 0.12) 2px, transparent 2.5px),
+        radial-gradient(circle at 68px 54px, rgba(108, 216, 165, 0.12) 2.2px, transparent 2.8px),
+        linear-gradient(180deg, #F8F6FC 0%, #F2EFFA 100%) !important;
+      background-size: 92px 92px, 92px 92px, 100% 100% !important;
+    }
+    html.dark #messages {
+      background-color: #12131F !important;
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(230, 126, 242, 0.09) 2px, transparent 2.5px),
+        radial-gradient(circle at 68px 54px, rgba(92, 212, 156, 0.08) 2.2px, transparent 2.8px),
+        linear-gradient(180deg, #12131F 0%, #171929 100%) !important;
+      background-size: 92px 92px, 92px 92px, 100% 100% !important;
+    }
+    .msg-bubble-me {
+      background: linear-gradient(135deg, #FA9EFF 0%, #F48CF9 100%) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      box-shadow: 0 6px 18px rgba(244, 140, 249, 0.28) !important;
+    }
+    .msg-bubble-me *, .msg-bubble-me .msg-text { color: #FFFFFF !important; }
+    html.dark .msg-bubble-me {
+      background: linear-gradient(135deg, #DE6CEE 0%, #C655E0 100%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(250, 158, 255, 0.35) !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+    }
+    .msg-bubble-them {
+      background: #FFFFFF !important;
+      color: #1E2030 !important;
+      border: 1px solid rgba(139, 124, 246, 0.10) !important;
+      box-shadow: 0 4px 16px rgba(95, 86, 158, 0.06) !important;
+    }
+    html.dark .msg-bubble-them {
+      background: #1F2236 !important;
+      color: #F5F4FA !important;
+      border: 1px solid #2D314D !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.40) !important;
+    }
+    /* CleanChat Composer Bar (Pink '+' Circle · Soft White Input · Clean Send) */
+    #chat-form {
+      background: #FFFFFF !important;
+      border-top: 1px solid rgba(139, 124, 246, 0.10) !important;
+    }
+    html.dark #chat-form {
+      background: #181A2A !important;
+      border-top: 1px solid #262940 !important;
+    }
+    #chat-form > div.flex-1 {
+      background: #F6F4FB !important;
+      border: 1px solid rgba(139, 124, 246, 0.14) !important;
+      border-radius: 9999px !important;
+    }
+    html.dark #chat-form > div.flex-1 {
+      background: #12131F !important;
+      border: 1px solid #2C304B !important;
+    }
+    #attach-btn {
+      background: #FA9EFF !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+    }
+    #send-btn-wrap > div.inline-flex {
+      background: linear-gradient(135deg, #FA9EFF 0%, #E780F2 100%) !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+    }
+    #send-btn-wrap > div.inline-flex button { color: #FFFFFF !important; }
+    /* Primary Pill CTA Buttons (Orchid Pink just like CleanChat "Got it" & "Call to selected members") */
+    .ch-coral-btn {
+      background: linear-gradient(135deg, #FA9EFF 0%, #EB7EF4 100%) !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 10px 26px rgba(235, 126, 244, 0.36) !important;
+    }
+    /* CleanChat Bottom Navigation */
+    #bottom-nav {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(139, 124, 246, 0.12) !important;
+      box-shadow: 0 10px 30px rgba(95, 86, 158, 0.12) !important;
+    }
+    html.dark #bottom-nav {
+      background: rgba(24, 26, 42, 0.96) !important;
+      border: 1px solid #2C304B !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+    }
+    #nav-chat-unread-badge {
+      background-color: #6CD8A5 !important;
+      color: #FFFFFF !important;
+    }
+    /* Settings Cards & Big Profile Card in CleanChat Style */
+    #settings-profile-card {
+      background: linear-gradient(135deg, #F4ECFF 0%, #FDE8FF 55%, #E7FAF1 100%) !important;
+      border: 1.5px solid rgba(250, 158, 255, 0.35) !important;
+      color: #1E2030 !important;
+    }
+    html.dark #settings-profile-card {
+      background: linear-gradient(135deg, #211D38 0%, #2A1E36 55%, #182926 100%) !important;
+      border: 1.5px solid rgba(230, 126, 242, 0.35) !important;
+      color: #F5F4FA !important;
+    }
+    #settings-scroll-body > div > div {
+      background-color: #FFFFFF !important;
+      border: 1px solid rgba(139, 124, 246, 0.12) !important;
+      box-shadow: 0 6px 20px rgba(95, 86, 158, 0.06) !important;
+    }
+    html.dark #settings-scroll-body > div > div {
+      background-color: #1C1E30 !important;
+      border: 1px solid #2C304B !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.40) !important;
+    }
+    #settings-scroll-body input[type="checkbox"] {
+      accent-color: #6CD8A5 !important;
+    }
+
   </style>
 </head>
 <body class="bg-white dark:bg-black md:bg-slate-100 md:dark:bg-black h-[100dvh] w-screen overflow-hidden flex items-center justify-center p-0 md:p-4 transition-colors duration-200">
@@ -750,115 +1086,226 @@
   </div>
 
   <!-- Voice / Video Call + Screen Share Overlay Modal -->
-  <!-- Full-Screen Incoming Call Notification / Ringing Screen -->
-  <div id="incoming-call-modal" class="hidden fixed inset-0 z-[55] w-screen h-screen bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 flex flex-col justify-between text-white overflow-hidden">
-    <div class="pt-8 pb-3 px-5 flex flex-col items-center text-center shrink-0">
-      <span id="incoming-call-type" class="text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 animate-pulse">
+  <!-- Full-Screen Incoming Call Notification / Ringing Screen (Animated Illustration) -->
+  <div id="incoming-call-modal" class="hidden fixed inset-0 z-[55] w-screen h-screen bg-[#F6F3EC] dark:bg-[#0F1613] flex flex-col justify-between text-[#16332B] dark:text-[#F4F2EB] overflow-hidden safe-top safe-bottom">
+    <div class="pt-7 pb-2 px-5 flex flex-col items-center text-center shrink-0">
+      <span id="incoming-call-type" class="text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#C5E876] text-[#16332B] shadow-xs animate-pulse">
         Incoming Voice Call
       </span>
-      <h3 id="incoming-call-name" class="text-2xl font-bold tracking-tight mt-3">Incoming Caller</h3>
-      <p class="text-xs text-slate-300 mt-1">CHATEAMS · End-to-End Encrypted</p>
+      <h3 id="incoming-call-name" class="text-2xl font-extrabold tracking-tight mt-3">Incoming Caller</h3>
+      <p class="text-xs font-medium text-[#6E746C] dark:text-[#9AA69F] mt-0.5">CHATEAMS · Live HD Call</p>
     </div>
 
-    <!-- Half-Screen Profile Picture with Ringing Pulse -->
-    <div class="flex-1 w-full flex items-center justify-center px-4 min-h-0">
-      <div class="relative flex items-center justify-center">
-        <div class="absolute inset-0 rounded-3xl bg-indigo-500/30 animate-ping"></div>
-        <div id="incoming-call-avatar" class="relative w-[min(42vh,78vw)] h-[min(42vh,78vw)] rounded-3xl flex items-center justify-center text-7xl font-bold shadow-2xl ring-4 ring-emerald-400/50 bg-gradient-to-br from-pink-500 to-rose-500">
+    <!-- Animated Ringing Illustration Stage -->
+    <div class="flex-1 w-full flex flex-col items-center justify-center px-5 min-h-0">
+      <div class="relative w-full max-w-[300px] flex flex-col items-center justify-center">
+        <svg viewBox="0 0 300 240" class="w-full h-auto overflow-visible" aria-label="Animated incoming call illustration">
+          <defs>
+            <radialGradient id="incGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#C5E876" stop-opacity="0.45"/>
+              <stop offset="60%" stop-color="#F47448" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#F6F3EC" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="incPhoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF9462"/>
+              <stop offset="100%" stop-color="#F47448"/>
+            </linearGradient>
+          </defs>
+          <circle cx="150" cy="120" r="108" fill="url(#incGlow)"/>
+          <circle cx="150" cy="120" r="76" fill="none" stroke="#C5E876" stroke-width="4" class="ch-anim-pulse-1"/>
+          <circle cx="150" cy="120" r="76" fill="none" stroke="#F47448" stroke-width="3" class="ch-anim-pulse-2"/>
+          <!-- Floating clay orbs -->
+          <circle cx="48" cy="64" r="9" fill="#C5E876" class="ch-anim-orb-1"/>
+          <circle cx="256" cy="72" r="11" fill="#F47448" class="ch-anim-orb-2"/>
+          <circle cx="58" cy="182" r="7" fill="#8B7CF6" class="ch-anim-orb-3"/>
+          <circle cx="246" cy="176" r="8" fill="#F5B73B" class="ch-anim-orb-1"/>
+          <!-- Ringing Handset Badge top-right -->
+          <g class="ch-anim-ring" transform="translate(202, 42)">
+            <circle cx="24" cy="24" r="22" fill="url(#incPhoneGrad)"/>
+            <path d="M18 16 c1 5 5 9 10 10 l3-3 c1-1 2-1 3 0 l4 3 c1 1 1 2 0 3 c-2 2-5 3-8 2 c-6-2-12-8-14-14 c-1-3 0-6 2-8 c1-1 2-1 3 0 l3 4 c1 1 1 2 0 3 z" fill="#FFFFFF" transform="scale(0.82) translate(4,4)"/>
+          </g>
+        </svg>
+
+        <!-- Caller Avatar Centered inside the Pulse Rings -->
+        <div id="incoming-call-avatar" class="absolute w-28 h-28 rounded-[30px] flex items-center justify-center text-4xl font-extrabold shadow-2xl ring-4 ring-white dark:ring-[#17221D] bg-[#C5E876] text-[#16332B] overflow-hidden">
           PS
         </div>
       </div>
     </div>
 
     <!-- Answer / Decline Controls -->
-    <div class="pb-10 pt-4 px-6 w-full max-w-sm mx-auto flex items-center justify-around shrink-0">
+    <div class="pb-10 pt-3 px-6 w-full max-w-sm mx-auto flex items-center justify-around shrink-0">
       <div class="flex flex-col items-center gap-2">
-        <button id="decline-incoming-btn" type="button" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 flex items-center justify-center text-2xl shadow-xl transition cursor-pointer">
-          ✖
+        <button id="decline-incoming-btn" type="button" class="ch-ico-anim w-16 h-16 rounded-[22px] bg-[#E5484D] hover:bg-[#D13B40] text-white flex items-center justify-center shadow-xl cursor-pointer">
+          <svg class="w-8 h-8 ch-ico-wiggle" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="#FFFFFF" fill-opacity="0.18"/><path d="M11 11l10 10M21 11L11 21" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/></svg>
         </button>
-        <span class="text-xs font-bold text-rose-300">Decline</span>
+        <span class="text-xs font-extrabold text-[#E5484D]">Decline</span>
       </div>
       <div class="flex flex-col items-center gap-2">
-        <button id="accept-incoming-btn" type="button" class="w-16 h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 flex items-center justify-center text-2xl shadow-xl animate-bounce transition cursor-pointer">
-          📞
+        <button id="accept-incoming-btn" type="button" class="ch-ico-anim w-16 h-16 rounded-[22px] bg-[#C5E876] hover:bg-[#B4DC5D] text-[#16332B] flex items-center justify-center shadow-xl animate-bounce cursor-pointer">
+          <svg class="w-8 h-8 ch-anim-ring" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="#16332B" fill-opacity="0.10"/><path d="M11.5 9.5c1 4.8 4.2 8 9 9l2.4-2.4c.6-.6 1.5-.7 2.2-.3l3 1.8c.9.5 1.1 1.7.4 2.5-1.6 1.9-4.3 2.7-7 1.9-5.8-1.7-11.8-7.7-13.5-13.5-.8-2.7 0-5.4 1.9-7 .8-.7 2-.5 2.5.4l1.8 3c.4.7.3 1.6-.3 2.2l-2.4 2.4z" fill="#16332B" transform="scale(0.84) translate(2.5,2.5)"/></svg>
         </button>
-        <span class="text-xs font-bold text-emerald-300">Answer</span>
+        <span class="text-xs font-extrabold text-[#16332B] dark:text-[#BCEB5E]">Answer</span>
       </div>
     </div>
   </div>
 
-  <!-- Full-Screen Active Call Screen -->
-  <div id="call-modal" class="hidden fixed inset-0 z-50 w-screen h-screen bg-slate-950 flex flex-col justify-between text-white overflow-hidden">
+  <!-- Full-Screen Active Call Screen (Animated Voice Call Illustration + Video Frame) -->
+  <div id="call-modal" class="hidden fixed inset-0 z-50 w-screen h-screen bg-[#F6F3EC] dark:bg-[#0F1613] flex flex-col justify-between text-[#16332B] dark:text-[#F4F2EB] overflow-hidden safe-top safe-bottom">
     <!-- Top Call Header -->
-    <div class="pt-6 pb-3 px-5 flex flex-col items-center text-center shrink-0">
-      <div class="flex items-center gap-2 mb-2">
-        <span id="call-type-badge" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300">
+    <div class="pt-6 pb-2 px-5 flex flex-col items-center text-center shrink-0">
+      <div class="flex items-center gap-2 mb-2 flex-wrap justify-center">
+        <span id="call-type-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C5E876] text-[#16332B]">
           Voice Call
         </span>
-        <span id="call-rec-badge" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> REC
+        <span id="call-rec-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F7E3D7] dark:bg-[#2E211C] text-[#D94E28] dark:text-[#FF8C66] flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#F47448] animate-pulse"></span> REC
         </span>
-        <span id="call-lownet-badge" class="hidden text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300">
+        <span id="call-lownet-badge" class="hidden text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
           📶 Low-Data Audio
         </span>
-        <span id="screen-share-badge" class="hidden text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300">
+        <span id="screen-share-badge" class="hidden text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C5E876]/40 text-[#16332B] dark:text-[#BCEB5E]">
           Sharing Screen
         </span>
       </div>
-      <h3 id="call-peer-name" class="text-2xl font-bold tracking-tight">Caller</h3>
-      <p id="call-timer" class="text-sm text-emerald-400 mt-1 font-bold">Connected · 00:00</p>
+      <h3 id="call-peer-name" class="text-2xl font-extrabold tracking-tight">Caller</h3>
+      <p id="call-timer" class="text-sm text-[#F47448] dark:text-[#BCEB5E] mt-0.5 font-extrabold">Connected · 00:00</p>
     </div>
 
-    <!-- Group Call Participants Strip (Visible when 2+ participants are in the call) -->
+    <!-- Group Call Participants Strip -->
     <div id="call-participants-strip" class="hidden px-4 pb-2 flex items-center justify-center gap-2 flex-wrap shrink-0"></div>
 
-    <!-- Center Stage: Half-Screen Profile Picture (Voice) or Full-Screen Video Frame (Video) -->
+    <!-- Center Stage: Animated 3D-Styled Calling Illustration (Voice) OR Video Frame (Video) -->
     <div class="flex-1 w-full flex flex-col items-center justify-center px-4 min-h-0">
       <audio id="remote-call-audio" autoplay playsinline class="hidden"></audio>
-      <div id="call-video-frame" class="hidden w-full h-full flex-1 rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 border border-slate-800 flex flex-col items-center justify-center relative overflow-hidden p-4">
+
+      <!-- Video Call Frame -->
+      <div id="call-video-frame" class="hidden w-full h-full flex-1 rounded-[28px] bg-[#17221D] border border-[#24342C] flex flex-col items-center justify-center relative overflow-hidden p-4 shadow-xl">
         <video id="remote-call-video" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
         <video id="screen-share-video" autoplay playsinline muted class="hidden w-full h-full object-contain rounded-2xl"></video>
-        <div id="call-video-placeholder" class="flex flex-col items-center gap-3">
-          <div class="text-6xl">🎥</div>
-          <p id="call-video-label" class="text-sm font-bold text-slate-200">Camera Active</p>
+        <div id="call-video-placeholder" class="flex flex-col items-center gap-3 text-white">
+          <div class="w-16 h-16 rounded-2xl bg-[#C5E876]/20 flex items-center justify-center text-4xl animate-pulse">🎥</div>
+          <p id="call-video-label" class="text-sm font-bold text-[#F4F2EB]">Camera Active</p>
         </div>
-        <span id="call-cam-status" class="absolute bottom-4 right-4 text-xs font-bold bg-black/70 px-3 py-1 rounded-full">Camera On</span>
+        <span id="call-cam-status" class="absolute bottom-4 right-4 text-xs font-bold bg-black/70 text-white px-3 py-1 rounded-full">Camera On</span>
       </div>
 
-      <div id="call-avatar" class="w-[min(46vh,82vw)] h-[min(46vh,82vw)] rounded-3xl flex items-center justify-center text-7xl font-bold shadow-2xl ring-4 ring-indigo-500/40 overflow-hidden bg-gradient-to-br from-indigo-500 to-purple-600">
-        P
+      <!-- Animated Voice Call Illustration Stage -->
+      <div id="call-voice-stage" class="w-full max-w-[340px] flex flex-col items-center justify-center gap-3">
+        <!-- Compact Floating Caller Badge -->
+        <div id="call-avatar" class="w-20 h-20 rounded-[24px] flex items-center justify-center text-3xl font-extrabold shadow-lg ring-4 ring-white dark:ring-[#17221D] overflow-hidden bg-[#C5E876] text-[#16332B]">
+          P
+        </div>
+
+        <!-- Animated Two People Talking on Call with Live Audio Equalizer Waves -->
+        <svg viewBox="0 0 340 195" class="w-full h-auto overflow-visible" aria-label="Animated voice call illustration of two people talking with audio waves">
+          <defs>
+            <radialGradient id="callGlow" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#C5E876" stop-opacity="0.34"/>
+              <stop offset="65%" stop-color="#F47448" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#F6F3EC" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="callSkinA" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#F6C8A4"/>
+              <stop offset="100%" stop-color="#DC9C72"/>
+            </radialGradient>
+            <radialGradient id="callSkinB" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FAD4B6"/>
+              <stop offset="100%" stop-color="#E3A37C"/>
+            </radialGradient>
+            <linearGradient id="callShirtA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C5E876"/>
+              <stop offset="100%" stop-color="#87BD3E"/>
+            </linearGradient>
+            <linearGradient id="callShirtB" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF9A5A"/>
+              <stop offset="100%" stop-color="#F4673A"/>
+            </linearGradient>
+            <filter id="callShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#16332B" flood-opacity="0.15"/>
+            </filter>
+          </defs>
+
+          <ellipse cx="170" cy="108" rx="146" ry="74" fill="url(#callGlow)"/>
+          <ellipse cx="170" cy="176" rx="124" ry="10" fill="#16332B" opacity="0.10"/>
+
+          <!-- Animated Soundwave Pill Bridge in the Center -->
+          <g filter="url(#callShadow)">
+            <rect x="128" y="66" width="84" height="36" rx="18" fill="#FFFFFF"/>
+            <rect x="144" y="77" width="6" height="14" rx="3" fill="#16332B" class="ch-wave-bar"/>
+            <rect x="155" y="73" width="6" height="22" rx="3" fill="#87BD3E" class="ch-wave-bar ch-wave-bar-2"/>
+            <rect x="166" y="70" width="6" height="28" rx="3" fill="#F47448" class="ch-wave-bar ch-wave-bar-3"/>
+            <rect x="177" y="73" width="6" height="22" rx="3" fill="#87BD3E" class="ch-wave-bar ch-wave-bar-4"/>
+            <rect x="188" y="77" width="6" height="14" rx="3" fill="#16332B" class="ch-wave-bar ch-wave-bar-5"/>
+          </g>
+
+          <!-- Floating Clay Accents -->
+          <circle cx="42" cy="48" r="7" fill="#C5E876" class="ch-anim-orb-1"/>
+          <circle cx="298" cy="48" r="9" fill="#8B7CF6" class="ch-anim-orb-2"/>
+          <circle cx="170" cy="34" r="5" fill="#F47448" class="ch-anim-orb-3"/>
+
+          <!-- LEFT PERSON: Smiling Man talking on phone -->
+          <g class="ch-anim-bob-a" filter="url(#callShadow)">
+            <path d="M46 174 C46 134 62 118 84 118 C104 118 116 134 116 174 Z" fill="url(#callShirtA)"/>
+            <rect x="76" y="102" width="16" height="19" rx="7" fill="url(#callSkinA)"/>
+            <circle cx="84" cy="80" r="25" fill="url(#callSkinA)"/>
+            <path d="M58 78 C56 56 72 47 92 49 C106 51 112 60 110 72 C102 66 91 64 79 67 C68 70 64 76 61 83 Z" fill="#1D2622"/>
+            <circle cx="89" cy="78" r="2.6" fill="#16221D"/>
+            <circle cx="101" cy="78" r="2.6" fill="#16221D"/>
+            <path d="M89 89 Q95 95 101 89" fill="none" stroke="#5A3320" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Arm holding phone up to ear -->
+            <path d="M62 142 Q48 122 57 96" fill="none" stroke="url(#callSkinA)" stroke-width="12" stroke-linecap="round"/>
+            <rect x="50" y="76" width="11" height="22" rx="4" fill="#16332B" transform="rotate(-12 55 87)"/>
+          </g>
+
+          <!-- RIGHT PERSON: Smiling Woman talking on phone -->
+          <g class="ch-anim-bob-b" filter="url(#callShadow)">
+            <circle cx="272" cy="46" r="12" fill="#1D2622"/>
+            <path d="M228 78 C228 54 244 46 262 48 C280 50 288 68 286 94 C285 104 276 108 266 106 L236 100 Z" fill="#1D2622"/>
+            <path d="M224 174 C224 134 236 118 256 118 C278 118 294 134 294 174 Z" fill="url(#callShirtB)"/>
+            <rect x="248" y="102" width="16" height="19" rx="7" fill="url(#callSkinB)"/>
+            <circle cx="255" cy="80" r="24" fill="url(#callSkinB)"/>
+            <path d="M231 74 C236 58 255 51 273 60 C279 64 280 71 278 78 C268 69 255 67 240 71 Z" fill="#1D2622"/>
+            <circle cx="239" cy="78" r="2.6" fill="#16221D"/>
+            <circle cx="251" cy="78" r="2.6" fill="#16221D"/>
+            <path d="M239 89 Q245 95 251 89" fill="none" stroke="#5A3320" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Arm holding phone up to ear -->
+            <path d="M278 142 Q292 122 283 96" fill="none" stroke="url(#callSkinB)" stroke-width="12" stroke-linecap="round"/>
+            <rect x="279" y="76" width="11" height="22" rx="4" fill="#16332B" transform="rotate(12 284 87)"/>
+          </g>
+        </svg>
       </div>
     </div>
 
-    <!-- Bottom Call Controls -->
-    <div class="pb-8 pt-4 px-5 w-full max-w-md mx-auto flex flex-col items-center gap-3 shrink-0">
-      <div id="screen-share-picker" class="hidden w-full bg-slate-900 border border-slate-700 rounded-2xl p-3 space-y-2 text-left">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Choose what to share</p>
+    <!-- Bottom Call Controls Dock -->
+    <div class="pb-7 pt-3 px-4 w-full max-w-md mx-auto flex flex-col items-center gap-3 shrink-0">
+      <div id="screen-share-picker" class="hidden w-full bg-white dark:bg-[#17221D] border border-[#EAE5DA] dark:border-[#24342C] rounded-2xl p-3 space-y-2 text-left shadow-lg">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#6E746C] dark:text-[#9AA69F]">Choose what to share</p>
         <div class="grid grid-cols-2 gap-2">
-          <button id="share-fullscreen-btn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition cursor-pointer">
+          <button id="share-fullscreen-btn" type="button" class="bg-[#C5E876] hover:bg-[#B4DC5D] text-[#16332B] text-xs font-extrabold py-2.5 px-3 rounded-xl transition cursor-pointer">
             📱 Full Screen
           </button>
-          <button id="share-app-btn" type="button" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition cursor-pointer">
+          <button id="share-app-btn" type="button" class="bg-[#F6F3EC] dark:bg-[#0F1613] text-[#16332B] dark:text-[#F4F2EB] border border-[#EAE5DA] dark:border-[#25362E] text-xs font-bold py-2.5 px-3 rounded-xl transition cursor-pointer">
             🪟 Specific App
           </button>
         </div>
       </div>
 
-      <div class="flex items-center justify-center gap-4">
-        <button id="call-mute-btn" type="button" class="w-14 h-14 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xl transition cursor-pointer" title="Mute / Unmute">
-          🎤
+      <div class="flex items-center justify-center gap-3 px-4 py-3 rounded-[28px] bg-white dark:bg-[#17221D] border border-[#EAE5DA] dark:border-[#24342C] shadow-xl">
+        <button id="call-mute-btn" type="button" class="ch-ico-anim w-13 h-13 p-3 rounded-2xl bg-[#F6F3EC] dark:bg-[#0F1613] text-[#16332B] dark:text-[#F4F2EB] flex items-center justify-center cursor-pointer" title="Mute / Unmute">
+          <svg class="w-6 h-6 ch-ico-float" viewBox="0 0 28 28" fill="none"><rect x="10" y="3" width="8" height="13" rx="4" fill="#C5E876" stroke="currentColor" stroke-width="2"/><path d="M6 13a8 8 0 0 0 16 0M14 21v4M10 25h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
-        <button id="call-cam-btn" type="button" class="hidden w-14 h-14 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xl transition cursor-pointer" title="Toggle Camera">
-          📷
+        <button id="call-cam-btn" type="button" class="hidden ch-ico-anim w-13 h-13 p-3 rounded-2xl bg-[#F6F3EC] dark:bg-[#0F1613] text-[#16332B] dark:text-[#F4F2EB] flex items-center justify-center cursor-pointer" title="Toggle Camera">
+          <svg class="w-6 h-6 ch-ico-float" viewBox="0 0 28 28" fill="none"><rect x="3" y="7" width="15" height="14" rx="4" fill="#F7E3D7" stroke="currentColor" stroke-width="2"/><path d="M18 12l7-4v12l-7-4v-4z" fill="#F47448" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </button>
-        <button id="call-add-person-btn" type="button" class="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center text-xl font-bold transition cursor-pointer" title="Add Person to Call (+ Group Call)">
-          ➕
+        <button id="call-add-person-btn" type="button" class="ch-ico-anim w-13 h-13 p-3 rounded-2xl bg-[#C5E876] hover:bg-[#B4DC5D] text-[#16332B] flex items-center justify-center cursor-pointer" title="Add Person to Call">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none"><circle cx="11" cy="10" r="4.5" fill="#FFFFFF" stroke="#16332B" stroke-width="2"/><path d="M4 22c0-3.8 3.2-6 7-6s7 2.2 7 6" stroke="#16332B" stroke-width="2" stroke-linecap="round"/><path d="M22 9v8M18 13h8" stroke="#16332B" stroke-width="2.4" stroke-linecap="round"/></svg>
         </button>
-        <button id="call-screen-btn" type="button" class="w-14 h-14 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xl transition cursor-pointer" title="Share Screen">
-          🖥️
+        <button id="call-screen-btn" type="button" class="ch-ico-anim w-13 h-13 p-3 rounded-2xl bg-[#F7E3D7] dark:bg-[#2E211C] text-[#C85A32] dark:text-[#FF9A76] flex items-center justify-center cursor-pointer" title="Share Screen">
+          <svg class="w-6 h-6 ch-ico-float" viewBox="0 0 28 28" fill="none"><rect x="3" y="5" width="22" height="15" rx="3.5" fill="#FFFFFF" fill-opacity="0.65" stroke="currentColor" stroke-width="2"/><path d="M14 15V9m0 0l-3 3m3-3l3 3M9 24h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button id="call-end-btn" type="button" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 flex items-center justify-center text-xl shadow-lg transition cursor-pointer" title="End Call">
-          📞
+        <button id="call-end-btn" type="button" class="ch-ico-anim w-14 h-13 p-3 rounded-2xl bg-[#E5484D] hover:bg-[#D13B40] text-white flex items-center justify-center shadow-lg cursor-pointer" title="End Call">
+          <svg class="w-7 h-7 ch-ico-wiggle" viewBox="0 0 28 28" fill="none"><path d="M4.5 16.5c5.8-4.5 13.2-4.5 19 0l1.2 1.2c.7.7.7 1.8 0 2.5l-2.1 2.1c-.7.7-1.9.6-2.5-.1l-1.8-2.2c-2.8-.9-5.8-.9-8.6 0l-1.8 2.2c-.6.7-1.8.8-2.5.1l-2.1-2.1c-.7-.7-.7-1.8 0-2.5l1.2-1.2z" fill="#FFFFFF"/></svg>
         </button>
       </div>
     </div>
@@ -1150,20 +1597,24 @@
         <button id="banner-apply-update-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold shrink-0 cursor-pointer">Update Now</button>
       </div>
 
-      <!-- Profile Summary Card (Warm Matcha & Pine Style) -->
+      <!-- BIG Animated Illustrated User Profile Card -->
       <div class="px-4 pt-3 pb-2 shrink-0">
-        <div id="settings-profile-card" class="p-3.5 rounded-[22px] bg-[#C5E876] dark:bg-[#1C2D25] border border-[#B7DC62] dark:border-[#2C4237] text-[#16332B] dark:text-[#F4F2EB] flex items-center gap-3 shadow-sm">
-          <div class="relative shrink-0">
-            <div id="settings-profile-avatar" class="w-12 h-12 rounded-2xl bg-white/80 dark:bg-[#0F1613] text-[#16332B] dark:text-[#BCEB5E] flex items-center justify-center font-bold text-base overflow-hidden border-2 border-white dark:border-[#BCEB5E]/40 shadow-xs">ME</div>
-            <button id="change-avatar-btn" type="button" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#F47448] text-white text-[10px] font-bold flex items-center justify-center shadow cursor-pointer" title="Change Profile Photo">📷</button>
+        <div id="settings-profile-card" class="p-5 rounded-[26px] bg-gradient-to-br from-[#C5E876] via-[#D5F096] to-[#E6F7BD] dark:from-[#17261F] dark:via-[#1C2F26] dark:to-[#13201A] border border-[#B7DC62] dark:border-[#2B4237] text-[#16332B] dark:text-[#F4F2EB] flex flex-col items-center text-center gap-2.5 shadow-md relative">
+          <span class="absolute top-3 right-3 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-[#BCEB5E] text-[#16332B]">v3.3</span>
+          <div class="relative">
+            <div id="settings-profile-avatar" class="w-28 h-28 rounded-[32px] bg-white dark:bg-[#0F1613] text-[#16332B] dark:text-[#BCEB5E] flex items-center justify-center font-extrabold text-3xl overflow-hidden border-[3.5px] border-white dark:border-[#BCEB5E]/60 shadow-xl">ME</div>
+            <button id="change-avatar-btn" type="button" class="ch-ico-anim absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#F47448] text-white text-xs font-bold flex items-center justify-center shadow-lg border-2 border-white dark:border-[#17221D] cursor-pointer" title="Upload Custom Photo">📷</button>
             <input id="profile-avatar-input" type="file" accept="image/*" class="hidden" />
           </div>
-          <div class="min-w-0 flex-1">
-            <p id="settings-profile-name" class="text-sm font-extrabold truncate">My Profile</p>
-            <p id="settings-profile-email" class="text-[11px] opacity-80 truncate">Signed in with Google</p>
-            <p id="settings-profile-bio" class="text-[10px] opacity-70 truncate">Available on CHATEAMS</p>
+          <div class="min-w-0 w-full space-y-0.5">
+            <p id="settings-profile-name" class="text-lg font-extrabold tracking-tight truncate">My Profile</p>
+            <p id="settings-profile-email" class="text-xs font-semibold opacity-80 truncate">Signed in with Google</p>
+            <p id="settings-profile-bio" class="text-[11px] opacity-70 truncate">Available on CHATEAMS</p>
           </div>
-          <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-white/75 dark:bg-[#BCEB5E] text-[#16332B] shrink-0">v3.0</span>
+          <div class="flex items-center justify-center gap-2 pt-1 w-full">
+            <button id="open-idol-picker-btn" type="button" class="ch-ico-anim flex-1 py-2 px-3 rounded-2xl bg-[#16332B] dark:bg-[#BCEB5E] text-white dark:text-[#0C1A14] text-xs font-extrabold shadow-xs cursor-pointer">🎭 Change Animated Idol</button>
+            <button id="change-password-open-btn" type="button" class="ch-ico-anim py-2 px-3 rounded-2xl bg-white/85 dark:bg-[#0F1613] text-[#16332B] dark:text-[#F4F2EB] border border-[#16332B]/10 dark:border-[#2C4237] text-xs font-bold cursor-pointer">🔑 Password</button>
+          </div>
         </div>
       </div>
 
@@ -1992,6 +2443,69 @@
 
   <!-- SCREEN 2: Main App Shell -->
   
+
+  <!-- Account Password Modal (First-Time Create Password OR Returning Verify Password) -->
+  <div id="auth-password-modal" class="hidden fixed inset-0 z-[75] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <form id="auth-password-form" class="w-full max-w-sm bg-[#FAF6F0] dark:bg-[#131C18] border border-[#EAE4D8] dark:border-[#24342C] rounded-[28px] shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-[#C5E876] text-[#16332B] flex items-center justify-center text-lg font-bold shadow-xs">🔐</div>
+          <div>
+            <h3 id="auth-pw-title" class="text-base font-extrabold text-[#16332B] dark:text-[#F4F2EB]">Create Password</h3>
+            <p id="auth-pw-email" class="text-[11px] font-semibold text-[#6E746C] dark:text-[#9AA69F] truncate max-w-[200px]"></p>
+          </div>
+        </div>
+        <button id="close-auth-pw-btn" type="button" class="w-8 h-8 rounded-xl bg-white dark:bg-[#17221D] text-slate-500 font-bold cursor-pointer">✕</button>
+      </div>
+      <p id="auth-pw-desc" class="text-xs text-[#6E746C] dark:text-[#9AA69F] leading-relaxed">
+        Set a private password for your CHATEAMS account so nobody else can sign in with your Gmail ID.
+      </p>
+      <div class="space-y-2.5">
+        <input id="auth-pw-input" type="password" minlength="6" placeholder="Enter password (min 6 chars)" autocomplete="new-password" class="w-full bg-white dark:bg-[#0F1613] border border-[#E5DFD3] dark:border-[#25362E] text-[#16332B] dark:text-[#F4F2EB] text-sm rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#F47448]" required />
+        <input id="auth-pw-confirm" type="password" minlength="6" placeholder="Confirm password" autocomplete="new-password" class="w-full bg-white dark:bg-[#0F1613] border border-[#E5DFD3] dark:border-[#25362E] text-[#16332B] dark:text-[#F4F2EB] text-sm rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#F47448]" />
+        <p id="auth-pw-error" class="hidden text-xs font-bold text-rose-500"></p>
+      </div>
+      <button id="auth-pw-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl ch-coral-btn text-sm font-extrabold active:scale-[0.98] transition cursor-pointer">
+        Save Password &amp; Continue →
+      </button>
+    </form>
+  </div>
+
+  <!-- First-Time Gender Selection & Animated Illustration Idol Avatar Picker Modal -->
+  <div id="gender-idol-modal" class="hidden fixed inset-0 z-[76] bg-[#F6F3EC] dark:bg-[#0F1613] flex flex-col overflow-hidden safe-top safe-bottom">
+    <div class="w-full max-w-md mx-auto h-full flex flex-col p-5 space-y-4 overflow-y-auto">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C5E876] text-[#16332B]">Animated Profile Idol</span>
+          <h3 class="text-xl font-extrabold text-[#16332B] dark:text-[#F4F2EB] mt-1">Choose Your Avatar</h3>
+        </div>
+        <button id="close-idol-modal-btn" type="button" class="w-9 h-9 rounded-2xl bg-white dark:bg-[#17221D] border border-[#EAE5DA] dark:border-[#24342C] text-[#16332B] dark:text-[#F4F2EB] font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Gender Selection Cards (Male / Female Animated Illustrations) -->
+      <div class="grid grid-cols-2 gap-3 shrink-0">
+        <button id="pick-gender-male-btn" type="button" class="p-3 rounded-[24px] bg-white dark:bg-[#17221D] border-2 border-[#C5E876] flex flex-col items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer">
+          <div id="gender-male-preview" class="w-20 h-20 rounded-2xl overflow-hidden"></div>
+          <span class="text-xs font-extrabold text-[#16332B] dark:text-[#F4F2EB]">👦 Male</span>
+        </button>
+        <button id="pick-gender-female-btn" type="button" class="p-3 rounded-[24px] bg-white dark:bg-[#17221D] border-2 border-transparent flex flex-col items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer">
+          <div id="gender-female-preview" class="w-20 h-20 rounded-2xl overflow-hidden"></div>
+          <span class="text-xs font-extrabold text-[#16332B] dark:text-[#F4F2EB]">👩 Female</span>
+        </button>
+      </div>
+
+      <!-- Animated Idols Grid (6 Male + 6 Female Changeable Anytime) -->
+      <div class="flex-1 min-h-0 space-y-2">
+        <p id="idol-grid-label" class="text-[11px] font-extrabold uppercase tracking-wider text-[#6E746C] dark:text-[#9AA69F]">Tap any animated idol to set as your profile pic</p>
+        <div id="idol-gallery-grid" class="grid grid-cols-3 gap-2.5 pb-4"></div>
+      </div>
+
+      <button id="save-idol-btn" type="button" class="w-full py-3.5 rounded-2xl ch-coral-btn text-sm font-extrabold shadow-lg active:scale-[0.98] transition cursor-pointer shrink-0">
+        ✓ Save Animated Profile Pic
+      </button>
+    </div>
+  </div>
+
   <!-- Google Account Chooser / Direct OAuth Modal -->
   <div id="google-chooser-modal" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl p-5 space-y-4">
@@ -2101,19 +2615,19 @@
               ⋮
             </button>
 
-            <!-- Shown ONLY on Main Screen (when no individual chat is open) -->
+            <!-- Shown ONLY on Main Screen (Animated Illustrated Icons) -->
             <button
               id="mobile-search-toggle-btn" data-hdr-btn="1"
               type="button"
-              class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs cursor-pointer"
+              class="ch-ico-anim p-2 rounded-2xl border border-[#E7E1D5] dark:border-[#24342C] bg-white dark:bg-[#17221D] text-[#16332B] dark:text-[#F4F2EB] shadow-xs cursor-pointer flex items-center justify-center"
               title="Search"
             >
-              🔍
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" fill="#C5E876" fill-opacity="0.55" stroke="currentColor" stroke-width="2.1"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
             </button>
             <button
               id="theme-toggle-btn" data-hdr-btn="1"
               type="button"
-              class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+              class="ch-ico-anim text-xs font-bold px-2.5 py-1.5 rounded-2xl border border-[#E7E1D5] dark:border-[#24342C] bg-white dark:bg-[#17221D] text-[#16332B] dark:text-[#F4F2EB] shadow-xs transition cursor-pointer"
               title="Day / Night Mode"
             >
               ☀️
@@ -2121,10 +2635,10 @@
             <button
               id="open-settings-btn" data-hdr-btn="1"
               type="button"
-              class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer"
-              title="Settings, Cloud Sync & Updates"
+              class="ch-ico-anim p-2 rounded-2xl border border-[#E7E1D5] dark:border-[#24342C] bg-white dark:bg-[#17221D] text-[#16332B] dark:text-[#F4F2EB] shadow-xs transition cursor-pointer flex items-center justify-center"
+              title="Settings"
             >
-              ⚙️
+              <svg class="w-4 h-4 ch-ico-wiggle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.5" fill="#F47448"/><path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.5"/></svg>
             </button>
           </div>
         </header>
@@ -2528,35 +3042,18 @@
             <button type="button" data-fmt="filechip" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-bold text-indigo-700 dark:text-indigo-300 cursor-pointer">📄 File Chip</button>
           </div>
 
-          <!-- Emoji & GIF Quick Picker Popover -->
-          <div id="emoji-gif-popover" class="hidden absolute bottom-16 right-4 z-40 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-2.5 space-y-2 text-xs">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-1.5">
-              <div class="flex gap-1">
-                <button id="eg-tab-emoji" type="button" class="px-2.5 py-1 rounded-full bg-indigo-600 text-white font-bold cursor-pointer">😊 Emoji</button>
-                <button id="eg-tab-gif" type="button" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold cursor-pointer">GIF</button>
+          <!-- Animated Cartoon Character Stickers Picker Popover (Keyboard handles native emojis) -->
+          <div id="emoji-gif-popover" class="hidden absolute bottom-16 right-2 left-2 sm:left-auto sm:w-80 z-40 bg-[#FAF6F0] dark:bg-[#17221D] border-2 border-[#16332B]/15 dark:border-[#BCEB5E]/25 rounded-[26px] shadow-2xl p-3 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between border-b border-[#EAE5DA] dark:border-[#24342C] pb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-[#C5E876] text-[#16332B] font-extrabold text-[11px]">🎨 Cartoon Stickers</span>
+                <span class="text-[10px] font-bold text-[#6E746C] dark:text-[#9AA69F]">36 Animated</span>
               </div>
-              <button id="eg-close-btn" type="button" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
+              <button id="eg-close-btn" type="button" class="w-7 h-7 rounded-full bg-white dark:bg-[#0F1613] text-[#16332B] dark:text-[#F4F2EB] font-bold cursor-pointer flex items-center justify-center">✕</button>
             </div>
-            <div id="eg-emoji-grid" class="grid grid-cols-6 gap-1 text-lg text-center">
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">😊</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">🔥</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">🎉</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">❤️</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">👍</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">🙌</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">🚀</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">😂</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">🙏</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✨</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">🥳</button>
-              <button type="button" class="eg-pick p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">👏</button>
-            </div>
-            <div id="eg-gif-grid" class="hidden grid grid-cols-2 gap-1.5">
-              <button type="button" data-gif="🚀 Launch Time!" class="gif-pick p-2 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-bold text-center cursor-pointer">🚀 Launch!</button>
-              <button type="button" data-gif="🎉 Woo! Go Team!" class="gif-pick p-2 rounded-xl bg-gradient-to-br from-amber-500 to-rose-500 text-white font-bold text-center cursor-pointer">🎉 Go Team!</button>
-              <button type="button" data-gif="👏 Awesome Job!" class="gif-pick p-2 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold text-center cursor-pointer">👏 Awesome!</button>
-              <button type="button" data-gif="☕ Coffee Break!" class="gif-pick p-2 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white font-bold text-center cursor-pointer">☕ Break!</button>
-            </div>
+            <!-- Cartoon Character Category Pills -->
+            <div id="sticker-char-tabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5"></div>
+            <div id="eg-stickers-grid" class="grid grid-cols-4 gap-2 max-h-60 overflow-y-auto pr-0.5"></div>
           </div>
 
           <form id="chat-form" class="p-2.5 bg-white dark:bg-black border-t border-slate-200 dark:border-slate-800 flex items-end gap-1.5 shrink-0">
@@ -2578,7 +3075,14 @@
                 autocomplete="off"
                 class="flex-1 min-w-0 bg-transparent text-slate-800 dark:text-white placeholder-slate-400 text-sm py-1 pr-1.5 focus:outline-none resize-none overflow-y-auto max-h-28 leading-snug"
               ></textarea>
-              <button id="emoji-open-btn" type="button" title="Emoji" class="w-7 h-7 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-300 text-base flex items-center justify-center cursor-pointer shrink-0">😊</button>
+              <button id="emoji-open-btn" type="button" title="Animated Cartoon Stickers" class="ch-ico-anim w-8 h-8 rounded-xl bg-[#C5E876]/55 dark:bg-[#22352C] hover:bg-[#C5E876] flex items-center justify-center cursor-pointer shrink-0">
+                <svg class="w-5 h-5 ch-ico-float" viewBox="0 0 28 28" fill="none">
+                  <path d="M7 9l2-5 4 3.5h2L19 4l2 5c2 2 2.5 5 2 8-.6 4-4 7-9 7s-8.4-3-9-7c-.5-3 0-6 2-8z" fill="#FFD166" stroke="#16332B" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="11" cy="14.5" r="1.5" fill="#16332B"/><circle cx="17" cy="14.5" r="1.5" fill="#16332B"/>
+                  <path d="M12 18q2 2 4 0" stroke="#16332B" stroke-width="1.7" stroke-linecap="round"/>
+                  <circle cx="8.5" cy="16.5" r="1.5" fill="#F47448" opacity="0.55"/><circle cx="19.5" cy="16.5" r="1.5" fill="#F47448" opacity="0.55"/>
+                </svg>
+              </button>
             </div>
             <div id="effects-menu" class="hidden absolute bottom-16 right-3 z-30 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-2.5 space-y-1.5 text-xs">
               <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">✨ iMessage Bubble &amp; Screen Effects</p>
@@ -2708,35 +3212,34 @@
 
     <!-- BOTTOM NAVIGATION TABS (1. Chat | 2. Status | 3. Calls | 4. Notes) -->
     <div class="safe-bottom px-3 pb-2 pt-1 bg-transparent shrink-0">
-    <nav id="bottom-nav" class="mx-auto max-w-md rounded-full bg-white/88 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_28px_rgba(15,23,42,0.12)] px-2 py-1.5 grid grid-cols-4 gap-1">
-      <button id="tab-chat-btn" type="button" class="pro-icon-btn relative flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-700 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-950/60 font-bold transition cursor-pointer">
+    <nav id="bottom-nav" class="mx-auto max-w-md rounded-full bg-white/95 dark:bg-[#17221D]/95 backdrop-blur-xl border border-[#EAE5DA] dark:border-[#24342C] shadow-[0_8px_28px_rgba(22,51,43,0.12)] px-2 py-1.5 grid grid-cols-4 gap-1">
+      <button id="tab-chat-btn" type="button" class="ch-ico-anim pro-icon-btn relative flex flex-col items-center justify-center py-1.5 rounded-full text-[#16332B] dark:text-[#BCEB5E] bg-[#C5E876]/45 dark:bg-[#22352C] font-bold transition cursor-pointer">
         <span class="relative inline-flex">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          <svg class="w-5 h-5 ch-ico-float" viewBox="0 0 24 24" fill="none">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z" fill="#C5E876" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="9.2" cy="11.5" r="1.2" fill="#16332B"/><circle cx="12.5" cy="11.5" r="1.2" fill="#16332B"/><circle cx="15.8" cy="11.5" r="1.2" fill="#F47448"/>
           </svg>
-          <span id="nav-chat-unread-badge" class="hidden absolute -top-1.5 -right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-600 text-white text-[9px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+          <span id="nav-chat-unread-badge" class="hidden absolute -top-1.5 -right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F47448] text-white text-[9px] font-extrabold flex items-center justify-center shadow-xs">0</span>
         </span>
         <span class="nav-tab-label text-[11px] mt-0.5">Chats</span>
       </button>
-      <button id="tab-status-btn" type="button" class="pro-icon-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 font-normal transition cursor-pointer">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/>
-          <circle cx="12" cy="12" r="3.5"/>
+      <button id="tab-status-btn" type="button" class="ch-ico-anim pro-icon-btn flex flex-col items-center justify-center py-1.5 rounded-full text-[#6E746C] dark:text-[#9AA69F] hover:bg-[#F6F3EC] dark:hover:bg-[#1E2C25] font-normal transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="8.5" fill="#F7E3D7" fill-opacity="0.65" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/>
+          <circle cx="12" cy="12" r="3.6" fill="#F47448"/>
         </svg>
-        <span class="text-[11px] mt-1">Status</span>
+        <span class="nav-tab-label text-[11px] mt-0.5">Status</span>
       </button>
-      <button id="tab-calls-btn" type="button" class="pro-icon-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 font-normal transition cursor-pointer">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      <button id="tab-calls-btn" type="button" class="ch-ico-anim pro-icon-btn flex flex-col items-center justify-center py-1.5 rounded-full text-[#6E746C] dark:text-[#9AA69F] hover:bg-[#F6F3EC] dark:hover:bg-[#1E2C25] font-normal transition cursor-pointer">
+        <svg class="w-5 h-5 ch-ico-wiggle" viewBox="0 0 24 24" fill="none">
+          <path d="M21 16.5v2.8a2 2 0 0 1-2.2 2A18.8 18.8 0 0 1 3 5.2 2 2 0 0 1 5 3h2.8a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.4 2L8.7 10.8a15 15 0 0 0 4.5 4.5l1.4-1.4a2 2 0 0 1 2-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2.3z" fill="#C5E876" fill-opacity="0.7" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
         </svg>
-        <span class="text-[11px] mt-1">Calls</span>
+        <span class="nav-tab-label text-[11px] mt-0.5">Calls</span>
       </button>
-      <button id="tab-notes-btn" type="button" class="pro-icon-btn flex flex-col items-center justify-center py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-normal transition cursor-pointer">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="8" y1="13" x2="16" y2="13"/>
-          <line x1="8" y1="17" x2="13" y2="17"/>
+      <button id="tab-notes-btn" type="button" class="ch-ico-anim pro-icon-btn flex flex-col items-center justify-center py-1.5 rounded-full text-[#6E746C] dark:text-[#9AA69F] hover:bg-[#F6F3EC] dark:hover:bg-[#1E2C25] font-normal transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" fill="#F7E3D7" fill-opacity="0.7" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M14 3v5h5M8.5 13h7M8.5 16.8h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
         </svg>
         <span class="nav-tab-label text-[11px] mt-0.5">Takeaways</span>
       </button>
@@ -3115,12 +3618,12 @@
         document.documentElement.classList.add('dark');
         themeToggleBtn.textContent = '🌙';
         authThemeToggleBtn.textContent = '🌙 Night';
-        if (metaTheme) metaTheme.setAttribute('content', '#0F1613');
+        if (metaTheme) metaTheme.setAttribute('content', '#12131F');
       } else {
         document.documentElement.classList.remove('dark');
         themeToggleBtn.textContent = '☀️';
         authThemeToggleBtn.textContent = '☀️ Day';
-        if (metaTheme) metaTheme.setAttribute('content', '#F6F3EC');
+        if (metaTheme) metaTheme.setAttribute('content', '#F6F4FB');
       }
       if (typeof window.saveAndApplyUiPrefs === 'function') {
         window.saveAndApplyUiPrefs();
@@ -3679,18 +4182,21 @@
       else lownetBadge.classList.add('hidden');
       callPeerName.textContent = room.name;
       callAvatar.textContent = room.avatar;
-      callAvatar.className = `w-[min(46vh,82vw)] h-[min(46vh,82vw)] rounded-3xl flex items-center justify-center text-7xl font-bold shadow-2xl ring-4 ring-indigo-500/40 overflow-hidden bg-gradient-to-br ${room.color || 'from-indigo-500 to-purple-600'}`;
+      callAvatar.className = `w-20 h-20 rounded-[24px] flex items-center justify-center text-3xl font-extrabold shadow-lg ring-4 ring-white dark:ring-[#17221D] overflow-hidden bg-[#C5E876] text-[#16332B]`;
       callMuteBtn.textContent = '🎤';
       callCamBtn.textContent = '📷';
       callCamStatus.textContent = 'Camera On';
       callVideoLabel.textContent = mode === 'video' ? 'Waiting for remote video...' : 'Voice Call Active';
 
+      const voiceStageEl = document.getElementById('call-voice-stage');
       if (mode === 'video') {
         callVideoFrame.classList.remove('hidden');
+        if (voiceStageEl) voiceStageEl.classList.add('hidden');
         callAvatar.classList.add('hidden');
         callCamBtn.classList.remove('hidden');
       } else {
         callVideoFrame.classList.add('hidden');
+        if (voiceStageEl) voiceStageEl.classList.remove('hidden');
         callAvatar.classList.remove('hidden');
         callCamBtn.classList.add('hidden');
       }
@@ -7143,7 +7649,7 @@
       document.getElementById('incoming-call-name').textContent = room.name;
       const av = document.getElementById('incoming-call-avatar');
       av.textContent = room.avatar;
-      av.className = `relative w-[min(42vh,78vw)] h-[min(42vh,78vw)] rounded-3xl flex items-center justify-center text-7xl font-bold shadow-2xl ring-4 ring-emerald-400/50 bg-gradient-to-br ${room.color || 'from-indigo-500 to-purple-600'}`;
+      av.className = `absolute w-28 h-28 rounded-[30px] flex items-center justify-center text-4xl font-extrabold shadow-2xl ring-4 ring-white dark:ring-[#17221D] bg-[#C5E876] text-[#16332B] overflow-hidden`;
       document.getElementById('incoming-call-modal').classList.remove('hidden');
       stopIncomingRingtone();
       playRingChime();
@@ -10214,6 +10720,578 @@
           return 'handled';
         }
       };
+
+
+    // === CHATEAMS v3.1: Password Auth, 12 Animated Idols, 16 Animated Cartoon Stickers & Clean Settings ===
+    (function initChateamsV31Suite() {
+      // --- A. 12 CleanChat-Style 3D Clay Animated Illustration Idols (6 Male, 6 Female) ---
+      const IDOLS = [
+        // 6 MALE 3D CLAY IDOLS (inspired by Alex, Albert, Soham, Greg, Cody, Darrell)
+        { id: 'm_alex', gender: 'male', name: 'Alex', bg: '#6F8DFF', skin: '#E9B188', skin2: '#C2825A', hair: '#252638', shirt: '#3B82F6', shirt2: '#60A5FA', acc: 'bluecap' },
+        { id: 'm_albert', gender: 'male', name: 'Albert', bg: '#F8E7D2', skin: '#D7956B', skin2: '#AE6D47', hair: '#2B1F1A', shirt: '#7C4D33', shirt2: '#A86E4E', acc: 'cowboy' },
+        { id: 'm_soham', gender: 'male', name: 'Soham', bg: '#FF7034', skin: '#D48F64', skin2: '#A96740', hair: '#1E1B24', shirt: '#2E263D', shirt2: '#4A3E63', acc: 'turban' },
+        { id: 'm_greg', gender: 'male', name: 'Greg', bg: '#B47CFF', skin: '#F4C29F', skin2: '#D4946C', hair: '#2B213A', shirt: '#6CD8A5', shirt2: '#98ECC3', acc: 'glasses' },
+        { id: 'm_cody', gender: 'male', name: 'Cody', bg: '#574857', skin: '#C6825B', skin2: '#9B5D3A', hair: '#1E1A22', shirt: '#FA9EFF', shirt2: '#FBC2FF', acc: 'beard' },
+        { id: 'm_shawn', gender: 'male', name: 'Shawn', bg: '#7AD3E8', skin: '#F6CBA8', skin2: '#D99E76', hair: '#24B4A5', shirt: '#4B7BFF', shirt2: '#82A4FF', acc: 'headphones' },
+        // 6 FEMALE 3D CLAY IDOLS (inspired by Colleen, Victoria, Kristin, Annette, Bessie, Arlene)
+        { id: 'f_colleen', gender: 'female', name: 'Colleen', bg: '#FF4F87', skin: '#FAD4B6', skin2: '#DF9D76', hair: '#241B24', shirt: '#FF8AB0', shirt2: '#FFB3CC', acc: 'pinkcap' },
+        { id: 'f_victoria', gender: 'female', name: 'Victoria', bg: '#FFD43B', skin: '#FCE0C8', skin2: '#E4AE88', hair: '#F59E0B', shirt: '#FFFFFF', shirt2: '#FFF3C9', acc: 'earrings' },
+        { id: 'f_kristin', gender: 'female', name: 'Kristin', bg: '#E69DFF', skin: '#D59068', skin2: '#AA6843', hair: '#1E1826', shirt: '#6CD8A5', shirt2: '#9AEBC4', acc: 'puffs' },
+        { id: 'f_annette', gender: 'female', name: 'Annette', bg: '#FF5A2C', skin: '#F5C6A2', skin2: '#D5966D', hair: '#8B261D', shirt: '#FFD43B', shirt2: '#FFE582', acc: 'flower' },
+        { id: 'f_bessie', gender: 'female', name: 'Bessie', bg: '#A57CFF', skin: '#C6825B', skin2: '#9A5B39', hair: '#1E1826', shirt: '#FA9EFF', shirt2: '#FCC3FF', acc: 'glasses' },
+        { id: 'f_arlene', gender: 'female', name: 'Arlene', bg: '#F7B7D2', skin: '#FCE0C8', skin2: '#E2AC86', hair: '#C8C2CE', shirt: '#6F8DFF', shirt2: '#9CB2FF', acc: 'sparkle' }
+      ];
+
+      function buildIdolSvg(idolId) {
+        const d = IDOLS.find(x => x.id === idolId) || IDOLS[0];
+        const isF = d.gender === 'female';
+        const uid = d.id + '_' + Math.random().toString(36).slice(2, 6);
+        let hat = '';
+        if (d.acc === 'bluecap') {
+          hat = `<path d="M26 40 C28 22 72 22 74 40 Z" fill="#4B7BFF"/><path d="M22 40 L82 40" stroke="#2D4FB8" stroke-width="5" stroke-linecap="round"/>`;
+        } else if (d.acc === 'pinkcap') {
+          hat = `<path d="M26 40 C28 22 72 22 74 40 Z" fill="#FF3B7A"/><path d="M22 40 L82 40" stroke="#C91F59" stroke-width="5" stroke-linecap="round"/>`;
+        } else if (d.acc === 'cowboy') {
+          hat = `<ellipse cx="50" cy="39" rx="34" ry="7" fill="#5C3A28"/><path d="M31 38 C33 18 67 18 69 38 Z" fill="#734932"/><path d="M32 34 H68" stroke="#FFD43B" stroke-width="3.5"/>`;
+        } else if (d.acc === 'turban') {
+          hat = `<ellipse cx="50" cy="33" rx="25" ry="15" fill="#F59E0B"/><path d="M28 34 Q50 22 72 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="3"/><circle cx="50" cy="27" r="4.5" fill="#6CD8A5"/>`;
+        } else if (d.acc === 'glasses') {
+          hat = `<rect x="33" y="45" width="14" height="10" rx="4" fill="#FFFFFF" fill-opacity="0.35" stroke="#1E2030" stroke-width="2.3"/><rect x="53" y="45" width="14" height="10" rx="4" fill="#FFFFFF" fill-opacity="0.35" stroke="#1E2030" stroke-width="2.3"/><line x1="47" y1="50" x2="53" y2="50" stroke="#1E2030" stroke-width="2"/>`;
+        } else if (d.acc === 'headphones') {
+          hat = `<path d="M22 50 C22 24 78 24 78 50" fill="none" stroke="#1E2030" stroke-width="4.2" stroke-linecap="round"/><rect x="18" y="45" width="8" height="14" rx="4" fill="#FA9EFF"/><rect x="74" y="45" width="8" height="14" rx="4" fill="#FA9EFF"/>`;
+        } else if (d.acc === 'beard') {
+          hat = `<path d="M34 57 Q50 72 66 57 Q60 66 50 66 Q40 66 34 57 Z" fill="${d.hair}"/>`;
+        } else if (d.acc === 'earrings') {
+          hat = `<circle cx="25" cy="58" r="3.2" fill="#FA9EFF"/><circle cx="75" cy="58" r="3.2" fill="#FA9EFF"/>`;
+        } else if (d.acc === 'flower') {
+          hat = `<circle cx="71" cy="33" r="5.5" fill="#FFD43B"/><circle cx="71" cy="33" r="2.2" fill="#FF5A2C"/>`;
+        } else if (d.acc === 'sparkle') {
+          hat = `<circle cx="80" cy="22" r="4" fill="#FFFFFF" class="ch-anim-orb-1"/><circle cx="20" cy="24" r="3" fill="#FFD43B" class="ch-anim-orb-2"/>`;
+        }
+        const hairBack = d.acc === 'puffs'
+          ? `<circle cx="24" cy="36" r="12" fill="${d.hair}"/><circle cx="76" cy="36" r="12" fill="${d.hair}"/><path d="M25 48 C25 25 75 25 75 48 L75 72 C64 76 36 76 25 72 Z" fill="${d.hair}"/>`
+          : (isF ? `<circle cx="66" cy="23" r="10" fill="${d.hair}"/><path d="M24 48 C24 25 76 25 76 48 L77 72 C66 76 34 76 23 72 Z" fill="${d.hair}"/>` : '');
+        const hairFront = (d.acc === 'cowboy' || d.acc === 'turban')
+          ? ''
+          : `<path d="M26 45 C28 24 72 24 74 45 C64 35 40 34 26 45 Z" fill="${d.hair}"/>`;
+        return `<svg viewBox="0 0 100 100" class="ch-idol-svg" aria-label="${d.name} 3D clay avatar">
+          <defs>
+            <radialGradient id="sk_${uid}" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="${d.skin}"/><stop offset="100%" stop-color="${d.skin2}"/></radialGradient>
+            <linearGradient id="sh_${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${d.shirt2}"/><stop offset="100%" stop-color="${d.shirt}"/></linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="50" fill="${d.bg}"/>
+          <g class="ch-anim-bob-a">
+            ${hairBack}
+            <path d="M18 100 C18 76 34 66 50 66 C66 66 82 76 82 100 Z" fill="url(#sh_${uid})"/>
+            <rect x="43" y="59" width="14" height="12" rx="6" fill="url(#sk_${uid})"/>
+            <circle cx="50" cy="48" r="21" fill="url(#sk_${uid})"/>
+            ${hairFront}
+            <circle cx="42" cy="49" r="2.7" fill="#1E2030"/>
+            <circle cx="58" cy="49" r="2.7" fill="#1E2030"/>
+            <circle cx="41" cy="47.8" r="1" fill="#FFFFFF"/>
+            <circle cx="57" cy="47.8" r="1" fill="#FFFFFF"/>
+            <ellipse cx="36" cy="55" rx="3.4" ry="1.8" fill="#FF5C8D" opacity="0.35"/>
+            <ellipse cx="64" cy="55" rx="3.4" ry="1.8" fill="#FF5C8D" opacity="0.35"/>
+            <path d="M44 56 Q50 62 56 56" fill="none" stroke="#5A3320" stroke-width="2.4" stroke-linecap="round"/>
+            ${hat}
+          </g>
+        </svg>`;
+      }
+      window.buildChateamsIdolSvg = buildIdolSvg;
+
+      function applyUserAnimatedIdolEverywhere() {
+        const idolId = (appSettings && appSettings.avatarIdolId) || (currentUser && currentUser.avatarIdolId) || '';
+        const customPhoto = (appSettings && appSettings.avatarDataUrl) || '';
+        const setAv = document.getElementById('settings-profile-avatar');
+        if (setAv && idolId && !customPhoto) {
+          setAv.innerHTML = buildIdolSvg(idolId);
+        }
+      }
+      window.applyUserAnimatedIdolEverywhere = applyUserAnimatedIdolEverywhere;
+
+      // --- B. Gender & 12 Animated Idols Modal Controller ---
+      let selectedGender = 'male';
+      let selectedIdolId = 'm_alex';
+      const idolModal = document.getElementById('gender-idol-modal');
+      const maleBtn = document.getElementById('pick-gender-male-btn');
+      const femaleBtn = document.getElementById('pick-gender-female-btn');
+      const idolGrid = document.getElementById('idol-gallery-grid');
+
+      function renderIdolGallery() {
+        if (!idolGrid) return;
+        const mp = document.getElementById('gender-male-preview');
+        const fp = document.getElementById('gender-female-preview');
+        if (mp && !mp.innerHTML) mp.innerHTML = buildIdolSvg('m_alex');
+        if (fp && !fp.innerHTML) fp.innerHTML = buildIdolSvg('f_maya');
+
+        if (maleBtn && femaleBtn) {
+          maleBtn.style.borderColor = selectedGender === 'male' ? '#C5E876' : 'transparent';
+          femaleBtn.style.borderColor = selectedGender === 'female' ? '#F47448' : 'transparent';
+        }
+        idolGrid.innerHTML = '';
+        const filtered = IDOLS.filter(x => x.gender === selectedGender);
+        filtered.forEach(idol => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          const isSel = idol.id === selectedIdolId;
+          card.className = `p-2 rounded-[20px] bg-white dark:bg-[#17221D] flex flex-col items-center gap-1 transition active:scale-95 cursor-pointer border-2 ${isSel ? 'border-[#F47448] shadow-md' : 'border-transparent'}`;
+          card.innerHTML = `<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-xs">${buildIdolSvg(idol.id)}</div><span class="text-[11px] font-extrabold text-[#16332B] dark:text-[#F4F2EB]">${idol.name}</span>`;
+          card.addEventListener('click', () => {
+            selectedIdolId = idol.id;
+            renderIdolGallery();
+          });
+          idolGrid.appendChild(card);
+        });
+      }
+
+      window.openAnimatedIdolPicker = function (isFirstTime = false) {
+        selectedGender = (appSettings && appSettings.gender) || 'male';
+        selectedIdolId = (appSettings && appSettings.avatarIdolId) || (selectedGender === 'female' ? 'f_maya' : 'm_alex');
+        renderIdolGallery();
+        const closeBtn = document.getElementById('close-idol-modal-btn');
+        if (closeBtn) closeBtn.classList.toggle('hidden', !!isFirstTime);
+        idolModal?.classList.remove('hidden');
+      };
+
+      maleBtn?.addEventListener('click', () => {
+        selectedGender = 'male';
+        if (!selectedIdolId.startsWith('m_')) selectedIdolId = 'm_alex';
+        renderIdolGallery();
+      });
+      femaleBtn?.addEventListener('click', () => {
+        selectedGender = 'female';
+        if (!selectedIdolId.startsWith('f_')) selectedIdolId = 'f_maya';
+        renderIdolGallery();
+      });
+      document.getElementById('close-idol-modal-btn')?.addEventListener('click', () => idolModal?.classList.add('hidden'));
+      document.getElementById('open-idol-picker-btn')?.addEventListener('click', () => window.openAnimatedIdolPicker(false));
+      document.getElementById('save-idol-btn')?.addEventListener('click', () => {
+        if (appSettings) {
+          appSettings.gender = selectedGender;
+          appSettings.avatarIdolId = selectedIdolId;
+          appSettings.avatarDataUrl = '';
+          appSettings.idolOnboarded = true;
+          if (typeof saveSettings === 'function') saveSettings();
+        }
+        if (currentUser) {
+          currentUser.avatarIdolId = selectedIdolId;
+          if (typeof saveState === 'function') saveState();
+        }
+        applyUserAnimatedIdolEverywhere();
+        idolModal?.classList.add('hidden');
+        if (typeof renderApp === 'function') renderApp();
+        showToast('🎭 Animated profile idol saved!');
+      });
+
+      // --- C. Password Hashing & Cloud-Synced First-Time Password Creation / Verification ---
+      async function sha256Hex(str) {
+        const data = new TextEncoder().encode('chateams_v3_salt_' + str);
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return 'fb_' + (h >>> 0).toString(16);
+      }
+
+      function getLocalPwMap() {
+        try { return JSON.parse(localStorage.getItem('chateams_pw_hashes_v1') || '{}'); } catch { return {}; }
+      }
+      function saveLocalPwHash(email, hash) {
+        const m = getLocalPwMap();
+        m[email.toLowerCase()] = hash;
+        try { localStorage.setItem('chateams_pw_hashes_v1', JSON.stringify(m)); } catch {}
+      }
+      async function fetchCloudPwHash(email) {
+        const em = email.toLowerCase();
+        const key = em.replace(/[^a-z0-9]/g, '_');
+        for (const u of [
+          `https://chateams-18112026-default-rtdb.firebaseio.com/chateams_auth/${key}.json`,
+          `https://chateams1811-default-rtdb.firebaseio.com/chateams_auth/${key}.json`
+        ]) {
+          try {
+            const r = await fetch(u);
+            if (r.ok) {
+              const d = await r.json();
+              if (d && d.passwordHash) return d.passwordHash;
+            }
+          } catch (e) {}
+        }
+        return getLocalPwMap()[em] || null;
+      }
+      async function pushCloudPwHash(email, hash) {
+        const em = email.toLowerCase();
+        const key = em.replace(/[^a-z0-9]/g, '_');
+        saveLocalPwHash(em, hash);
+        for (const u of [
+          `https://chateams-18112026-default-rtdb.firebaseio.com/chateams_auth/${key}.json`,
+          `https://chateams1811-default-rtdb.firebaseio.com/chateams_auth/${key}.json`
+        ]) {
+          try {
+            await fetch(u, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, passwordHash: hash, updatedAt: Date.now() }) });
+          } catch (e) {}
+        }
+      }
+
+      let pendingAuthCtx = null;
+      const pwModal = document.getElementById('auth-password-modal');
+      const pwForm = document.getElementById('auth-password-form');
+      const pwTitle = document.getElementById('auth-pw-title');
+      const pwEmailEl = document.getElementById('auth-pw-email');
+      const pwDesc = document.getElementById('auth-pw-desc');
+      const pwInput = document.getElementById('auth-pw-input');
+      const pwConfirm = document.getElementById('auth-pw-confirm');
+      const pwErr = document.getElementById('auth-pw-error');
+      const pwSubmitBtn = document.getElementById('auth-pw-submit-btn');
+
+      document.getElementById('close-auth-pw-btn')?.addEventListener('click', () => {
+        pwModal?.classList.add('hidden');
+        pendingAuthCtx = null;
+      });
+
+      document.getElementById('change-password-open-btn')?.addEventListener('click', () => {
+        if (!currentUser || !currentUser.email) return;
+        pendingAuthCtx = { email: currentUser.email.toLowerCase(), mode: 'change' };
+        if (pwTitle) pwTitle.textContent = 'Update Password';
+        if (pwEmailEl) pwEmailEl.textContent = currentUser.email;
+        if (pwDesc) pwDesc.textContent = 'Set a new password (min 6 characters) to protect your CHATEAMS sign-in.';
+        if (pwInput) pwInput.value = '';
+        if (pwConfirm) { pwConfirm.value = ''; pwConfirm.classList.remove('hidden'); pwConfirm.required = true; }
+        if (pwErr) pwErr.classList.add('hidden');
+        if (pwSubmitBtn) pwSubmitBtn.textContent = 'Update Password';
+        pwModal?.classList.remove('hidden');
+      });
+
+      // Wrap completeGoogleLogin to enforce Password Creation (first time) / Verification (returning)
+      const _origCompleteGoogleLogin = completeGoogleLogin;
+      completeGoogleLogin = async function (email, displayName, photoUrl) {
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        if (!isValidEmail(cleanEmail)) {
+          _origCompleteGoogleLogin(email, displayName, photoUrl);
+          return;
+        }
+        const existingHash = await fetchCloudPwHash(cleanEmail);
+        pendingAuthCtx = { email: cleanEmail, displayName, photoUrl, existingHash, mode: existingHash ? 'verify' : 'create' };
+        if (pwEmailEl) pwEmailEl.textContent = cleanEmail;
+        if (pwInput) pwInput.value = '';
+        if (pwErr) pwErr.classList.add('hidden');
+        if (existingHash) {
+          if (pwTitle) pwTitle.textContent = 'Enter Password';
+          if (pwDesc) pwDesc.textContent = 'Verify your CHATEAMS password to sign in securely.';
+          if (pwConfirm) { pwConfirm.classList.add('hidden'); pwConfirm.required = false; }
+          if (pwSubmitBtn) pwSubmitBtn.textContent = 'Unlock & Sign In →';
+        } else {
+          if (pwTitle) pwTitle.textContent = 'Create Password';
+          if (pwDesc) pwDesc.textContent = 'First-time sign in! Create a password so others cannot log in with your Gmail ID.';
+          if (pwConfirm) { pwConfirm.value = ''; pwConfirm.classList.remove('hidden'); pwConfirm.required = true; }
+          if (pwSubmitBtn) pwSubmitBtn.textContent = 'Create Password & Continue →';
+        }
+        pwModal?.classList.remove('hidden');
+        setTimeout(() => { try { pwInput?.focus(); } catch {} }, 100);
+      };
+
+      pwForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!pendingAuthCtx) return;
+        const p1 = (pwInput?.value || '').trim();
+        const p2 = (pwConfirm?.value || '').trim();
+        if (p1.length < 6) {
+          if (pwErr) { pwErr.textContent = 'Password must be at least 6 characters.'; pwErr.classList.remove('hidden'); }
+          return;
+        }
+        const hashed = await sha256Hex(p1);
+        if (pendingAuthCtx.mode === 'verify') {
+          if (hashed !== pendingAuthCtx.existingHash) {
+            if (pwErr) { pwErr.textContent = 'Incorrect password. Please try again.'; pwErr.classList.remove('hidden'); }
+            return;
+          }
+          pwModal?.classList.add('hidden');
+          const ctx = pendingAuthCtx;
+          pendingAuthCtx = null;
+          _origCompleteGoogleLogin(ctx.email, ctx.displayName, ctx.photoUrl);
+          setTimeout(() => {
+            applyUserAnimatedIdolEverywhere();
+            if (appSettings && !appSettings.avatarIdolId && !appSettings.avatarDataUrl) {
+              window.openAnimatedIdolPicker(false);
+            }
+          }, 260);
+        } else if (pendingAuthCtx.mode === 'create') {
+          if (p1 !== p2) {
+            if (pwErr) { pwErr.textContent = 'Passwords do not match.'; pwErr.classList.remove('hidden'); }
+            return;
+          }
+          await pushCloudPwHash(pendingAuthCtx.email, hashed);
+          pwModal?.classList.add('hidden');
+          const ctx = pendingAuthCtx;
+          pendingAuthCtx = null;
+          _origCompleteGoogleLogin(ctx.email, ctx.displayName, ctx.photoUrl);
+          showToast('🔐 Password created! Now choose your animated avatar');
+          setTimeout(() => window.openAnimatedIdolPicker(true), 220);
+        } else if (pendingAuthCtx.mode === 'change') {
+          if (p1 !== p2) {
+            if (pwErr) { pwErr.textContent = 'Passwords do not match.'; pwErr.classList.remove('hidden'); }
+            return;
+          }
+          await pushCloudPwHash(pendingAuthCtx.email, hashed);
+          pwModal?.classList.add('hidden');
+          pendingAuthCtx = null;
+          showToast('🔑 CHATEAMS password updated!');
+        }
+      });
+
+      // --- D. 24 Inbuilt Animated Illustrated Cartoon Character Stickers (6 Characters x 4 Poses) ---
+      const STICKER_CHARS = [
+        { key: 'clay', label: '🧑 3D Squad' },
+        { key: 'all', label: '✨ All (36)' },
+        { key: 'cat', label: '🐱 Mochi' },
+        { key: 'dog', label: '🐶 Bruno' },
+        { key: 'panda', label: '🐼 Pao' },
+        { key: 'fox', label: '🦊 Kiki' },
+        { key: 'bot', label: '🤖 Bolt' },
+        { key: 'bunny', label: '🐰 Coco' }
+      ];
+
+      function makeCartoonSticker(charType, mood, accent) {
+        if (charType === 'cat') {
+          const eyes = mood === 'sleep' ? '<path d="M34 50q5 4 10 0M56 50q5 4 10 0" fill="none" stroke="#16332B" stroke-width="2.8" stroke-linecap="round"/>'
+            : mood === 'cool' ? '<rect x="30" y="43" width="17" height="10" rx="4" fill="#16332B"/><rect x="53" y="43" width="17" height="10" rx="4" fill="#16332B"/><line x1="47" y1="48" x2="53" y2="48" stroke="#16332B" stroke-width="2.5"/>'
+            : '<circle cx="39" cy="49" r="3.4" fill="#16332B"/><circle cx="61" cy="49" r="3.4" fill="#16332B"/><circle cx="38" cy="47.5" r="1.2" fill="#FFF"/><circle cx="60" cy="47.5" r="1.2" fill="#FFF"/>';
+          const prop = mood === 'love' ? '<path d="M78 30c-5-4-11 0-7 6l7 7 7-7c4-6-2-10-7-6z" fill="#F43F5E"/>'
+            : mood === 'wave' ? '<circle cx="80" cy="56" r="7" fill="#FFE0B2" stroke="#16332B" stroke-width="2"/><path d="M77 53v6M80 52v7M83 53v6" stroke="#16332B" stroke-width="1.5" stroke-linecap="round"/>'
+            : mood === 'sleep' ? '<text x="70" y="30" font-size="14" font-weight="900" fill="#16332B">Zzz</text>'
+            : '<circle cx="80" cy="26" r="5" fill="#F5B73B"/>';
+          return `<path d="M26 36l6-18 14 10h8l14-10 6 18z" fill="#FFCA7A" stroke="#16332B" stroke-width="2.6" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="54" rx="28" ry="24" fill="#FFD993" stroke="#16332B" stroke-width="2.6"/>
+            <path d="M30 33l3-9 7 5M70 33l-3-9-7 5" fill="#F47448" opacity="0.65"/>
+            ${eyes}
+            <ellipse cx="31" cy="57" rx="4.5" ry="2.5" fill="#F47448" opacity="0.45"/>
+            <ellipse cx="69" cy="57" rx="4.5" ry="2.5" fill="#F47448" opacity="0.45"/>
+            <path d="M46 57q4 4 4 0q0 4 4 0" fill="none" stroke="#16332B" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18 53h9M18 59h9M73 53h9M73 59h9" stroke="#16332B" stroke-width="2" stroke-linecap="round"/>${prop}`;
+        }
+        if (charType === 'dog') {
+          const eyes = mood === 'sorry' ? '<circle cx="39" cy="48" r="4.2" fill="#16332B"/><circle cx="61" cy="48" r="4.2" fill="#16332B"/><circle cx="38" cy="46.5" r="1.8" fill="#FFF"/><circle cx="60" cy="46.5" r="1.8" fill="#FFF"/>'
+            : '<circle cx="39" cy="48" r="3.4" fill="#16332B"/><circle cx="61" cy="48" r="3.4" fill="#16332B"/>';
+          const prop = mood === 'thumb' ? '<circle cx="80" cy="60" r="9" fill="#C5E876" stroke="#16332B" stroke-width="2"/><path d="M77 61l2.5 2.5 5-5.5" fill="none" stroke="#16332B" stroke-width="2.4" stroke-linecap="round"/>'
+            : mood === 'run' ? '<path d="M12 44h10M10 52h12" stroke="#F47448" stroke-width="3" stroke-linecap="round"/>'
+            : '<circle cx="78" cy="26" r="5" fill="#F47448"/>';
+          return `<ellipse cx="24" cy="52" rx="9" ry="18" fill="#A66B43" stroke="#16332B" stroke-width="2.5" transform="rotate(14 24 52)"/>
+            <ellipse cx="76" cy="52" rx="9" ry="18" fill="#A66B43" stroke="#16332B" stroke-width="2.5" transform="rotate(-14 76 52)"/>
+            <ellipse cx="50" cy="53" rx="26" ry="24" fill="#E6B17E" stroke="#16332B" stroke-width="2.6"/>
+            <ellipse cx="50" cy="61" rx="13" ry="9" fill="#FFF5E6"/>
+            <ellipse cx="50" cy="56" rx="5.5" ry="4" fill="#16332B"/>
+            ${eyes}
+            <path d="M44 63q6 6 12 0" fill="none" stroke="#16332B" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M47 65q3 7 6 0" fill="#F47448"/>${prop}`;
+        }
+        if (charType === 'panda') {
+          const mouth = mood === 'lol' ? '<path d="M40 58q10 12 20 0z" fill="#F47448" stroke="#16332B" stroke-width="2"/>' : '<path d="M44 60q6 5 12 0" fill="none" stroke="#16332B" stroke-width="2.5" stroke-linecap="round"/>';
+          const prop = mood === 'coffee' ? '<rect x="66" y="54" width="18" height="16" rx="4" fill="#16332B"/><path d="M84 58c5 0 5 8 0 8" fill="none" stroke="#16332B" stroke-width="2.5"/><path d="M72 49q2-4 0-7M78 49q2-4 0-7" stroke="#F47448" stroke-width="2" stroke-linecap="round"/>'
+            : mood === 'food' ? '<circle cx="78" cy="62" r="9" fill="#F5B73B" stroke="#16332B" stroke-width="2"/><circle cx="78" cy="62" r="4" fill="#F47448"/>'
+            : '<circle cx="80" cy="28" r="5" fill="#C5E876"/>';
+          return `<circle cx="28" cy="30" r="10" fill="#16332B"/><circle cx="72" cy="30" r="10" fill="#16332B"/>
+            <ellipse cx="50" cy="54" rx="27" ry="24" fill="#FFFFFF" stroke="#16332B" stroke-width="2.6"/>
+            <ellipse cx="38" cy="49" rx="7.5" ry="9" fill="#16332B" transform="rotate(-14 38 49)"/>
+            <ellipse cx="62" cy="49" rx="7.5" ry="9" fill="#16332B" transform="rotate(14 62 49)"/>
+            <circle cx="39" cy="48" r="2.6" fill="#FFFFFF"/><circle cx="61" cy="48" r="2.6" fill="#FFFFFF"/>
+            <ellipse cx="50" cy="55" rx="4.5" ry="3" fill="#16332B"/>
+            ${mouth}${prop}`;
+        }
+        if (charType === 'fox') {
+          const eyes = mood === 'wink' ? '<circle cx="39" cy="50" r="3.4" fill="#16332B"/><path d="M56 50q5-4 10 0" fill="none" stroke="#16332B" stroke-width="2.8" stroke-linecap="round"/>'
+            : '<circle cx="39" cy="50" r="3.4" fill="#16332B"/><circle cx="61" cy="50" r="3.4" fill="#16332B"/>';
+          const prop = mood === 'party' ? '<polygon points="50,10 38,32 62,32" fill="#8B7CF6" stroke="#16332B" stroke-width="2"/><circle cx="50" cy="10" r="4" fill="#F5B73B"/>'
+            : mood === 'fire' ? '<path d="M78 36c6 8 4 18-3 18s-9-8-2-18c2 4 4 3 5 0z" fill="#F97316" stroke="#16332B" stroke-width="1.8"/>'
+            : '<circle cx="79" cy="28" r="5" fill="#C5E876"/>';
+          return `<polygon points="24,42 26,18 46,32" fill="#F47448" stroke="#16332B" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="76,42 74,18 54,32" fill="#F47448" stroke="#16332B" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="54" rx="28" ry="23" fill="#F47448" stroke="#16332B" stroke-width="2.6"/>
+            <path d="M24 58 Q38 48 50 64 Q62 48 76 58 Q68 76 50 77 Q32 76 24 58 Z" fill="#FFF8F0"/>
+            ${eyes}
+            <circle cx="50" cy="60" r="4" fill="#16332B"/>
+            <path d="M44 66q6 4 12 0" fill="none" stroke="#16332B" stroke-width="2.4" stroke-linecap="round"/>${prop}`;
+        }
+        if (charType === 'bot') {
+          const screen = mood === 'done' ? '<path d="M38 50l7 7 17-16" fill="none" stroke="#C5E876" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
+            : mood === 'think' ? '<circle cx="40" cy="50" r="3" fill="#C5E876"/><circle cx="50" cy="50" r="3" fill="#F5B73B"/><circle cx="60" cy="50" r="3" fill="#F47448"/>'
+            : '<circle cx="40" cy="49" r="4.5" fill="#C5E876"/><circle cx="60" cy="49" r="4.5" fill="#C5E876"/><path d="M43 58q7 5 14 0" fill="none" stroke="#C5E876" stroke-width="2.6" stroke-linecap="round"/>';
+          return `<line x1="50" y1="26" x2="50" y2="15" stroke="#16332B" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="50" cy="13" r="5.5" fill="${accent || '#F47448'}" stroke="#16332B" stroke-width="2.2"/>
+            <rect x="22" y="28" width="56" height="48" rx="16" fill="#E2E8F0" stroke="#16332B" stroke-width="2.8"/>
+            <rect x="30" y="36" width="40" height="30" rx="10" fill="#16332B"/>
+            ${screen}
+            <rect x="14" y="44" width="8" height="16" rx="4" fill="#C5E876" stroke="#16332B" stroke-width="2"/>
+            <rect x="78" y="44" width="8" height="16" rx="4" fill="#C5E876" stroke="#16332B" stroke-width="2"/>`;
+        }
+        // bunny
+        const eyes = mood === 'night' ? '<path d="M36 52q4 4 8 0M56 52q4 4 8 0" fill="none" stroke="#16332B" stroke-width="2.6" stroke-linecap="round"/>'
+          : '<circle cx="40" cy="51" r="3.4" fill="#16332B"/><circle cx="60" cy="51" r="3.4" fill="#16332B"/><circle cx="39" cy="49.5" r="1.2" fill="#FFF"/><circle cx="59" cy="49.5" r="1.2" fill="#FFF"/>';
+        const prop = mood === 'night' ? '<path d="M77 20a10 10 0 1 0 9 14 8 8 0 1 1-9-14z" fill="#F5B73B"/>'
+          : mood === 'sun' ? '<circle cx="78" cy="24" r="8" fill="#F5B73B" stroke="#F47448" stroke-width="2"/>'
+          : '<path d="M78 28c-4-3-9 0-6 5l6 6 6-6c3-5-2-8-6-5z" fill="#F43F5E"/>';
+        return `<ellipse cx="38" cy="25" rx="8" ry="18" fill="#FFFFFF" stroke="#16332B" stroke-width="2.5" transform="rotate(-10 38 25)"/>
+          <ellipse cx="62" cy="25" rx="8" ry="18" fill="#FFFFFF" stroke="#16332B" stroke-width="2.5" transform="rotate(10 62 25)"/>
+          <ellipse cx="38" cy="26" rx="4" ry="12" fill="#FDA4AF" transform="rotate(-10 38 26)"/>
+          <ellipse cx="62" cy="26" rx="4" ry="12" fill="#FDA4AF" transform="rotate(10 62 26)"/>
+          <ellipse cx="50" cy="56" rx="25" ry="22" fill="#FFFFFF" stroke="#16332B" stroke-width="2.6"/>
+          ${eyes}
+          <ellipse cx="32" cy="58" rx="4.5" ry="2.6" fill="#FDA4AF" opacity="0.7"/>
+          <ellipse cx="68" cy="58" rx="4.5" ry="2.6" fill="#FDA4AF" opacity="0.7"/>
+          <ellipse cx="50" cy="56" rx="3.2" ry="2.2" fill="#F47448"/>
+          <path d="M45 61q5 4 10 0" fill="none" stroke="#16332B" stroke-width="2.3" stroke-linecap="round"/>${prop}`;
+      }
+
+      const CLAY_STICKER_DEFS = [
+        { id: 'clay_awesome', idol: 'm_albert', label: 'Awesome!', bg: '#F8E7D2', anim: 'ch-stk-bounce' },
+        { id: 'clay_ok', idol: 'f_colleen', label: 'Ok!', bg: '#FFE0EC', anim: 'ch-stk-pulse' },
+        { id: 'clay_soundsgood', idol: 'f_arlene', label: 'Sounds good', bg: '#F4ECFF', anim: 'ch-stk-tilt' },
+        { id: 'clay_gotit', idol: 'm_alex', label: 'Got it!', bg: '#E3EBFF', anim: 'ch-stk-bounce' },
+        { id: 'clay_seeyou', idol: 'm_shawn', label: 'See you soon', bg: '#DFF6FC', anim: 'ch-stk-tilt' },
+        { id: 'clay_hi', idol: 'f_victoria', label: 'Hey there!', bg: '#FFF5CC', anim: 'ch-stk-bounce' },
+        { id: 'clay_love', idol: 'f_kristin', label: 'Love it!', bg: '#F6E4FF', anim: 'ch-stk-pulse' },
+        { id: 'clay_thanks', idol: 'm_soham', label: 'Thanks!', bg: '#FFE8DC', anim: 'ch-stk-bounce' },
+        { id: 'clay_cool', idol: 'm_greg', label: 'Super Cool', bg: '#EDE4FF', anim: 'ch-stk-tilt' },
+        { id: 'clay_callme', idol: 'f_bessie', label: 'Call me!', bg: '#E4FBF0', anim: 'ch-stk-pulse' },
+        { id: 'clay_onway', idol: 'm_cody', label: 'On my way!', bg: '#ECE8F0', anim: 'ch-stk-bounce' },
+        { id: 'clay_yay', idol: 'f_annette', label: 'Yay!!', bg: '#FFE6DF', anim: 'ch-stk-bounce' }
+      ];
+
+      const STICKERS = [
+        ...CLAY_STICKER_DEFS.map(c => ({ id: c.id, char: 'clay', idol: c.idol, label: c.label, bg: c.bg, anim: c.anim })),
+        // Mochi Cat
+        { id: 'cat_hi', char: 'cat', label: 'Hi!', bg: '#E6F5BE', anim: 'ch-stk-bounce', art: makeCartoonSticker('cat', 'wave') },
+        { id: 'cat_love', char: 'cat', label: 'Love U', bg: '#FFE4EC', anim: 'ch-stk-pulse', art: makeCartoonSticker('cat', 'love') },
+        { id: 'cat_sleep', char: 'cat', label: 'Sleepy', bg: '#E0E7FF', anim: 'ch-stk-tilt', art: makeCartoonSticker('cat', 'sleep') },
+        { id: 'cat_cool', char: 'cat', label: 'Cool!', bg: '#FFF3C9', anim: 'ch-stk-tilt', art: makeCartoonSticker('cat', 'cool') },
+        // Bruno Dog
+        { id: 'dog_happy', char: 'dog', label: 'Yay!', bg: '#DDF6EE', anim: 'ch-stk-bounce', art: makeCartoonSticker('dog', 'happy') },
+        { id: 'dog_thumb', char: 'dog', label: 'Super!', bg: '#E6F5BE', anim: 'ch-stk-pulse', art: makeCartoonSticker('dog', 'thumb') },
+        { id: 'dog_sorry', char: 'dog', label: 'Sorry!', bg: '#FFE8D8', anim: 'ch-stk-tilt', art: makeCartoonSticker('dog', 'sorry') },
+        { id: 'dog_way', char: 'dog', label: 'Coming!', bg: '#FFF3C9', anim: 'ch-stk-bounce', art: makeCartoonSticker('dog', 'run') },
+        // Pao Panda
+        { id: 'panda_coffee', char: 'panda', label: 'Coffee?', bg: '#F5E6D3', anim: 'ch-stk-tilt', art: makeCartoonSticker('panda', 'coffee') },
+        { id: 'panda_lol', char: 'panda', label: 'Haha!', bg: '#FFF3C9', anim: 'ch-stk-bounce', art: makeCartoonSticker('panda', 'lol') },
+        { id: 'panda_food', char: 'panda', label: 'Lunch?', bg: '#FFE8D8', anim: 'ch-stk-pulse', art: makeCartoonSticker('panda', 'food') },
+        { id: 'panda_chill', char: 'panda', label: 'Chill', bg: '#DDF6EE', anim: 'ch-stk-tilt', art: makeCartoonSticker('panda', 'chill') },
+        // Kiki Fox
+        { id: 'fox_party', char: 'fox', label: 'Party!', bg: '#EFE9FF', anim: 'ch-stk-bounce', art: makeCartoonSticker('fox', 'party') },
+        { id: 'fox_fire', char: 'fox', label: 'Lit!', bg: '#FFE8D8', anim: 'ch-stk-pulse', art: makeCartoonSticker('fox', 'fire') },
+        { id: 'fox_wink', char: 'fox', label: 'Got it!', bg: '#E6F5BE', anim: 'ch-stk-tilt', art: makeCartoonSticker('fox', 'wink') },
+        { id: 'fox_bravo', char: 'fox', label: 'Bravo!', bg: '#FFF3C9', anim: 'ch-stk-bounce', art: makeCartoonSticker('fox', 'bravo') },
+        // Bolt Mini-Bot
+        { id: 'bot_done', char: 'bot', label: 'Done!', bg: '#DDF6EE', anim: 'ch-stk-pulse', art: makeCartoonSticker('bot', 'done', '#C5E876') },
+        { id: 'bot_go', char: 'bot', label: 'Let\'s Go!', bg: '#EFE9FF', anim: 'ch-stk-bounce', art: makeCartoonSticker('bot', 'go', '#8B7CF6') },
+        { id: 'bot_think', char: 'bot', label: 'Hmm...', bg: '#E0F2FE', anim: 'ch-stk-tilt', art: makeCartoonSticker('bot', 'think', '#F5B73B') },
+        { id: 'bot_power', char: 'bot', label: 'Awesome', bg: '#FFE8D8', anim: 'ch-stk-pulse', art: makeCartoonSticker('bot', 'power', '#F47448') },
+        // Coco Bunny
+        { id: 'bunny_miss', char: 'bunny', label: 'Miss U', bg: '#FFE4EC', anim: 'ch-stk-pulse', art: makeCartoonSticker('bunny', 'miss') },
+        { id: 'bunny_thanks', char: 'bunny', label: 'Thanks!', bg: '#E6F5BE', anim: 'ch-stk-bounce', art: makeCartoonSticker('bunny', 'thanks') },
+        { id: 'bunny_gm', char: 'bunny', label: 'Morning!', bg: '#FFF3C9', anim: 'ch-stk-bounce', art: makeCartoonSticker('bunny', 'sun') },
+        { id: 'bunny_gn', char: 'bunny', label: 'Night!', bg: '#1D2B24', anim: 'ch-stk-tilt', art: makeCartoonSticker('bunny', 'night') }
+      ];
+
+      window.renderChateamsStickerHtml = function (stickerId, sizeCls = 'w-28 h-28') {
+        const s = STICKERS.find(x => x.id === stickerId);
+        if (!s) return null;
+        if (s.idol) {
+          return `<div class="${sizeCls} rounded-[24px] p-1.5 flex flex-col items-center justify-center shadow-sm border border-[#8B7CF6]/15" style="background:${s.bg}"><div class="w-[78%] h-[78%] rounded-full overflow-hidden shadow-sm ${s.anim}">${buildIdolSvg(s.idol)}</div><span class="text-[10px] font-extrabold px-2.5 py-0.5 -mt-2 rounded-full bg-white text-[#1E2030] shadow-md truncate max-w-full">${s.label}</span></div>`;
+        }
+        return `<div class="${sizeCls} rounded-[24px] p-1.5 flex flex-col items-center justify-center shadow-sm border border-[#8B7CF6]/15" style="background:${s.bg}"><svg viewBox="0 0 100 100" class="w-full h-full ${s.anim}">${s.art}</svg><span class="text-[10px] font-extrabold px-2.5 py-0.5 -mt-2 rounded-full bg-white text-[#1E2030] shadow-md truncate max-w-full">${s.label}</span></div>`;
+      };
+
+      const stkGrid = document.getElementById('eg-stickers-grid');
+      const charTabs = document.getElementById('sticker-char-tabs');
+      const egPop = document.getElementById('emoji-gif-popover');
+      let activeStickerChar = 'clay';
+
+      function renderStickerPicker() {
+        if (charTabs) {
+          charTabs.innerHTML = '';
+          STICKER_CHARS.forEach(c => {
+            const tb = document.createElement('button');
+            tb.type = 'button';
+            tb.className = c.key === activeStickerChar
+              ? 'px-2.5 py-1 rounded-full bg-[#16332B] dark:bg-[#BCEB5E] text-white dark:text-[#0C1A14] text-[10px] font-extrabold shrink-0 cursor-pointer'
+              : 'px-2.5 py-1 rounded-full bg-white dark:bg-[#0F1613] text-[#6E746C] dark:text-[#9AA69F] border border-[#EAE5DA] dark:border-[#24342C] text-[10px] font-bold shrink-0 cursor-pointer';
+            tb.textContent = c.label;
+            tb.addEventListener('click', () => {
+              activeStickerChar = c.key;
+              renderStickerPicker();
+            });
+            charTabs.appendChild(tb);
+          });
+        }
+        if (stkGrid) {
+          stkGrid.innerHTML = '';
+          const list = activeStickerChar === 'all' ? STICKERS : STICKERS.filter(x => x.char === activeStickerChar);
+          list.forEach(st => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'p-0.5 rounded-2xl hover:scale-105 active:scale-95 transition cursor-pointer flex flex-col items-center';
+            b.innerHTML = window.renderChateamsStickerHtml(st.id, 'w-16 h-16');
+            b.addEventListener('click', () => {
+              const inp = document.getElementById('message-input');
+              if (inp) {
+                inp.value = `[[sticker:${st.id}]]`;
+                egPop?.classList.add('hidden');
+                document.getElementById('chat-form')?.requestSubmit();
+              }
+            });
+            stkGrid.appendChild(b);
+          });
+        }
+      }
+      renderStickerPicker();
+
+      // Render [[sticker:id]] tokens cleanly inside #messages via MutationObserver
+      function upgradeStickerNodes() {
+        const mc = document.getElementById('messages');
+        if (!mc) return;
+        mc.querySelectorAll('.msg-text').forEach(el => {
+          const raw = (el.textContent || '').trim();
+          const m = raw.match(/^\[\[sticker:([a-z0-9_]+)\]\]$/i);
+          if (m && !el.dataset.stickerRendered) {
+            const htmlOut = window.renderChateamsStickerHtml(m[1], 'w-28 h-28');
+            if (htmlOut) {
+              el.dataset.stickerRendered = '1';
+              el.innerHTML = htmlOut;
+              const bub = el.closest('.msg-bubble-me, .msg-bubble-them');
+              if (bub) {
+                bub.style.setProperty('background', 'transparent', 'important');
+                bub.style.setProperty('border', 'none', 'important');
+                bub.style.setProperty('box-shadow', 'none', 'important');
+                bub.style.setProperty('padding', '2px', 'important');
+              }
+            }
+          }
+        });
+      }
+      const mcNode = document.getElementById('messages');
+      if (mcNode) {
+        new MutationObserver(upgradeStickerNodes).observe(mcNode, { childList: true, subtree: true });
+      }
+
+      // --- E. Clean Minimal Settings: Keep ONLY Important Settings on Main Page, Move Extras to Developer Options ---
+      const devContainer = document.getElementById('stab-network');
+      const scrollBody = document.getElementById('settings-scroll-body');
+      if (devContainer && scrollBody) {
+        ['stab-interface', 'stab-chats', 'stab-update'].forEach(secId => {
+          const secEl = document.getElementById(secId);
+          if (secEl) {
+            const prev = secEl.previousElementSibling;
+            if (prev && prev.tagName === 'P') devContainer.appendChild(prev);
+            devContainer.appendChild(secEl);
+          }
+        });
+      }
+
+      // Refresh animated idol whenever Settings opens or renderApp runs
+      document.getElementById('open-settings-btn')?.addEventListener('click', () => {
+        setTimeout(applyUserAnimatedIdolEverywhere, 60);
+      });
+      setTimeout(applyUserAnimatedIdolEverywhere, 300);
+    })();
 
       // Mobile PWA / Browser Back Swipe Guard via History API
       try {
