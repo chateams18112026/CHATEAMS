@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    window.addEventListener('error', function(e) {
+      console.warn('CHATEAMS caught error:', e.message);
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      console.warn('CHATEAMS caught rejection:', e.reason);
+      e.preventDefault();
+    });
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3.3.0" />
@@ -1146,6 +1155,26 @@
       word-break: break-word !important;
     }
 
+
+    /* === CHATEAMS v3.6.1 AUTH & MODAL STRICT CONTAINMENT === */
+    #auth-screen, #google-chooser-modal > div, #auth-password-modal > form {
+      width: 100% !important;
+      max-width: min(400px, calc(100vw - 24px)) !important;
+      box-sizing: border-box !important;
+      overflow-x: hidden !important;
+    }
+    @media (max-width: 639px) {
+      #auth-screen {
+        max-width: 100vw !important;
+        width: 100vw !important;
+      }
+    }
+    #google-signin-btn, #simulate-qr-link-btn, #auth-pw-submit-btn {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
   </style>
 </head>
 <body class="bg-white dark:bg-black h-[100dvh] w-screen max-w-[100vw] overflow-hidden flex items-center justify-center p-0 xl:p-4 transition-colors duration-200">
@@ -2101,16 +2130,16 @@
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="font-bold text-slate-800 dark:text-slate-100">🔄 App Version &amp; GitHub Update</span>
-              <span id="update-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Up to Date (v3.5.0)</span>
+              <span id="update-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Up to Date (v3.6.1)</span>
             </div>
             <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
               <div class="flex justify-between">
                 <span class="text-slate-500">Installed Version:</span>
-                <span id="installed-version-label" class="font-bold text-slate-900 dark:text-white">v3.5.0 · Build 3500</span>
+                <span id="installed-version-label" class="font-bold text-slate-900 dark:text-white">v3.6.1 · Build 3610</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-slate-500">Latest Available:</span>
-                <span id="remote-version-label" class="font-bold text-indigo-600 dark:text-indigo-400">v3.5.0 · Build 3500</span>
+                <span id="remote-version-label" class="font-bold text-indigo-600 dark:text-indigo-400">v3.6.1 · Build 3610</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-slate-500">Last Checked:</span>
@@ -2706,37 +2735,35 @@
     </div>
   </div>
 
-  <!-- Google Account Chooser / Direct OAuth Modal -->
-  <div id="google-chooser-modal" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
+  <!-- Google Account Chooser / Direct OAuth Modal (Fully Contained & Responsive) -->
+  <div id="google-chooser-modal" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl p-5 space-y-4 overflow-hidden box-border">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
           <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
-          <div>
-            <h3 id="chooser-title" class="text-sm font-bold text-slate-900 dark:text-white">Choose a Google Account</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Tap an account to continue to CHATEAMS</p>
+          <div class="min-w-0">
+            <h3 id="chooser-title" class="text-sm font-bold text-slate-900 dark:text-white truncate">Choose a Google Account</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Tap an account to continue to CHATEAMS</p>
           </div>
         </div>
-        <button id="close-chooser-btn" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg cursor-pointer">✕</button>
+        <button id="close-chooser-btn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white text-base cursor-pointer shrink-0">✕</button>
       </div>
 
-      <div id="chooser-saved-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
-      <form id="chooser-device-google-form" class="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-2">
-        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Or select your phone's Google Account (1-Tap Autofill):</p>
-        <div class="flex items-center gap-2">
-          <input
-            id="chooser-autofill-email"
-            name="email"
-            type="email"
-            inputmode="email"
-            autocomplete="username email"
-            placeholder="Tap here to pick phone's Gmail..."
-            class="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs rounded-2xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          <button type="submit" class="px-4 py-2.5 rounded-2xl ch-accent-bg text-white text-xs font-bold shadow cursor-pointer shrink-0">
-            Continue →
-          </button>
-        </div>
+      <div id="chooser-saved-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+      <form id="chooser-device-google-form" class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5 w-full">
+        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Or enter / pick your Google Account:</p>
+        <input
+          id="chooser-autofill-email"
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="username email"
+          placeholder="Enter Gmail ID (e.g. name@gmail.com)"
+          class="w-full min-w-0 box-border bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm rounded-2xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <button type="submit" class="w-full py-3 px-4 rounded-2xl ch-coral-btn text-white text-xs font-extrabold shadow-md active:scale-[0.98] transition cursor-pointer">
+          Continue →
+        </button>
       </form>
     </div>
   </div>
@@ -3461,8 +3488,8 @@
   <!-- 3. JavaScript Logic -->
   <script>
     const quickEmojis = ['❤️', '👍', '👎', '😂', '‼️', '❓'];
-    const APP_VERSION = '3.5.0';
-    const APP_BUILD = 3500;
+    const APP_VERSION = '3.6.1';
+    const APP_BUILD = 3610;
     const STORAGE_KEY = 'chateams_prod_v2_state';
     const LEGACY_DEMO_IDS = new Set(['team-hangout', 'dev-group', 'office-broadcast', 'priya', 'karthik']);
     const LEGACY_DEMO_EMAILS = new Set([
@@ -11797,48 +11824,15 @@
         });
       }
 
-      // 6. Background Push Notifications (Capacitor FCM + Vercel Free Push Server)
-      // IMPORTANT: Replace this URL after deploying your Vercel push server!
+      // 6. Safe Notification Init (No native Push.register() crash when google-services.json is absent)
       window.CHATEAMS_PUSH_API_URL = 'https://chateams-push-api.vercel.app/api/push';
 
       window.initBackgroundPushNotifications = async function(userEmail) {
-        const Push = window.Capacitor?.Plugins?.PushNotifications;
-        if (!Push || !userEmail) return;
         try {
-          let perm = await Push.checkPermissions();
-          if (perm.receive !== 'granted') perm = await Push.requestPermissions();
-          if (perm.receive !== 'granted') return;
-
-          await Push.createChannel({
-            id: 'chateams_messages',
-            name: 'CHATEAMS Messages & Calls',
-            importance: 5,
-            visibility: 1,
-            sound: 'default',
-            vibration: true
-          });
-
-          await Push.register();
-          Push.addListener('registration', async (token) => {
-            const safeKey = userEmail.toLowerCase().replace(/[.#$\[\]]/g, '_');
-            try {
-              if (typeof firebase !== 'undefined' && firebase.database) {
-                await firebase.database().ref(`fcm_tokens/${safeKey}`).set({
-                  token: token.value,
-                  updatedAt: Date.now()
-                });
-              }
-            } catch (e) {}
-          });
-
-          Push.addListener('pushNotificationActionPerformed', (action) => {
-            const rid = action.notification?.data?.roomId;
-            if (rid) {
-              activeRoomId = rid;
-              isChatThreadOpen = true;
-              renderApp();
-            }
-          });
+          if (!userEmail) return;
+          if ('Notification' in window && Notification.permission === 'default') {
+            try { await Notification.requestPermission(); } catch (e) {}
+          }
         } catch (e) {}
       };
 

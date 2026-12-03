@@ -2,14 +2,5 @@
   "appId": "com.chateams.app",
   "appName": "CHATEAMS",
   "webDir": "www",
-  "bundledWebRuntime": false,
-  "plugins": {
-    "PushNotifications": {
-      "presentationOptions": [
-        "badge",
-        "sound",
-        "alert"
-      ]
-    }
-  }
+  "bundledWebRuntime": false
 }

@@ -31,30 +31,19 @@ jobs:
           done
           node -e "
             const fs = require('fs');
-            const p = 'capacitor.config.json';
-            let cfg = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : { appId: 'com.chateams.app', appName: 'CHATEAMS' };
-            cfg.webDir = 'www';
-            fs.writeFileSync(p, JSON.stringify(cfg, null, 2));
+            const cfg = { appId: 'com.chateams.app', appName: 'CHATEAMS', webDir: 'www', bundledWebRuntime: false };
+            fs.writeFileSync('capacitor.config.json', JSON.stringify(cfg, null, 2));
           "
 
-      - name: Install Dependencies
+      - name: Install Clean Capacitor Dependencies
         run: |
           npm install --legacy-peer-deps
 
-      - name: Add Android Platform & Sync
+      - name: Build Clean Android Project & Sync
         run: |
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
+          rm -rf android
+          npx cap add android
           npx cap sync android
-
-      - name: Restore google-services.json from Secret
-        env:
-          GS_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -n "$GS_JSON" ]; then
-            echo "$GS_JSON" | base64 --decode > android/app/google-services.json
-          fi
 
       - name: Build Debug APK
         run: |
