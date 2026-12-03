@@ -990,98 +990,257 @@
       accent-color: #6CD8A5 !important;
     }
 
+  
+    /* === CHATEAMS v3.4 UPGRADES: Full-Screen Video Call, PiP, Punch Icons, Round Video Note, iMessage Bubbles === */
+    .punch-btn {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .punch-btn:active { transform: scale(0.82) !important; }
+    .punch-btn.punched { animation: chIconPunch 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes chIconPunch {
+      0% { transform: scale(0.82); }
+      55% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    @keyframes chRecPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.72); opacity: 0.55; }
+    }
+    .recording .rec-dot { animation: chRecPulse 1.1s infinite ease-in-out; transform-origin: center; }
+
+    /* Full-Screen Video Call + Floating Bubble Bar */
+    .vc-pip-box {
+      position: absolute;
+      top: 76px;
+      right: 16px;
+      width: 110px;
+      height: 156px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      z-index: 35;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: #111;
+    }
+    .vc-pip-box:active { transform: scale(0.92); }
+    .vc-mirrored { transform: scaleX(-1); }
+
+    /* iMessage-Style Clean Alignment Bubbles */
+    #messages .msg-bubble-me {
+      border-radius: 20px 20px 5px 20px !important;
+      padding: 9px 14px !important;
+      line-height: 1.42 !important;
+    }
+    #messages .msg-bubble-them {
+      border-radius: 20px 20px 20px 5px !important;
+      padding: 9px 14px !important;
+      line-height: 1.42 !important;
+    }
+
+    /* Round Video Note Overlay (WhatsApp/Telegram Style) */
+    #round-video-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 85;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    #round-video-overlay.hidden { display: none !important; }
+    #round-video-preview {
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      object-fit: cover;
+      transform: scaleX(-1);
+      border: 4px solid #6CD8A5;
+      box-shadow: 0 0 35px rgba(108, 216, 165, 0.5);
+    }
+
+
+    /* === CHATEAMS v3.5 ADAPTIVE DEVICE LAYOUT (Phone / Tablet / Desktop) & ZERO HORIZONTAL OVERFLOW === */
+    html, body {
+      width: 100% !important;
+      max-width: 100vw !important;
+      height: 100dvh !important;
+      overflow: hidden !important;
+      touch-action: pan-y;
+    }
+    #app-shell, #chat-view, #chat-thread-view, #chat-list-shell, #messages {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box !important;
+    }
+    /* Prevent long messages / URLs from pushing the page left-right; wrap cleanly top-to-bottom */
+    #messages > div {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+    #messages .msg-bubble-me,
+    #messages .msg-bubble-them {
+      max-width: min(78%, 540px) !important;
+      min-width: 0 !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      white-space: pre-wrap !important;
+      box-sizing: border-box !important;
+    }
+    #messages .msg-bubble-me *,
+    #messages .msg-bubble-them * {
+      max-width: 100% !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+    }
+    /* Keep hover action bar from pushing bubbles horizontally on mobile/tablet */
+    #messages .group > div:first-of-type {
+      position: relative;
+    }
+    @media (max-width: 1024px) {
+      #messages .group .opacity-0.group-hover\:opacity-100 {
+        position: absolute;
+        top: -28px;
+        right: 8px;
+        z-index: 20;
+      }
+    }
+    /* Tablet & Landscape Adaptive Sizing */
+    @media (min-width: 640px) and (max-width: 1279px) {
+      body {
+        padding: 0 !important;
+      }
+      #app-shell {
+        width: 100vw !important;
+        height: 100dvh !important;
+        max-width: 100vw !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        border: none !important;
+      }
+      #auth-screen {
+        max-width: 440px !important;
+        height: auto !important;
+        min-height: 580px !important;
+        border-radius: 32px !important;
+      }
+    }
+    /* Keep chat composer neatly aligned on all screen widths */
+    #chat-form {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    #message-input {
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+    }
+
   </style>
 </head>
-<body class="bg-white dark:bg-black md:bg-slate-100 md:dark:bg-black h-[100dvh] w-screen overflow-hidden flex items-center justify-center p-0 md:p-4 transition-colors duration-200">
+<body class="bg-white dark:bg-black h-[100dvh] w-screen max-w-[100vw] overflow-hidden flex items-center justify-center p-0 xl:p-4 transition-colors duration-200">
 
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-white text-white dark:text-black text-xs font-bold px-4 py-2.5 rounded-full shadow-lg transition">
     Saved!
   </div>
 
-  <!-- Add Status Modal (WhatsApp / Instagram Style) -->
-  <div id="add-status-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <form id="add-status-form" class="w-full max-w-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-slate-900 dark:text-white text-sm">Add Status</h3>
-        <button id="close-add-status-btn" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-sm cursor-pointer">✕</button>
+  <!-- Full-Screen Add Status Composer (WhatsApp / Instagram Style) -->
+  <div id="add-status-modal" class="hidden fixed inset-0 z-[70] w-screen h-[100dvh] bg-black overflow-hidden">
+    <form id="add-status-form" class="relative w-full h-full flex flex-col justify-between text-white bg-gradient-to-br from-indigo-600 to-purple-600 transition-all">
+      <img id="status-preview-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover z-0" />
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/65 to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+
+      <div class="relative z-20 safe-top px-4 pt-4 flex items-center justify-between gap-2">
+        <button id="close-add-status-btn" type="button" class="punch-btn w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-base font-bold cursor-pointer">✕</button>
+        <div id="status-bg-picker" class="flex items-center gap-2 bg-black/35 backdrop-blur-md px-3 py-1.5 rounded-full">
+          <button type="button" data-bg="from-indigo-600 to-purple-600" class="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 ring-2 ring-white cursor-pointer" title="Indigo"></button>
+          <button type="button" data-bg="from-pink-500 to-rose-500" class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 cursor-pointer" title="Rose"></button>
+          <button type="button" data-bg="from-emerald-500 to-teal-600" class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 cursor-pointer" title="Emerald"></button>
+          <button type="button" data-bg="from-amber-500 to-orange-600" class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 cursor-pointer" title="Amber"></button>
+          <button type="button" data-bg="from-slate-900 to-black" class="w-6 h-6 rounded-full bg-gradient-to-br from-slate-900 to-black cursor-pointer" title="Black"></button>
+        </div>
+        <button id="status-photo-btn" type="button" class="punch-btn px-3.5 py-2 rounded-full bg-black/40 backdrop-blur-md text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          🖼️ <span>Photo</span>
+        </button>
       </div>
-      <div class="space-y-3">
+
+      <div class="relative z-20 flex-1 flex items-center justify-center px-6">
         <textarea
           id="status-text-input"
-          rows="3"
-          placeholder="Type a status update..."
-          class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white text-sm rounded-2xl p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+          rows="4"
+          placeholder="Type a status..."
+          class="w-full max-w-md bg-transparent text-white placeholder-white/65 text-2xl sm:text-3xl font-bold text-center focus:outline-none resize-none drop-shadow"
         ></textarea>
-
-        <div class="flex items-center justify-between">
-          <div id="status-bg-picker" class="flex items-center gap-1.5">
-            <button type="button" data-bg="from-indigo-600 to-purple-600" class="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 ring-2 ring-indigo-400 cursor-pointer" title="Indigo"></button>
-            <button type="button" data-bg="from-pink-500 to-rose-500" class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 cursor-pointer" title="Rose"></button>
-            <button type="button" data-bg="from-emerald-500 to-teal-600" class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 cursor-pointer" title="Emerald"></button>
-            <button type="button" data-bg="from-amber-500 to-orange-600" class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 cursor-pointer" title="Amber"></button>
-          </div>
-          <button id="status-photo-btn" type="button" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
-            🖼️ Add Photo
-          </button>
-        </div>
-        <p id="status-photo-name" class="hidden text-[11px] text-emerald-600 dark:text-emerald-400 truncate"></p>
       </div>
-      <div class="flex justify-end gap-2 pt-1">
-        <button id="cancel-add-status-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-          Cancel
-        </button>
-        <button type="submit" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-indigo-600 text-white cursor-pointer">
-          Post Status
+
+      <div class="relative z-20 safe-bottom px-4 pb-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="cancel-add-status-btn" type="button" class="punch-btn px-4 py-2.5 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold cursor-pointer">Cancel</button>
+          <p id="status-photo-name" class="hidden text-[11px] text-white/90 bg-black/40 px-2.5 py-1 rounded-full truncate max-w-[140px]"></p>
+        </div>
+        <button type="submit" class="punch-btn px-6 py-3 rounded-full bg-white text-slate-900 text-xs font-extrabold shadow-xl cursor-pointer">
+          Post Status ➤
         </button>
       </div>
     </form>
   </div>
   <input id="status-photo-input" type="file" accept="image/*" class="hidden" />
 
-  <!-- Full-Screen Status Viewer Modal -->
-  <div id="status-viewer-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-3 sm:p-6">
-    <div id="status-viewer-card" class="relative w-full max-w-sm h-[82vh] max-h-[620px] rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between p-4 text-white bg-gradient-to-br from-indigo-600 to-purple-600">
-      <!-- Progress Bar -->
-      <div class="space-y-3 z-10">
-        <div class="w-full h-1 bg-white/30 rounded-full overflow-hidden">
+  <!-- Full-Screen WhatsApp / Instagram Style Status Viewer (60s Timer) -->
+  <div id="status-viewer-modal" class="hidden fixed inset-0 z-[70] w-screen h-[100dvh] bg-black select-none overflow-hidden">
+    <div id="status-viewer-card" class="relative w-full h-full flex flex-col justify-between text-white bg-gradient-to-br from-indigo-600 to-purple-600 overflow-hidden">
+      <img id="viewer-image" src="" alt="Status" class="hidden absolute inset-0 w-full h-full object-cover z-0" />
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/75 via-black/30 to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/40 to-transparent z-10"></div>
+
+      <div id="status-tap-prev" class="absolute inset-y-20 left-0 w-1/3 z-20"></div>
+      <div id="status-tap-next" class="absolute inset-y-20 right-0 w-2/3 z-20"></div>
+
+      <div class="relative z-30 safe-top px-3 pt-3 space-y-2.5">
+        <div class="w-full h-[3px] bg-white/35 rounded-full overflow-hidden">
           <div id="status-progress-bar" class="h-full bg-white w-0 transition-all duration-100"></div>
         </div>
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div id="viewer-avatar" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold border border-white/40">
-              PS
-            </div>
-            <div>
-              <p id="viewer-name" class="text-sm font-bold leading-tight">Contact</p>
-              <p id="viewer-time" class="text-[11px] text-white/80">10 mins ago</p>
+        <div class="flex items-center justify-between pt-0.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="viewer-avatar" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xs font-bold border-2 border-white/70 shrink-0">PS</div>
+            <div class="min-w-0">
+              <p id="viewer-name" class="text-sm font-bold leading-tight truncate drop-shadow">Contact</p>
+              <p id="viewer-time" class="text-[11px] text-white/85 drop-shadow">Just now</p>
             </div>
           </div>
-          <button id="close-status-viewer-btn" type="button" class="w-8 h-8 rounded-full bg-black/30 hover:bg-black/50 flex items-center justify-center text-sm cursor-pointer">
-            ✕
-          </button>
+          <button id="close-status-viewer-btn" type="button" class="punch-btn w-9 h-9 rounded-full bg-black/35 backdrop-blur-md hover:bg-black/55 flex items-center justify-center text-base font-bold cursor-pointer">✕</button>
         </div>
       </div>
 
-      <!-- Status Content -->
-      <div class="flex-1 flex flex-col items-center justify-center text-center px-4 my-4 overflow-hidden">
-        <img id="viewer-image" src="" alt="Status" class="hidden max-h-72 w-auto rounded-2xl object-contain shadow-lg mb-3" />
-        <p id="viewer-text" class="text-lg font-bold leading-snug drop-shadow"></p>
+      <div id="viewer-text-center-wrap" class="relative z-20 flex-1 flex items-center justify-center text-center px-7 pointer-events-none">
+        <p id="viewer-text" class="text-2xl sm:text-3xl font-bold leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] break-words"></p>
       </div>
 
-      <!-- Quick Reply to Status -->
-      <form id="status-reply-form" class="flex items-center gap-2 z-10">
-        <input
-          id="status-reply-input"
-          type="text"
-          placeholder="Reply to status..."
-          autocomplete="off"
-          class="flex-1 bg-black/35 border border-white/30 text-white placeholder-white/70 text-xs rounded-full px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-white/60"
-        />
-        <button type="submit" class="bg-white text-slate-900 text-xs font-bold px-4 py-2.5 rounded-full cursor-pointer">
-          Send
-        </button>
-      </form>
+      <div class="relative z-30 safe-bottom px-3 pb-4 space-y-3">
+        <p id="viewer-photo-caption" class="hidden text-center text-sm sm:text-base font-semibold text-white px-4 py-2 rounded-2xl bg-black/45 backdrop-blur-sm max-w-md mx-auto leading-snug"></p>
+        <form id="status-reply-form" class="flex items-center gap-2 max-w-md mx-auto">
+          <input
+            id="status-reply-input"
+            type="text"
+            placeholder="Reply to status..."
+            autocomplete="off"
+            class="flex-1 bg-black/40 backdrop-blur-md border border-white/35 text-white placeholder-white/75 text-sm rounded-full px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-white/70"
+          />
+          <button type="submit" class="punch-btn bg-white text-slate-900 text-xs font-extrabold px-5 py-2.5 rounded-full shadow-lg cursor-pointer">Send</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -1153,7 +1312,7 @@
   <!-- Full-Screen Active Call Screen (Animated Voice Call Illustration + Video Frame) -->
   <div id="call-modal" class="hidden fixed inset-0 z-50 w-screen h-screen bg-[#F6F3EC] dark:bg-[#0F1613] flex flex-col justify-between text-[#16332B] dark:text-[#F4F2EB] overflow-hidden safe-top safe-bottom">
     <!-- Top Call Header -->
-    <div class="pt-6 pb-2 px-5 flex flex-col items-center text-center shrink-0">
+    <div class="relative z-30 pt-6 pb-2 px-5 flex flex-col items-center text-center shrink-0">
       <div class="flex items-center gap-2 mb-2 flex-wrap justify-center">
         <span id="call-type-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C5E876] text-[#16332B]">
           Voice Call
@@ -1179,15 +1338,22 @@
     <div class="flex-1 w-full flex flex-col items-center justify-center px-4 min-h-0">
       <audio id="remote-call-audio" autoplay playsinline class="hidden"></audio>
 
-      <!-- Video Call Frame -->
-      <div id="call-video-frame" class="hidden w-full h-full flex-1 rounded-[28px] bg-[#17221D] border border-[#24342C] flex flex-col items-center justify-center relative overflow-hidden p-4 shadow-xl">
-        <video id="remote-call-video" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
-        <video id="screen-share-video" autoplay playsinline muted class="hidden w-full h-full object-contain rounded-2xl"></video>
-        <div id="call-video-placeholder" class="flex flex-col items-center gap-3 text-white">
+      <!-- Full-Screen Video Call Frame (Edge-to-Edge + Tap-to-Swap PiP) -->
+      <div id="call-video-frame" class="hidden fixed inset-0 z-10 w-screen h-[100dvh] bg-black overflow-hidden">
+        <video id="remote-call-video" autoplay playsinline class="w-full h-full object-cover"></video>
+        <video id="screen-share-video" autoplay playsinline muted class="hidden absolute inset-0 w-full h-full object-contain bg-black z-15"></video>
+
+        <!-- Small Floating Local PiP (Tap to Swap with Remote Video) -->
+        <div id="local-pip-wrap" onclick="swapVideoFeeds()" class="vc-pip-box" title="Tap to swap video">
+          <video id="local-call-video" autoplay playsinline muted class="w-full h-full object-cover vc-mirrored"></video>
+          <span class="absolute bottom-1.5 right-2 text-[11px] font-bold text-white bg-black/55 px-1.5 py-0.5 rounded-full">⇄</span>
+        </div>
+
+        <div id="call-video-placeholder" class="hidden pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 text-white bg-black/50">
           <div class="w-16 h-16 rounded-2xl bg-[#C5E876]/20 flex items-center justify-center text-4xl animate-pulse">🎥</div>
           <p id="call-video-label" class="text-sm font-bold text-[#F4F2EB]">Camera Active</p>
         </div>
-        <span id="call-cam-status" class="absolute bottom-4 right-4 text-xs font-bold bg-black/70 text-white px-3 py-1 rounded-full">Camera On</span>
+        <span id="call-cam-status" class="hidden">Camera On</span>
       </div>
 
       <!-- Animated Voice Call Illustration Stage -->
@@ -1277,8 +1443,8 @@
       </div>
     </div>
 
-    <!-- Bottom Call Controls Dock -->
-    <div class="pb-7 pt-3 px-4 w-full max-w-md mx-auto flex flex-col items-center gap-3 shrink-0">
+    <!-- Bottom Call Controls Dock (Floating Bubble Bar) -->
+    <div class="relative z-30 pb-7 pt-3 px-4 w-full max-w-md mx-auto flex flex-col items-center gap-3 shrink-0">
       <div id="screen-share-picker" class="hidden w-full bg-white dark:bg-[#17221D] border border-[#EAE5DA] dark:border-[#24342C] rounded-2xl p-3 space-y-2 text-left shadow-lg">
         <p class="text-[11px] font-bold uppercase tracking-wider text-[#6E746C] dark:text-[#9AA69F]">Choose what to share</p>
         <div class="grid grid-cols-2 gap-2">
@@ -1291,21 +1457,51 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-center gap-3 px-4 py-3 rounded-[28px] bg-white dark:bg-[#17221D] border border-[#EAE5DA] dark:border-[#24342C] shadow-xl">
-        <button id="call-mute-btn" type="button" class="ch-ico-anim w-13 h-13 p-3 rounded-2xl bg-[#F6F3EC] dark:bg-[#0F1613] text-[#16332B] dark:text-[#F4F2EB] flex items-center justify-center cursor-pointer" title="Mute / Unmute">
-          <svg class="w-6 h-6 ch-ico-float" viewBox="0 0 28 28" fill="none"><rect x="10" y="3" width="8" height="13" rx="4" fill="#C5E876" stroke="currentColor" stroke-width="2"/><path d="M6 13a8 8 0 0 0 16 0M14 21v4M10 25h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-full bg-black/55 backdrop-blur-xl border border-white/20 shadow-2xl">
+        <!-- Mute Button (Illustrated Mic Icon) -->
+        <button id="call-mute-btn" type="button" class="punch-btn w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer" title="Mute / Unmute">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <rect x="11" y="4" width="10" height="16" rx="5" fill="#C5E876" stroke="#16332B" stroke-width="1.5"/>
+            <path d="M7 15a9 9 0 0 0 18 0M16 24v4M12 28h8" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
+            <line id="call-mute-slash" class="hidden" x1="6" y1="6" x2="26" y2="26" stroke="#FF5E5B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
         </button>
-        <button id="call-cam-btn" type="button" class="hidden ch-ico-anim w-13 h-13 p-3 rounded-2xl bg-[#F6F3EC] dark:bg-[#0F1613] text-[#16332B] dark:text-[#F4F2EB] flex items-center justify-center cursor-pointer" title="Toggle Camera">
-          <svg class="w-6 h-6 ch-ico-float" viewBox="0 0 28 28" fill="none"><rect x="3" y="7" width="15" height="14" rx="4" fill="#F7E3D7" stroke="currentColor" stroke-width="2"/><path d="M18 12l7-4v12l-7-4v-4z" fill="#F47448" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+
+        <!-- Record Call Button (Red Dot inside Circle Ring) -->
+        <button id="call-record-toggle-btn" type="button" onclick="toggleManualCallRecord()" class="punch-btn recording w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer" title="Record Call">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="11.5" stroke="#FFFFFF" stroke-width="2.5" fill="rgba(255,255,255,0.1)"/>
+            <circle class="rec-dot" cx="16" cy="16" r="6" fill="#FF3B30"/>
+          </svg>
         </button>
-        <button id="call-add-person-btn" type="button" class="ch-ico-anim w-13 h-13 p-3 rounded-2xl bg-[#C5E876] hover:bg-[#B4DC5D] text-[#16332B] flex items-center justify-center cursor-pointer" title="Add Person to Call">
-          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none"><circle cx="11" cy="10" r="4.5" fill="#FFFFFF" stroke="#16332B" stroke-width="2"/><path d="M4 22c0-3.8 3.2-6 7-6s7 2.2 7 6" stroke="#16332B" stroke-width="2" stroke-linecap="round"/><path d="M22 9v8M18 13h8" stroke="#16332B" stroke-width="2.4" stroke-linecap="round"/></svg>
+
+        <!-- Speaker / Earpiece Toggle (+ Proximity Sensor) -->
+        <button id="call-speaker-btn" type="button" onclick="toggleCallSpeaker()" class="punch-btn w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer" title="Speaker / Earpiece">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <path d="M6 12h5l7-6v20l-7-6H6a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" fill="#FFF4E6" stroke="#16332B" stroke-width="1.4"/>
+            <path id="spk-wave-1" d="M22 11.5c1.8 1.8 1.8 7.2 0 9" stroke="#C5E876" stroke-width="2.4" stroke-linecap="round"/>
+            <path id="spk-wave-2" d="M25.5 8.5c3 3.2 3 11.8 0 15" stroke="#C5E876" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
         </button>
-        <button id="call-screen-btn" type="button" class="ch-ico-anim w-13 h-13 p-3 rounded-2xl bg-[#F7E3D7] dark:bg-[#2E211C] text-[#C85A32] dark:text-[#FF9A76] flex items-center justify-center cursor-pointer" title="Share Screen">
-          <svg class="w-6 h-6 ch-ico-float" viewBox="0 0 28 28" fill="none"><rect x="3" y="5" width="22" height="15" rx="3.5" fill="#FFFFFF" fill-opacity="0.65" stroke="currentColor" stroke-width="2"/><path d="M14 15V9m0 0l-3 3m3-3l3 3M9 24h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        <!-- Camera Toggle (Video Call) -->
+        <button id="call-cam-btn" type="button" class="hidden punch-btn w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer" title="Toggle Camera">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none"><rect x="3" y="7" width="15" height="14" rx="4" fill="#F7E3D7" stroke="#16332B" stroke-width="1.6"/><path d="M18 12l7-4v12l-7-4v-4z" fill="#F47448" stroke="#16332B" stroke-width="1.5" stroke-linejoin="round"/></svg>
         </button>
-        <button id="call-end-btn" type="button" class="ch-ico-anim w-14 h-13 p-3 rounded-2xl bg-[#E5484D] hover:bg-[#D13B40] text-white flex items-center justify-center shadow-lg cursor-pointer" title="End Call">
-          <svg class="w-7 h-7 ch-ico-wiggle" viewBox="0 0 28 28" fill="none"><path d="M4.5 16.5c5.8-4.5 13.2-4.5 19 0l1.2 1.2c.7.7.7 1.8 0 2.5l-2.1 2.1c-.7.7-1.9.6-2.5-.1l-1.8-2.2c-2.8-.9-5.8-.9-8.6 0l-1.8 2.2c-.6.7-1.8.8-2.5.1l-2.1-2.1c-.7-.7-.7-1.8 0-2.5l1.2-1.2z" fill="#FFFFFF"/></svg>
+
+        <!-- Add Person -->
+        <button id="call-add-person-btn" type="button" class="punch-btn w-12 h-12 rounded-full bg-[#C5E876] text-[#16332B] flex items-center justify-center cursor-pointer" title="Add Person">
+          <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none"><circle cx="11" cy="10" r="4.5" fill="#FFFFFF" stroke="#16332B" stroke-width="2"/><path d="M4 22c0-3.8 3.2-6 7-6s7 2.2 7 6" stroke="#16332B" stroke-width="2" stroke-linecap="round"/><path d="M22 9v8M18 13h8" stroke="#16332B" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+
+        <!-- Screen Share -->
+        <button id="call-screen-btn" type="button" class="punch-btn w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer" title="Share Screen">
+          <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none"><rect x="3" y="5" width="22" height="15" rx="3.5" fill="#FFFFFF" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="2"/><path d="M14 15V9m0 0l-3 3m3-3l3 3M9 24h10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <!-- End Call -->
+        <button id="call-end-btn" type="button" class="punch-btn w-13 h-12 px-3 rounded-full bg-[#E5484D] hover:bg-[#D13B40] text-white flex items-center justify-center shadow-lg cursor-pointer" title="End Call">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none"><path d="M4.5 16.5c5.8-4.5 13.2-4.5 19 0l1.2 1.2c.7.7.7 1.8 0 2.5l-2.1 2.1c-.7.7-1.9.6-2.5-.1l-1.8-2.2c-2.8-.9-5.8-.9-8.6 0l-1.8 2.2c-.6.7-1.8.8-2.5.1l-2.1-2.1c-.7-.7-.7-1.8 0-2.5l1.2-1.2z" fill="#FFFFFF"/></svg>
         </button>
       </div>
     </div>
@@ -1662,6 +1858,10 @@
               </select>
             </div>
             <label class="flex items-center justify-between pt-1 cursor-pointer">
+              <span class="text-slate-600 dark:text-slate-300 font-bold">🌙 Dark Mode</span>
+              <input id="settings-dark-toggle" type="checkbox" onchange="toggleTheme()" class="w-4 h-4 accent-indigo-600 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between pt-1 cursor-pointer">
               <span class="text-slate-600 dark:text-slate-300">Show Bottom Tab Labels</span>
               <input id="ui-nav-labels-toggle" type="checkbox" checked class="w-4 h-4 accent-indigo-600 cursor-pointer" />
             </label>
@@ -1901,16 +2101,16 @@
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="font-bold text-slate-800 dark:text-slate-100">🔄 App Version &amp; GitHub Update</span>
-              <span id="update-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Up to Date (v2.0.0)</span>
+              <span id="update-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Up to Date (v3.5.0)</span>
             </div>
             <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
               <div class="flex justify-between">
                 <span class="text-slate-500">Installed Version:</span>
-                <span id="installed-version-label" class="font-bold text-slate-900 dark:text-white">v2.0.0 · Build 2001</span>
+                <span id="installed-version-label" class="font-bold text-slate-900 dark:text-white">v3.5.0 · Build 3500</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-slate-500">Latest Available:</span>
-                <span id="remote-version-label" class="font-bold text-indigo-600 dark:text-indigo-400">v2.0.0 · Build 2001</span>
+                <span id="remote-version-label" class="font-bold text-indigo-600 dark:text-indigo-400">v3.5.0 · Build 3500</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-slate-500">Last Checked:</span>
@@ -2541,7 +2741,7 @@
     </div>
   </div>
 
-  <div id="app-shell" class="hidden relative w-full h-[100dvh] max-w-none max-h-none md:max-w-5xl md:h-[92vh] md:max-h-[820px] bg-white dark:bg-black rounded-none md:rounded-2xl shadow-none md:shadow-lg border-0 md:border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden transition-colors">
+  <div id="app-shell" class="hidden relative w-full h-[100dvh] max-w-full xl:max-w-6xl xl:h-[96dvh] bg-white dark:bg-black rounded-none xl:rounded-3xl shadow-none xl:shadow-xl border-0 xl:border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden transition-colors">
 <!-- Middle Body -->
     <div class="flex-1 flex min-h-0 overflow-hidden">
       <!-- Right Main Content Area -->
@@ -2627,7 +2827,7 @@
             <button
               id="theme-toggle-btn" data-hdr-btn="1"
               type="button"
-              class="ch-ico-anim text-xs font-bold px-2.5 py-1.5 rounded-2xl border border-[#E7E1D5] dark:border-[#24342C] bg-white dark:bg-[#17221D] text-[#16332B] dark:text-[#F4F2EB] shadow-xs transition cursor-pointer"
+              class="hidden ch-ico-anim text-xs font-bold px-2.5 py-1.5 rounded-2xl border border-[#E7E1D5] dark:border-[#24342C] bg-white dark:bg-[#17221D] text-[#16332B] dark:text-[#F4F2EB] shadow-xs transition cursor-pointer"
               title="Day / Night Mode"
             >
               ☀️
@@ -2943,7 +3143,7 @@
             </div>
             <button id="unpin-msg-btn" type="button" class="text-amber-700 dark:text-amber-300 hover:underline font-bold cursor-pointer shrink-0">Unpin</button>
           </div>
-          <main id="messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-indigo-50/40 via-white to-purple-50/40 dark:from-black dark:via-slate-950 dark:to-black"></main>
+          <main id="messages" class="flex-1 overflow-y-auto overflow-x-hidden w-full max-w-full p-3 sm:p-4 space-y-3 bg-gradient-to-b from-indigo-50/40 via-white to-purple-50/40 dark:from-black dark:via-slate-950 dark:to-black"></main>
 
           <!-- Attachment / Sharing Menu Popover -->
           <div id="attach-menu" class="hidden absolute bottom-16 left-3 z-30 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-3 grid grid-cols-4 gap-2 text-center">
@@ -2958,10 +3158,7 @@
               <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-300">GIF</span>
               <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">GIFs</span>
             </button>
-            <button id="voice-note-btn" type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-rose-50 dark:bg-slate-800 hover:bg-rose-100 cursor-pointer">
-              <span class="text-base">🎙️</span>
-              <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">Voice</span>
-            </button>
+            <button id="voice-note-btn" type="button" class="hidden"></button>
             <button id="effects-btn" type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-purple-50 dark:bg-slate-800 hover:bg-purple-100 cursor-pointer">
               <span class="text-base">✨</span>
               <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">Effects</span>
@@ -2981,14 +3178,6 @@
             <button type="button" data-share="file" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 cursor-pointer">
               <span class="text-lg">📁</span>
               <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">File</span>
-            </button>
-            <button type="button" data-share="audio" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 cursor-pointer">
-              <span class="text-lg">🎙️</span>
-              <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">Audio</span>
-            </button>
-            <button type="button" data-share="music" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 cursor-pointer">
-              <span class="text-lg">🎵</span>
-              <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">Music</span>
             </button>
             <button type="button" data-share="contact" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 cursor-pointer">
               <span class="text-lg">👤</span>
@@ -3100,6 +3289,27 @@
                 <button id="quick-like-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 font-bold cursor-pointer">👍</button>
               </div>
             </div>
+            <!-- Voice (Hold + Slide Up Lock) / Swipe for Round Video Note -->
+            <div id="round-video-overlay" class="hidden">
+              <video id="round-video-preview" autoplay playsinline muted></video>
+              <div class="flex items-center gap-3">
+                <span id="media-note-timer" class="px-3 py-1 rounded-full bg-black/70 text-white text-xs font-extrabold">0:00</span>
+                <button id="media-note-stop-send-btn" type="button" class="punch-btn px-4 py-2 rounded-full bg-[#6CD8A5] text-[#16332B] text-xs font-extrabold cursor-pointer">Send ➤</button>
+                <button id="media-note-cancel-btn" type="button" class="punch-btn px-3 py-2 rounded-full bg-rose-600 text-white text-xs font-bold cursor-pointer">✕</button>
+              </div>
+            </div>
+            <div id="media-lock-hint" class="hidden fixed bottom-20 right-16 z-40 px-3 py-1.5 rounded-full bg-slate-900/90 text-white text-[11px] font-bold shadow-lg">
+              🔒 Slide up to lock
+            </div>
+            <button
+              id="media-note-btn"
+              type="button"
+              data-mode="voice"
+              title="Hold to Record Voice · Slide Up to Lock · Tap/Swipe for Round Video Note"
+              class="punch-btn w-10 h-10 rounded-full bg-[#F7E3D7] dark:bg-[#2E211C] text-[#16332B] dark:text-white flex items-center justify-center text-lg shadow-xs cursor-pointer shrink-0 select-none"
+            >
+              🎙️
+            </button>
             <div id="send-btn-wrap" class="relative flex items-center shrink-0">
               <div id="send-options-menu" class="hidden absolute bottom-12 right-0 z-40 w-52 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-1.5 space-y-1 text-xs">
                 <button id="send-now-opt-btn" type="button" class="w-full px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 text-left font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 cursor-pointer">
@@ -3251,8 +3461,8 @@
   <!-- 3. JavaScript Logic -->
   <script>
     const quickEmojis = ['❤️', '👍', '👎', '😂', '‼️', '❓'];
-    const APP_VERSION = '2.0.0';
-    const APP_BUILD = 2001;
+    const APP_VERSION = '3.5.0';
+    const APP_BUILD = 3500;
     const STORAGE_KEY = 'chateams_prod_v2_state';
     const LEGACY_DEMO_IDS = new Set(['team-hangout', 'dev-group', 'office-broadcast', 'priya', 'karthik']);
     const LEGACY_DEMO_EMAILS = new Set([
@@ -5188,7 +5398,7 @@
         }
 
         const bubbleRow = document.createElement('div');
-        bubbleRow.className = `flex items-end gap-2 max-w-[92%] ${msg.isMe ? 'flex-row-reverse' : 'flex-row'}`;
+        bubbleRow.className = `flex items-end gap-2 w-full max-w-full min-w-0 ${msg.isMe ? 'flex-row-reverse' : 'flex-row'}`;
 
         const msgAvatar = document.createElement('div');
         msgAvatar.className = `w-8 h-8 rounded-full overflow-hidden shrink-0 shadow-sm ring-2 ring-white dark:ring-slate-900 flex items-center justify-center text-[11px] font-bold text-white bg-gradient-to-br ${msg.isMe ? 'from-indigo-500 to-purple-600' : (room.color || 'from-indigo-500 to-purple-600')} ${!msg.isMe ? 'cursor-pointer' : ''}`;
@@ -5851,7 +6061,7 @@
 
         document.getElementById('main-app-header')?.classList.add('ch-rich-header');
         searchToggleBtn?.classList.remove('hidden');
-        themeToggleBtn.classList.remove('hidden');
+        themeToggleBtn.classList.add('hidden'); // Kept inside Settings only
         document.getElementById('open-settings-btn')?.classList.remove('hidden');
 
         if (activeView === 'status') {
@@ -9580,9 +9790,11 @@
               statusBadge.textContent = `🚀 Update Available (v${remoteData.version})`;
               statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
             }
-            alertBanner?.classList.remove('hidden');
-            if (alertSub && remoteData.notes) alertSub.textContent = remoteData.notes;
-            showToast(`🚀 New Update v${remoteData.version} available in Settings!`);
+            if (manual) {
+              alertBanner?.classList.remove('hidden');
+              if (alertSub && remoteData.notes) alertSub.textContent = remoteData.notes;
+              showToast(`🚀 New Update v${remoteData.version} available in Settings!`);
+            }
             return;
           }
         }
@@ -9625,7 +9837,7 @@
       document.getElementById('force-apply-update-btn')?.addEventListener('click', applyUpdateAndReload);
       document.getElementById('banner-apply-update-btn')?.addEventListener('click', applyUpdateAndReload);
 
-      setTimeout(() => checkForAppUpdate(false), 2000);
+      // Auto update popup disabled — user can check manually in Settings
     })();
 
     if ('serviceWorker' in navigator) {
@@ -11307,5 +11519,411 @@
       } catch (e) {}
     })();
   </script>
+
+  <script>
+    /* === CHATEAMS v3.4 UPGRADE ENGINE === */
+    (function() {
+      // 1. Sync Settings Dark Mode checkbox whenever theme changes
+      const origApplyTheme = window.applyTheme;
+      if (typeof applyTheme === 'function') {
+        const _orig = applyTheme;
+        window.applyTheme = function() {
+          _orig();
+          const cb = document.getElementById('settings-dark-toggle');
+          if (cb) cb.checked = document.documentElement.classList.contains('dark');
+        };
+        const cbInit = document.getElementById('settings-dark-toggle');
+        if (cbInit) cbInit.checked = document.documentElement.classList.contains('dark');
+      }
+
+      // 2. Full-Screen Status (60 Seconds Timer + Tap Left/Right + Press & Hold Pause + Live Photo Preview)
+      let isStatusPaused = false;
+      const statusPreviewImg = document.getElementById('status-preview-img');
+      const viewerPhotoCaption = document.getElementById('viewer-photo-caption');
+      const viewerTextCenterWrap = document.getElementById('viewer-text-center-wrap');
+
+      window.openAddStatusModal = function() {
+        addStatusModal.classList.remove('hidden');
+        statusTextInput.value = '';
+        pendingStatusImage = '';
+        statusPhotoName.classList.add('hidden');
+        if (statusPreviewImg) {
+          statusPreviewImg.src = '';
+          statusPreviewImg.classList.add('hidden');
+        }
+        addStatusForm.className = `relative w-full h-full flex flex-col justify-between text-white bg-gradient-to-br ${selectedStatusBg} transition-all`;
+        statusTextInput.focus();
+      };
+
+      function goToAdjacentStatus(step) {
+        const idx = statuses.findIndex(s => s.id === activeStatusId);
+        const next = statuses[idx + step];
+        if (next) openStatusViewer(next);
+        else closeStatusViewer();
+      }
+
+      window.openStatusViewer = function(statusObj) {
+        activeStatusId = statusObj.id;
+        statusObj.viewed = true;
+        isStatusPaused = false;
+        saveState();
+
+        statusViewerCard.className = `relative w-full h-full flex flex-col justify-between text-white bg-gradient-to-br ${statusObj.bg || 'from-slate-900 to-black'} overflow-hidden`;
+        viewerAvatar.textContent = statusObj.avatar;
+        viewerName.textContent = statusObj.name;
+        viewerTime.textContent = statusObj.time;
+
+        if (statusObj.image) {
+          viewerImage.src = statusObj.image;
+          viewerImage.classList.remove('hidden');
+          viewerText.textContent = '';
+          viewerTextCenterWrap?.classList.add('hidden');
+          if (statusObj.text && viewerPhotoCaption) {
+            viewerPhotoCaption.textContent = statusObj.text;
+            viewerPhotoCaption.classList.remove('hidden');
+          } else {
+            viewerPhotoCaption?.classList.add('hidden');
+          }
+        } else {
+          viewerImage.classList.add('hidden');
+          viewerPhotoCaption?.classList.add('hidden');
+          viewerTextCenterWrap?.classList.remove('hidden');
+          viewerText.textContent = statusObj.text || '';
+        }
+
+        statusProgressBar.style.width = '0%';
+        statusViewerModal.classList.remove('hidden');
+
+        if (statusProgressId) clearInterval(statusProgressId);
+        const STATUS_DURATION_MS = 60000; // 60 Seconds (59-60s)
+        let elapsedMs = 0;
+        statusProgressId = setInterval(() => {
+          if (isStatusPaused || document.activeElement === statusReplyInput) return;
+          elapsedMs += 100;
+          const pct = Math.min((elapsedMs / STATUS_DURATION_MS) * 100, 100);
+          statusProgressBar.style.width = `${pct}%`;
+          if (elapsedMs >= STATUS_DURATION_MS) goToAdjacentStatus(1);
+        }, 100);
+      };
+
+      document.getElementById('status-tap-prev')?.addEventListener('click', () => goToAdjacentStatus(-1));
+      document.getElementById('status-tap-next')?.addEventListener('click', () => goToAdjacentStatus(1));
+      statusViewerCard?.addEventListener('pointerdown', (e) => { if (!e.target.closest('button, input, form')) isStatusPaused = true; });
+      statusViewerCard?.addEventListener('pointerup', () => { isStatusPaused = false; });
+      statusViewerCard?.addEventListener('pointercancel', () => { isStatusPaused = false; });
+
+      statusBgPicker?.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedStatusBg = btn.dataset.bg;
+          addStatusForm.className = `relative w-full h-full flex flex-col justify-between text-white bg-gradient-to-br ${selectedStatusBg} transition-all`;
+        });
+      });
+
+      statusPhotoInput?.addEventListener('change', () => {
+        const file = statusPhotoInput.files && statusPhotoInput.files[0];
+        if (!file || !statusPreviewImg) return;
+        statusPreviewImg.src = URL.createObjectURL(file);
+        statusPreviewImg.classList.remove('hidden');
+      });
+
+      // 3. Video Call Local PiP Bind + Tap-to-Swap
+      let isVideoSwapped = false;
+      window.swapVideoFeeds = function() {
+        const mainVid = document.getElementById('remote-call-video');
+        const pipVid = document.getElementById('local-call-video');
+        if (!mainVid || !pipVid) return;
+        const temp = mainVid.srcObject;
+        mainVid.srcObject = pipVid.srcObject;
+        pipVid.srcObject = temp;
+        isVideoSwapped = !isVideoSwapped;
+        mainVid.muted = isVideoSwapped;
+        pipVid.muted = !isVideoSwapped;
+        mainVid.classList.toggle('vc-mirrored', isVideoSwapped);
+        pipVid.classList.toggle('vc-mirrored', !isVideoSwapped);
+      };
+
+      // Auto-attach local camera to PiP whenever getOrCreateCallStream runs for video
+      const origGetStream = window.getOrCreateCallStream;
+      if (typeof origGetStream === 'function') {
+        window.getOrCreateCallStream = async function(mode) {
+          const stream = await origGetStream(mode);
+          if (mode === 'video' && stream) {
+            const localVid = document.getElementById('local-call-video');
+            if (localVid) {
+              localVid.srcObject = stream;
+              localVid.play?.().catch(() => {});
+            }
+          }
+          return stream;
+        };
+      }
+
+      // 4. Speaker / Earpiece Toggle + Android Proximity Sensor (Capacitor CallAudio Plugin)
+      let isCallSpeakerOn = false;
+      window.toggleCallSpeaker = async function() {
+        isCallSpeakerOn = !isCallSpeakerOn;
+        const btn = document.getElementById('call-speaker-btn');
+        btn?.classList.toggle('bg-[#C5E876]', isCallSpeakerOn);
+        btn?.classList.toggle('bg-white/15', !isCallSpeakerOn);
+        document.getElementById('spk-wave-2')?.classList.toggle('hidden', !isCallSpeakerOn);
+        if (window.Capacitor?.Plugins?.CallAudio) {
+          try { await window.Capacitor.Plugins.CallAudio.setAudioMode({ speaker: isCallSpeakerOn }); } catch (e) {}
+        }
+        showToast(isCallSpeakerOn ? '🔊 Speaker ON' : '👂 Earpiece Mode (Proximity Active)');
+      };
+
+      window.toggleManualCallRecord = function() {
+        const btn = document.getElementById('call-record-toggle-btn');
+        if (!btn) return;
+        const nowRec = btn.classList.toggle('recording');
+        showToast(nowRec ? '🔴 Call Recording ON' : '⏹️ Call Recording Paused');
+      };
+
+      // Global Punch Animation on any .punch-btn click
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.punch-btn');
+        if (!btn) return;
+        btn.classList.remove('punched');
+        void btn.offsetWidth;
+        btn.classList.add('punched');
+      });
+
+      // 5. WhatsApp/Telegram Style Voice (Hold + Lock) & Round Video Note (Tap/Swipe)
+      const mediaBtn = document.getElementById('media-note-btn');
+      const lockHint = document.getElementById('media-lock-hint');
+      const rvOverlay = document.getElementById('round-video-overlay');
+      const rvPreview = document.getElementById('round-video-preview');
+      const mediaTimerEl = document.getElementById('media-note-timer');
+      let noteMode = 'voice', isNoteRec = false, isNoteLocked = false;
+      let pStartY = 0, pStartX = 0, holdTimer = null, noteSec = 0, noteInt = null;
+      let noteStream = null, noteRecorder = null, noteChunks = [];
+
+      function toggleNoteMode() {
+        noteMode = noteMode === 'voice' ? 'video' : 'voice';
+        if (mediaBtn) {
+          mediaBtn.dataset.mode = noteMode;
+          mediaBtn.textContent = noteMode === 'voice' ? '🎙️' : '🎥';
+        }
+        showToast(noteMode === 'voice' ? '🎙️ Voice Note Mode (Hold to record)' : '🎥 Round Video Note Mode (Hold to record)');
+      }
+
+      async function startNoteRec(mode) {
+        try {
+          isNoteRec = true;
+          noteSec = 0;
+          noteChunks = [];
+          noteStream = await navigator.mediaDevices.getUserMedia(
+            mode === 'video' ? { video: { facingMode: 'user', width: 480, height: 480 }, audio: true } : { audio: true }
+          );
+          if (mode === 'video' && rvPreview && rvOverlay) {
+            rvPreview.srcObject = noteStream;
+            rvOverlay.classList.remove('hidden');
+          }
+          lockHint?.classList.remove('hidden');
+          if (lockHint) lockHint.textContent = '🔒 Slide up to lock';
+          noteRecorder = new MediaRecorder(noteStream);
+          noteRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) noteChunks.push(ev.data); };
+          noteRecorder.start();
+          noteInt = setInterval(() => {
+            noteSec++;
+            const t = `${Math.floor(noteSec/60)}:${String(noteSec%60).padStart(2,'0')}`;
+            if (mediaTimerEl) mediaTimerEl.textContent = t;
+            if (lockHint && isNoteLocked) lockHint.textContent = `🔒 Locked (${t}) · Tap 🎙️ to Send`;
+          }, 1000);
+        } catch (err) {
+          isNoteRec = false;
+          showToast('Mic / Camera permission needed');
+        }
+      }
+
+      function finishNoteRec(shouldSend) {
+        clearInterval(noteInt);
+        lockHint?.classList.add('hidden');
+        rvOverlay?.classList.add('hidden');
+        const modeUsed = noteMode;
+        const dur = `${Math.floor(noteSec/60)}:${String(noteSec%60).padStart(2,'0')}`;
+        isNoteRec = false;
+        isNoteLocked = false;
+        if (noteRecorder && noteRecorder.state !== 'inactive') {
+          noteRecorder.onstop = () => {
+            noteStream?.getTracks().forEach(t => t.stop());
+            noteStream = null;
+            if (shouldSend && noteChunks.length > 0) {
+              const blob = new Blob(noteChunks, { type: modeUsed === 'video' ? 'video/webm' : 'audio/webm' });
+              const url = URL.createObjectURL(blob);
+              sendAttachmentMessage({
+                kind: modeUsed === 'video' ? 'video' : 'audio',
+                title: modeUsed === 'video' ? `Round Video Note (${dur})` : `Voice Note (${dur})`,
+                subtitle: modeUsed === 'video' ? '🎥 Video Message' : '🎙️ Voice Message',
+                url
+              });
+            }
+          };
+          noteRecorder.stop();
+        } else {
+          noteStream?.getTracks().forEach(t => t.stop());
+          noteStream = null;
+        }
+      }
+
+      document.getElementById('media-note-stop-send-btn')?.addEventListener('click', () => finishNoteRec(true));
+      document.getElementById('media-note-cancel-btn')?.addEventListener('click', () => finishNoteRec(false));
+
+      if (mediaBtn) {
+        mediaBtn.addEventListener('pointerdown', (e) => {
+          if (isNoteRec && isNoteLocked) { finishNoteRec(true); return; }
+          pStartY = e.clientY;
+          pStartX = e.clientX;
+          mediaBtn.setPointerCapture?.(e.pointerId);
+          holdTimer = setTimeout(() => startNoteRec(noteMode), 230);
+        });
+        mediaBtn.addEventListener('pointermove', (e) => {
+          const dy = pStartY - e.clientY;
+          const dx = Math.abs(pStartX - e.clientX);
+          if (isNoteRec && !isNoteLocked && dy > 60) {
+            isNoteLocked = true;
+            if (lockHint) lockHint.textContent = '🔒 Locked · Tap button to Send';
+          }
+          if (!isNoteRec && dx > 28) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+            toggleNoteMode();
+          }
+        });
+        mediaBtn.addEventListener('pointerup', () => {
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+          if (!isNoteRec) { toggleNoteMode(); return; }
+          if (!isNoteLocked) finishNoteRec(true);
+        });
+      }
+
+      // 6. Background Push Notifications (Capacitor FCM + Vercel Free Push Server)
+      // IMPORTANT: Replace this URL after deploying your Vercel push server!
+      window.CHATEAMS_PUSH_API_URL = 'https://chateams-push-api.vercel.app/api/push';
+
+      window.initBackgroundPushNotifications = async function(userEmail) {
+        const Push = window.Capacitor?.Plugins?.PushNotifications;
+        if (!Push || !userEmail) return;
+        try {
+          let perm = await Push.checkPermissions();
+          if (perm.receive !== 'granted') perm = await Push.requestPermissions();
+          if (perm.receive !== 'granted') return;
+
+          await Push.createChannel({
+            id: 'chateams_messages',
+            name: 'CHATEAMS Messages & Calls',
+            importance: 5,
+            visibility: 1,
+            sound: 'default',
+            vibration: true
+          });
+
+          await Push.register();
+          Push.addListener('registration', async (token) => {
+            const safeKey = userEmail.toLowerCase().replace(/[.#$\[\]]/g, '_');
+            try {
+              if (typeof firebase !== 'undefined' && firebase.database) {
+                await firebase.database().ref(`fcm_tokens/${safeKey}`).set({
+                  token: token.value,
+                  updatedAt: Date.now()
+                });
+              }
+            } catch (e) {}
+          });
+
+          Push.addListener('pushNotificationActionPerformed', (action) => {
+            const rid = action.notification?.data?.roomId;
+            if (rid) {
+              activeRoomId = rid;
+              isChatThreadOpen = true;
+              renderApp();
+            }
+          });
+        } catch (e) {}
+      };
+
+      window.triggerBackgroundPush = function(receiverEmail, title, body, roomId) {
+        if (!receiverEmail || !window.CHATEAMS_PUSH_API_URL) return;
+        fetch(window.CHATEAMS_PUSH_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ receiverEmail, title, body, roomId })
+        }).catch(() => {});
+      };
+
+      // Hook into Login, Send Message, and Call Offer automatically
+      if (currentUser && currentUser.email) {
+        setTimeout(() => window.initBackgroundPushNotifications(currentUser.email), 1500);
+      }
+      const _origLogin = window.completeGoogleLogin;
+      if (typeof _origLogin === 'function') {
+        window.completeGoogleLogin = function(email, displayName, photoUrl) {
+          _origLogin(email, displayName, photoUrl);
+          if (email) window.initBackgroundPushNotifications(email);
+        };
+      }
+      const _origSendNet = window.sendChateamsNetworkMessage;
+      if (typeof _origSendNet === 'function') {
+        window.sendChateamsNetworkMessage = async function(room, msgObj) {
+          await _origSendNet(room, msgObj);
+          const title = (currentUser && currentUser.name) || 'CHATEAMS';
+          const body = msgObj.text || (msgObj.attachment ? `📎 ${msgObj.attachment.title}` : 'New message');
+          if (room.type === 'dm' && room.email) {
+            window.triggerBackgroundPush(room.email, title, body, room.id);
+          } else if (Array.isArray(room.members)) {
+            room.members.forEach(m => {
+              const em = typeof m === 'string' ? m : m?.email;
+              if (em && em.toLowerCase() !== currentUser?.email?.toLowerCase()) {
+                window.triggerBackgroundPush(em, `${room.name} · ${title}`, body, room.id);
+              }
+            });
+          }
+        };
+      }
+      const _origCall = window.initiateLiveNetworkCall;
+      if (typeof _origCall === 'function') {
+        window.initiateLiveNetworkCall = async function(room, mode) {
+          await _origCall(room, mode);
+          if (room && room.email) {
+            const title = (currentUser && currentUser.name) || 'CHATEAMS';
+            window.triggerBackgroundPush(
+              room.email,
+              mode === 'video' ? `📹 Incoming Video Call from ${title}` : `📞 Incoming Voice Call from ${title}`,
+              'Tap to answer on CHATEAMS',
+              room.id
+            );
+          }
+        };
+      }
+    })();
+  </script>
+
+
+  <script>
+    /* === CHATEAMS v3.5 ADAPTIVE VIEWPORT (Phone, Tablet, Landscape & Soft Keyboard) === */
+    (function() {
+      function syncAdaptiveViewport() {
+        const vv = window.visualViewport;
+        const h = vv ? vv.height : window.innerHeight;
+        document.documentElement.style.setProperty('--app-dvh', h + 'px');
+        if (window.innerWidth < 1280) {
+          document.body.style.height = h + 'px';
+          const shell = document.getElementById('app-shell');
+          if (shell) shell.style.height = h + 'px';
+        } else {
+          document.body.style.height = '';
+          const shell = document.getElementById('app-shell');
+          if (shell) shell.style.height = '';
+        }
+      }
+      window.addEventListener('resize', syncAdaptiveViewport);
+      window.addEventListener('orientationchange', () => setTimeout(syncAdaptiveViewport, 150));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncAdaptiveViewport);
+      }
+      syncAdaptiveViewport();
+    })();
+  </script>
+
 </body>
 </html>

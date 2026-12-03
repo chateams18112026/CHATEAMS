@@ -1,0 +1,49 @@
+name: Build CHATEAMS Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Dependencies & Push Plugin
+        run: |
+          npm install
+          npm install @capacitor/push-notifications
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Restore google-services.json from GitHub Secret
+        if: ${{ secrets.GOOGLE_SERVICES_JSON != '' }}
+        run: |
+          echo "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 --decode > android/app/google-services.json
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload CHATEAMS APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CHATEAMS-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
