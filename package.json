@@ -1,11 +1,14 @@
 {
   "name": "chateams",
-  "version": "3.10.0",
+  "version": "4.2.0",
   "description": "CHATEAMS \u2014 Messaging, HD Voice & Video Calls, Status & Cloud Sync",
   "private": true,
   "dependencies": {
     "@capacitor/core": "^6.1.2",
-    "@capacitor/android": "^6.1.2"
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/local-notifications": "^6.1.1",
+    "@capacitor/push-notifications": "^6.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2"

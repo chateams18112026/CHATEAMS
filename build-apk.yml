@@ -25,26 +25,26 @@ jobs:
 
       - name: Generate Custom CHATEAMS Launcher Icons (192 & 512)
         run: |
-          node -e "
-            const fs = require('fs');
-            const svg512 = \`<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'>
-              <defs>
-                <linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'>
-                  <stop offset='0%' stop-color='#C5E876'/>
-                  <stop offset='100%' stop-color='#6CD8A5'/>
-                </linearGradient>
-              </defs>
-              <rect width='512' height='512' rx='120' fill='#16332B'/>
-              <circle cx='256' cy='256' r='176' fill='url(#g1)'/>
-              <circle cx='256' cy='225' r='74' fill='#FAD4B6'/>
-              <path d='M182 210 C180 154 220 132 260 135 C295 138 320 162 318 205 C296 184 235 180 182 210 Z' fill='#2B1B12'/>
-              <circle cx='228' cy='224' r='9' fill='#16332B'/>
-              <circle cx='284' cy='224' r='9' fill='#16332B'/>
-              <path d='M224 256 Q256 286 288 256' fill='none' stroke='#16332B' stroke-width='10' stroke-linecap='round'/>
-              <path d='M148 410 C155 342 202 312 256 312 C310 312 357 342 364 410 Z' fill='#F47448'/>
-            </svg>\`;
-            fs.writeFileSync('icon.svg', svg512);
-          "
+          node << 'EOF'
+          const fs = require('fs');
+          const svg512 = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#C5E876"/>
+                <stop offset="100%" stop-color="#6CD8A5"/>
+              </linearGradient>
+            </defs>
+            <rect width="512" height="512" rx="120" fill="#16332B"/>
+            <circle cx="256" cy="256" r="176" fill="url(#g1)"/>
+            <circle cx="256" cy="225" r="74" fill="#FAD4B6"/>
+            <path d="M182 210 C180 154 220 132 260 135 C295 138 320 162 318 205 C296 184 235 180 182 210 Z" fill="#2B1B12"/>
+            <circle cx="228" cy="224" r="9" fill="#16332B"/>
+            <circle cx="284" cy="224" r="9" fill="#16332B"/>
+            <path d="M224 256 Q256 286 288 256" fill="none" stroke="#16332B" stroke-width="10" stroke-linecap="round"/>
+            <path d="M148 410 C155 342 202 312 256 312 C310 312 357 342 364 410 Z" fill="#F47448"/>
+          </svg>`;
+          fs.writeFileSync('icon.svg', svg512);
+          EOF
           if command -v convert >/dev/null 2>&1; then
             convert -background none -resize 512x512 icon.svg icon-512.png
             convert -background none -resize 192x192 icon.svg icon-192.png
@@ -55,53 +55,90 @@ jobs:
             cp icon-192.png apple-touch-icon.png
           fi
 
-      - name: Prepare Web Assets (www)
+      - name: Prepare Web Assets (www) & Safe FCM Flag
+        env:
+          GS_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           mkdir -p www
           for f in index.html manifest.json sw.js icon.svg icon-192.png icon-512.png apple-touch-icon.png; do
             if [ -f "$f" ]; then cp "$f" www/; fi
           done
-          node -e "
-            const fs = require('fs');
-            const cfg = { appId: 'com.chateams.app', appName: 'CHATEAMS', webDir: 'www', bundledWebRuntime: false };
-            fs.writeFileSync('capacitor.config.json', JSON.stringify(cfg, null, 2));
-          "
+          if [ -n "$GS_JSON" ]; then
+            echo "window.CHATEAMS_HAS_FCM = true;" > www/chateams-fcm-flag.js
+          else
+            echo "window.CHATEAMS_HAS_FCM = false;" > www/chateams-fcm-flag.js
+          fi
 
       - name: Install Clean Capacitor Dependencies
         run: |
           npm install --legacy-peer-deps
 
-      - name: Build Clean Android Project & Sync
+      - name: Build Clean Android Project, Launcher Icons, FCM & Native Back Guard
+        env:
+          GS_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           rm -rf android
           npx cap add android
           npx cap sync android
-          node -e "
-            const fs = require('fs');
-            const path = require('path');
-            const srcSvg = 'icon.svg';
-            const resDir = 'android/app/src/main/res';
-            if (fs.existsSync(resDir) && fs.existsSync(srcSvg)) {
-              const sizes = {
-                'mipmap-mdpi': 48,
-                'mipmap-hdpi': 72,
-                'mipmap-xhdpi': 96,
-                'mipmap-xxhdpi': 144,
-                'mipmap-xxxhdpi': 192
-              };
-              for (const [folder, px] of Object.entries(sizes)) {
-                const dir = path.join(resDir, folder);
-                if (fs.existsSync(dir)) {
-                  const { execSync } = require('child_process');
-                  try {
-                    execSync(\`convert -background none -resize \${px}x\${px} \${srcSvg} \${dir}/ic_launcher.png\`);
-                    execSync(\`convert -background none -resize \${px}x\${px} \${srcSvg} \${dir}/ic_launcher_round.png\`);
-                    execSync(\`convert -background none -resize \${px}x\${px} \${srcSvg} \${dir}/ic_launcher_foreground.png\`);
-                  } catch (e) {}
-                }
+          if [ -n "$GS_JSON" ]; then
+            echo "$GS_JSON" | base64 --decode > android/app/google-services.json
+          fi
+          node << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const { execSync } = require('child_process');
+
+          const srcSvg = 'icon.svg';
+          const resDir = 'android/app/src/main/res';
+          if (fs.existsSync(resDir) && fs.existsSync(srcSvg)) {
+            const sizes = { 'mipmap-mdpi': 48, 'mipmap-hdpi': 72, 'mipmap-xhdpi': 96, 'mipmap-xxhdpi': 144, 'mipmap-xxxhdpi': 192 };
+            for (const [folder, px] of Object.entries(sizes)) {
+              const dir = path.join(resDir, folder);
+              if (fs.existsSync(dir)) {
+                try {
+                  execSync(`convert -background none -resize ${px}x${px} ${srcSvg} ${dir}/ic_launcher.png`);
+                  execSync(`convert -background none -resize ${px}x${px} ${srcSvg} ${dir}/ic_launcher_round.png`);
+                  execSync(`convert -background none -resize ${px}x${px} ${srcSvg} ${dir}/ic_launcher_foreground.png`);
+                } catch (e) {}
               }
             }
-          "
+          }
+
+          const mainAct = 'android/app/src/main/java/com/chateams/app/MainActivity.java';
+          if (fs.existsSync(mainAct)) {
+            const javaCode = [
+              'package com.chateams.app;',
+              '',
+              'import android.os.Bundle;',
+              'import androidx.activity.OnBackPressedCallback;',
+              'import com.getcapacitor.BridgeActivity;',
+              '',
+              'public class MainActivity extends BridgeActivity {',
+              '    @Override',
+              '    protected void onCreate(Bundle savedInstanceState) {',
+              '        super.onCreate(savedInstanceState);',
+              '        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {',
+              '            @Override',
+              '            public void handleOnBackPressed() {',
+              '                if (getBridge() != null && getBridge().getWebView() != null) {',
+              '                    getBridge().getWebView().evaluateJavascript(',
+              '                        "(function(){ return (typeof window.handleChateamsBackButton === 'function') ? window.handleChateamsBackButton() : 'handled'; })()",',
+              '                        value -> {',
+              '                            if (value != null && value.contains("exit")) {',
+              '                                finish();',
+              '                            }',
+              '                        }',
+              '                    );',
+              '                }',
+              '            }',
+              '        });',
+              '    }',
+              '}',
+              ''
+            ].join('\n');
+            fs.writeFileSync(mainAct, javaCode, 'utf8');
+          }
+          EOF
 
       - name: Build Debug APK
         run: |
