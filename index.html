@@ -1156,23 +1156,123 @@
     }
 
 
-    /* === CHATEAMS v3.6.1 AUTH & MODAL STRICT CONTAINMENT === */
-    #auth-screen, #google-chooser-modal > div, #auth-password-modal > form {
-      width: 100% !important;
-      max-width: min(400px, calc(100vw - 24px)) !important;
-      box-sizing: border-box !important;
-      overflow-x: hidden !important;
+    /* === CHATEAMS v3.10.0 COMPACT FILTER PILLS, MESSENGER ONLINE STRIP & 3D AR AVATARS === */
+    @keyframes chOnlinePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
     }
-    @media (max-width: 639px) {
-      #auth-screen {
-        max-width: 100vw !important;
-        width: 100vw !important;
-      }
+    .ch-online-dot {
+      animation: chOnlinePulse 1.8s ease-in-out infinite;
     }
-    #google-signin-btn, #simulate-qr-link-btn, #auth-pw-submit-btn {
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
+    body.ch-home-v37 #chat-filter-bar {
+      display: block !important;
+      padding: 4px 14px 6px 14px !important;
+      background: transparent !important;
+      border: none !important;
+    }
+    body.ch-home-v37 #chat-filter-bar > div:nth-child(2) {
+      display: none !important;
+    }
+    body.ch-home-v37 .chat-filter-tab {
+      flex: 0 0 auto !important;
+      padding: 4px 10px !important;
+      font-size: 11px !important;
+      border-radius: 9999px !important;
+      line-height: 1.2 !important;
+    }
+    body.ch-home-v37 .chat-filter-tab span {
+      font-size: 9.5px !important;
+    }
+    #chat-thread-view, #chat-list-shell, #contact-profile-page, #settings-modal > div {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    @keyframes chArFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.015); }
+    }
+    @keyframes chArSmileBurst {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.07) translateY(-4px); }
+      65% { transform: scale(0.98) translateY(1px); }
+      100% { transform: scale(1.03) translateY(-1px); }
+    }
+    @keyframes chArEyeLook {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(-2.2px, -0.8px); }
+      55% { transform: translate(2.2px, -0.8px); }
+      80% { transform: translate(0px, 1px); }
+    }
+    @keyframes chArBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+    @keyframes chArHairSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+    .ch-ar-character {
+      animation: chArFloat 3.4s ease-in-out infinite;
+      transform-origin: center bottom;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ch-ar-character.ch-ar-smiling {
+      animation: chArSmileBurst 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .ch-ar-eye-sight {
+      animation: chArEyeLook 4.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .ch-ar-eye-blink {
+      animation: chArBlink 4.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .ch-ar-hair-sway {
+      animation: chArHairSway 3.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    @keyframes chIllustFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.04); }
+    }
+    @keyframes chIllustBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      40% { transform: translateY(-3px) rotate(-4deg); }
+      75% { transform: translateY(1px) rotate(3deg); }
+    }
+    @keyframes chIllustPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .ch-anim-illust-float { display: inline-flex; animation: chIllustFloat 2.6s ease-in-out infinite; transform-origin: center; }
+    .ch-anim-illust-bounce { display: inline-flex; animation: chIllustBounce 2.2s ease-in-out infinite; transform-origin: center; }
+    .ch-anim-illust-pulse { display: inline-flex; animation: chIllustPulse 2.0s ease-in-out infinite; transform-origin: center; }
+    body.ch-home-v37 #chat-list-shell { background-color: #FAFAFA !important; }
+    html.dark body.ch-home-v37 #chat-list-shell { background-color: #0D1117 !important; }
+    body.ch-home-v37 #chat-history-view {
+      background-color: #FAFAFA !important;
+      border-top-left-radius: 0 !important;
+      border-top-right-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 4px 14px 104px 14px !important;
+    }
+    html.dark body.ch-home-v37 #chat-history-view { background-color: #0D1117 !important; }
+    body.ch-home-v37 .ch-msg-home-card {
+      background-color: #FFFFFF !important;
+      border: 1px solid #F0EFEA !important;
+      border-radius: 22px !important;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.035) !important;
+      padding: 13px 16px !important;
+      margin-bottom: 10px !important;
+    }
+    html.dark body.ch-home-v37 .ch-msg-home-card {
+      background-color: #161B22 !important;
+      border: 1px solid #262E3A !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
     }
 
   </style>
@@ -2130,16 +2230,16 @@
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="font-bold text-slate-800 dark:text-slate-100">🔄 App Version &amp; GitHub Update</span>
-              <span id="update-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Up to Date (v3.6.1)</span>
+              <span id="update-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Up to Date (v3.10.0)</span>
             </div>
             <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
               <div class="flex justify-between">
                 <span class="text-slate-500">Installed Version:</span>
-                <span id="installed-version-label" class="font-bold text-slate-900 dark:text-white">v3.6.1 · Build 3610</span>
+                <span id="installed-version-label" class="font-bold text-slate-900 dark:text-white">v3.10.0 · Build 3100</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-slate-500">Latest Available:</span>
-                <span id="remote-version-label" class="font-bold text-indigo-600 dark:text-indigo-400">v3.6.1 · Build 3610</span>
+                <span id="remote-version-label" class="font-bold text-indigo-600 dark:text-indigo-400">v3.10.0 · Build 3100</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-slate-500">Last Checked:</span>
@@ -3488,8 +3588,8 @@
   <!-- 3. JavaScript Logic -->
   <script>
     const quickEmojis = ['❤️', '👍', '👎', '😂', '‼️', '❓'];
-    const APP_VERSION = '3.6.1';
-    const APP_BUILD = 3610;
+    const APP_VERSION = '3.10.0';
+    const APP_BUILD = 3100;
     const STORAGE_KEY = 'chateams_prod_v2_state';
     const LEGACY_DEMO_IDS = new Set(['team-hangout', 'dev-group', 'office-broadcast', 'priya', 'karthik']);
     const LEGACY_DEMO_EMAILS = new Set([
@@ -11916,6 +12016,514 @@
         window.visualViewport.addEventListener('resize', syncAdaptiveViewport);
       }
       syncAdaptiveViewport();
+    })();
+  </script>
+
+
+  <script>
+    /* === CHATEAMS v3.10.0 MESSENGER ONLINE STRIP, COMPACT FILTERS, BACK FIX & 3D AR AVATARS === */
+    (function() {
+      let _backBusy = false;
+      let _lastBackExit = 0;
+
+      function closeAllPopoversAndDrawers() {
+        ['mobile-chat-more-menu', 'attach-menu', 'effects-menu', 'emoji-gif-popover', 'fab-new-menu', 'send-options-menu', 'chat-quick-drawer', 'screen-share-picker'].forEach(id => {
+          document.getElementById(id)?.classList.add('hidden');
+        });
+      }
+
+      window.handleChateamsBackButton = function() {
+        if (_backBusy) return 'handled';
+        _backBusy = true;
+        setTimeout(() => { _backBusy = false; }, 180);
+
+        try {
+          const openPopoverIds = ['mobile-chat-more-menu', 'attach-menu', 'effects-menu', 'emoji-gif-popover', 'fab-new-menu', 'send-options-menu', 'chat-quick-drawer', 'screen-share-picker'];
+          for (const pid of openPopoverIds) {
+            const pel = document.getElementById(pid);
+            if (pel && !pel.classList.contains('hidden')) {
+              pel.classList.add('hidden');
+              return 'handled';
+            }
+          }
+
+          const modals = [
+            'google-chooser-modal', 'auth-password-modal', 'gender-idol-modal',
+            'call-add-modal', 'dev-pin-modal', 'vault-pin-modal',
+            'status-viewers-modal', 'status-viewer-modal', 'album-gallery-modal',
+            'unlimited-share-modal', 'batch-media-modal', 'schedule-modal', 'edit-msg-modal',
+            'poll-modal', 'wallpaper-modal', 'location-modal', 'contact-modal',
+            'dm-modal', 'manage-members-modal', 'broadcast-modal', 'channel-modal',
+            'add-status-modal', 'settings-modal'
+          ];
+          for (const mid of modals) {
+            const el = document.getElementById(mid);
+            if (el && !el.classList.contains('hidden')) {
+              if (mid === 'status-viewer-modal' && typeof closeStatusViewer === 'function') {
+                closeStatusViewer();
+              } else {
+                el.classList.add('hidden');
+              }
+              return 'handled';
+            }
+          }
+
+          const profPage = document.getElementById('contact-profile-page');
+          if (profPage && !profPage.classList.contains('hidden')) {
+            profPage.classList.add('hidden');
+            if (typeof activeView !== 'undefined') activeView = 'chat';
+            if (typeof isChatThreadOpen !== 'undefined') isChatThreadOpen = true;
+            if (typeof renderApp === 'function') renderApp();
+            return 'handled';
+          }
+
+          const searchWrap = document.getElementById('search-box-wrap');
+          if (searchWrap && !searchWrap.classList.contains('hidden')) {
+            searchWrap.classList.add('hidden');
+            if (typeof searchQuery !== 'undefined') searchQuery = '';
+            const si = document.getElementById('search-input');
+            if (si) si.value = '';
+            if (typeof renderApp === 'function') renderApp();
+            return 'handled';
+          }
+
+          if (typeof activeView !== 'undefined' && activeView === 'chat' && typeof isChatThreadOpen !== 'undefined' && isChatThreadOpen) {
+            isChatThreadOpen = false;
+            if (typeof renderApp === 'function') renderApp();
+            return 'handled';
+          }
+
+          if (typeof activeView !== 'undefined' && activeView !== 'chat') {
+            activeView = 'chat';
+            if (typeof isChatThreadOpen !== 'undefined') isChatThreadOpen = false;
+            if (typeof renderApp === 'function') renderApp();
+            return 'handled';
+          }
+
+          const now = Date.now();
+          if (now - _lastBackExit > 2000) {
+            _lastBackExit = now;
+            if (typeof showToast === 'function') showToast('Press back again to exit CHATEAMS');
+            return 'handled';
+          }
+          return 'exit';
+        } catch (e) {
+          return 'handled';
+        }
+      };
+
+      const hdrBackBtn = document.getElementById('back-to-chats-btn');
+      if (hdrBackBtn) {
+        hdrBackBtn.onclick = function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          closeAllPopoversAndDrawers();
+          const profPage = document.getElementById('contact-profile-page');
+          if (profPage && !profPage.classList.contains('hidden')) {
+            profPage.classList.add('hidden');
+            return;
+          }
+          if (typeof isChatThreadOpen !== 'undefined') isChatThreadOpen = false;
+          if (typeof searchQuery !== 'undefined') searchQuery = '';
+          const si = document.getElementById('search-input');
+          if (si) si.value = '';
+          document.getElementById('clear-search-btn')?.classList.add('hidden');
+          if (typeof renderApp === 'function') renderApp();
+        };
+      }
+
+      // Wire compact filter tabs ("All", "Individual", "Groups")
+      document.querySelectorAll('.chat-filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.activeChatFilter = btn.dataset.chatFilter || 'all';
+          if (typeof renderApp === 'function') renderApp();
+        });
+      });
+
+      const AR_AVATAR_PRESETS = [
+        { id: 'ar_m_1', gender: 'male', label: 'Wavy Cheer', hairStyle: 'wavy', hairColor: '#8B5A2B', shirtColor: '#F3F2EE', eyeColor: '#5B3A29', blush: true },
+        { id: 'ar_m_2', gender: 'male', label: 'Curly Grin', hairStyle: 'curly', hairColor: '#4A2E1B', shirtColor: '#EAB308', eyeColor: '#3B2314', blush: true },
+        { id: 'ar_m_3', gender: 'male', label: 'Side Part', hairStyle: 'sidepart', hairColor: '#5C3A21', shirtColor: '#F8FAFC', eyeColor: '#2563EB', blush: false },
+        { id: 'ar_m_4', gender: 'male', label: 'Tousled Joy', hairStyle: 'tousled', hairColor: '#9A6332', shirtColor: '#FFFFFF', eyeColor: '#4A2511', blush: true },
+        { id: 'ar_m_5', gender: 'male', label: 'Quiff Smile', hairStyle: 'quiff', hairColor: '#2E1E14', shirtColor: '#C5E876', eyeColor: '#1E293B', blush: true },
+        { id: 'ar_m_6', gender: 'male', label: 'Crew Happy', hairStyle: 'crew', hairColor: '#3D2817', shirtColor: '#F7E3D7', eyeColor: '#0F766E', blush: false },
+        { id: 'ar_f_1', gender: 'female', label: 'Flowing Smile', hairStyle: 'flowing', hairColor: '#7C4D2B', shirtColor: '#F5F3EE', eyeColor: '#5B3A29', blush: true },
+        { id: 'ar_f_2', gender: 'female', label: 'Wavy Glow', hairStyle: 'wavy_long', hairColor: '#3B2314', shirtColor: '#FDE8FF', eyeColor: '#2563EB', blush: true },
+        { id: 'ar_f_3', gender: 'female', label: 'Bun Joy', hairStyle: 'bun', hairColor: '#2A1A12', shirtColor: '#E7FAF1', eyeColor: '#4A2511', blush: true },
+        { id: 'ar_f_4', gender: 'female', label: 'Bob Sweet', hairStyle: 'bob', hairColor: '#8A4B2A', shirtColor: '#FFF1E6', eyeColor: '#0D9488', blush: true },
+        { id: 'ar_f_5', gender: 'female', label: 'Pony Bright', hairStyle: 'ponytail', hairColor: '#4B2C20', shirtColor: '#EDE9FE', eyeColor: '#4338CA', blush: true },
+        { id: 'ar_f_6', gender: 'female', label: 'Curly Bloom', hairStyle: 'curly_long', hairColor: '#231710', shirtColor: '#FEF3C7', eyeColor: '#3B2314', blush: true }
+      ];
+
+      function getArCustomOpts(avatarId) {
+        try {
+          const map = JSON.parse(localStorage.getItem('chateams_ar_custom_v1') || '{}');
+          return map[avatarId] || {};
+        } catch { return {}; }
+      }
+      function setArCustomOpts(avatarId, patch) {
+        try {
+          const map = JSON.parse(localStorage.getItem('chateams_ar_custom_v1') || '{}');
+          map[avatarId] = { ...(map[avatarId] || {}), ...patch };
+          localStorage.setItem('chateams_ar_custom_v1', JSON.stringify(map));
+        } catch {}
+      }
+
+      function render3dArAvatarSvg(avatarId, opts = {}) {
+        const preset = AR_AVATAR_PRESETS.find(p => p.id === avatarId) || AR_AVATAR_PRESETS[0];
+        const saved = getArCustomOpts(preset.id);
+        const hairStyle = opts.hairStyle || saved.hairStyle || preset.hairStyle;
+        const hairColor = opts.hairColor || saved.hairColor || preset.hairColor;
+        const smileLevel = opts.smileLevel || saved.smileLevel || 'big';
+        const eyeSight = opts.eyeSight || saved.eyeSight || 'forward';
+        const shirtColor = opts.shirtColor || saved.shirtColor || preset.shirtColor;
+        const isSmiling = !!opts.smiling;
+        const uid = `${preset.id}_${Math.random().toString(36).slice(2, 7)}`;
+
+        const skinTop = preset.gender === 'female' ? '#FAD4B6' : '#F6C8A4';
+        const skinBot = preset.gender === 'female' ? '#E3A37C' : '#DC9C72';
+        const eyeShiftX = eyeSight === 'left' ? -2.4 : (eyeSight === 'right' ? 2.4 : 0);
+        const smilePath = (isSmiling || smileLevel === 'laugh')
+          ? 'M82 114 Q100 132 118 114 Q100 121 82 114 Z'
+          : (smileLevel === 'soft' ? 'M86 116 Q100 124 114 116' : 'M84 115 Q100 128 116 115');
+
+        const eyesMarkup = (eyeSight === 'happy' || isSmiling)
+          ? `<path d="M84 96 Q90 89 96 96" fill="none" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>
+             <path d="M104 96 Q110 89 116 96" fill="none" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`
+          : `<g class="ch-ar-eye-blink">
+               <g class="ch-ar-eye-sight" style="transform:translateX(${eyeShiftX}px)">
+                 <ellipse cx="90" cy="95" rx="6.5" ry="7.2" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/>
+                 <circle cx="90" cy="95.5" r="3.8" fill="${preset.eyeColor}"/>
+                 <circle cx="88.5" cy="93.8" r="1.5" fill="#FFFFFF"/>
+                 <ellipse cx="110" cy="95" rx="6.5" ry="7.2" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/>
+                 <circle cx="110" cy="95.5" r="3.8" fill="${preset.eyeColor}"/>
+                 <circle cx="108.5" cy="93.8" r="1.5" fill="#FFFFFF"/>
+               </g>
+             </g>`;
+
+        let hairBack = '';
+        let hairFront = '';
+        if (preset.gender === 'female') {
+          if (hairStyle === 'bun') {
+            hairBack = `<circle cx="100" cy="40" r="17" fill="${hairColor}"/><path d="M72 86 C70 55 84 44 100 44 C116 44 130 55 128 86 Z" fill="${hairColor}"/>`;
+          } else if (hairStyle === 'ponytail') {
+            hairBack = `<path d="M116 58 Q144 65 138 106 Q128 96 120 82 Z" fill="${hairColor}"/>`;
+          } else if (hairStyle === 'bob') {
+            hairBack = `<path d="M68 82 C68 50 82 42 100 42 C118 42 132 50 132 82 L130 112 L70 112 Z" fill="${hairColor}"/>`;
+          } else {
+            hairBack = `<path d="M66 84 C64 48 82 40 100 40 C118 40 136 48 134 84 L138 148 C126 144 120 134 116 120 L84 120 C80 134 74 144 62 148 Z" fill="${hairColor}"/>`;
+          }
+          hairFront = `<path d="M72 78 C78 58 96 54 114 60 C122 63 126 70 128 78 C118 68 102 66 86 70 C79 72 75 75 72 78 Z" fill="${hairColor}"/>`;
+        } else {
+          if (hairStyle === 'curly') {
+            hairFront = `<g fill="${hairColor}"><circle cx="76" cy="64" r="12"/><circle cx="90" cy="54" r="13"/><circle cx="106" cy="53" r="13"/><circle cx="122" cy="61" r="12"/><circle cx="72" cy="78" r="10"/><circle cx="128" cy="78" r="10"/><circle cx="92" cy="64" r="11"/><circle cx="110" cy="64" r="11"/></g>`;
+          } else if (hairStyle === 'sidepart') {
+            hairFront = `<path d="M71 80 C69 52 86 43 108 45 C122 47 130 56 129 74 C118 65 98 62 78 68 C74 71 72 75 71 80 Z" fill="${hairColor}"/>`;
+          } else if (hairStyle === 'tousled') {
+            hairFront = `<path d="M68 82 C65 56 78 42 96 42 C104 35 116 37 120 46 C130 48 135 60 131 78 C120 66 96 62 75 72 Z" fill="${hairColor}"/>`;
+          } else if (hairStyle === 'quiff') {
+            hairFront = `<path d="M72 78 C70 50 88 36 112 38 C124 39 131 48 129 66 C116 58 96 58 78 68 Z" fill="${hairColor}"/>`;
+          } else if (hairStyle === 'crew') {
+            hairFront = `<path d="M72 78 C72 54 84 46 100 46 C116 46 128 54 128 78 C116 66 84 66 72 78 Z" fill="${hairColor}"/>`;
+          } else {
+            hairFront = `<path d="M70 80 C68 52 84 42 104 43 C118 44 129 52 129 72 C121 63 108 60 94 64 C82 68 75 74 70 80 Z" fill="${hairColor}"/>`;
+          }
+        }
+
+        const mouthMarkup = (isSmiling || smileLevel === 'laugh')
+          ? `<path d="${smilePath}" fill="#FF7B7B" stroke="#5A3320" stroke-width="2.2" stroke-linejoin="round"/><path d="M85 116 Q100 121 115 116" fill="#FFFFFF" stroke="#5A3320" stroke-width="1.5"/>`
+          : `<path d="${smilePath}" fill="none" stroke="#5A3320" stroke-width="2.5" stroke-linecap="round"/>`;
+
+        return `<svg viewBox="0 0 200 220" class="w-full h-full object-cover select-none" aria-label="${preset.label} 3D AR Avatar">
+          <defs>
+            <linearGradient id="bg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F5F3EE"/></linearGradient>
+            <radialGradient id="sk_${uid}" cx="42%" cy="35%" r="65%"><stop offset="0%" stop-color="${skinTop}"/><stop offset="100%" stop-color="${skinBot}"/></radialGradient>
+          </defs>
+          <rect width="200" height="220" fill="url(#bg_${uid})"/>
+          <g class="ch-ar-character ${isSmiling ? 'ch-ar-smiling' : ''}">
+            ${hairBack}
+            <path d="M24 220 C26 172 56 154 100 154 C144 154 174 172 176 220 Z" fill="${shirtColor}" stroke="#E5E2DC" stroke-width="1.5"/>
+            <path d="M78 155 Q100 172 122 155" fill="none" stroke="#D6D2C9" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="86" y="132" width="28" height="28" rx="11" fill="url(#sk_${uid})"/>
+            <ellipse cx="67" cy="100" rx="8" ry="12" fill="${skinBot}"/><ellipse cx="133" cy="100" rx="8" ry="12" fill="${skinBot}"/>
+            <path d="M70 84 C70 54 83 46 100 46 C117 46 130 54 130 84 C130 116 118 142 100 142 C82 142 70 116 70 84 Z" fill="url(#sk_${uid})"/>
+            ${preset.blush ? `<ellipse cx="80" cy="106" rx="8" ry="5" fill="#F47448" opacity="0.24"/><ellipse cx="120" cy="106" rx="8" ry="5" fill="#F47448" opacity="0.24"/>` : ''}
+            <path d="M81 84 Q90 79 97 83" fill="none" stroke="${hairColor}" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M103 83 Q110 79 119 84" fill="none" stroke="${hairColor}" stroke-width="3.2" stroke-linecap="round"/>
+            ${eyesMarkup}
+            <ellipse cx="100" cy="103" rx="7.5" ry="6" fill="${skinBot}"/>
+            ${mouthMarkup}
+            <g class="ch-ar-hair-sway">${hairFront}</g>
+          </g>
+        </svg>`;
+      }
+
+      function getArIdForRoom(room, idx = 0) {
+        if (!room) return AR_AVATAR_PRESETS[0].id;
+        if (room.arAvatarId) return room.arAvatarId;
+        const n = (room.name || '').toLowerCase();
+        const isFem = /(priya|divya|meera|ananya|kavya|ranjitha|sita|lakshmi|devi|aishwarya|shruti|nisha|pooja)/.test(n);
+        const pool = isFem ? AR_AVATAR_PRESETS.filter(p => p.gender === 'female') : AR_AVATAR_PRESETS.filter(p => p.gender === 'male');
+        return pool[idx % pool.length].id;
+      }
+
+      function isRoomOnlineNow(room) {
+        if (!room || room.type !== 'dm' || room.muted) return false;
+        const email = String(room.email || '').toLowerCase();
+        if (typeof appSettings !== 'undefined' && Array.isArray(appSettings.blockedEmails) && appSettings.blockedEmails.includes(email)) {
+          return false;
+        }
+        return room.isOnline !== false;
+      }
+
+      function renderMessengerOnlineStrip(pool) {
+        const onlineContacts = pool.filter(r => isRoomOnlineNow(r));
+        const stripBox = document.createElement('div');
+        stripBox.id = 'messenger-online-strip';
+        stripBox.className = 'mb-3 px-0.5';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'flex items-center justify-between px-1 mb-2';
+        headerRow.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 ch-online-dot inline-block"></span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Online Now</span>
+          </div>
+          <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">${onlineContacts.length} active</span>
+        `;
+        stripBox.appendChild(headerRow);
+
+        const rowScroll = document.createElement('div');
+        rowScroll.className = 'flex items-center gap-3 overflow-x-auto no-scrollbar pb-1';
+
+        if (onlineContacts.length === 0) {
+          const emptyOn = document.createElement('div');
+          emptyOn.className = 'w-full py-2 px-3 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-100 dark:border-slate-800 text-[11px] text-slate-400 flex items-center justify-between';
+          emptyOn.innerHTML = `<span>No friends online right now</span><button type="button" id="online-add-friend-btn" class="text-indigo-600 dark:text-indigo-400 font-bold cursor-pointer">+ Add Gmail</button>`;
+          emptyOn.querySelector('#online-add-friend-btn')?.addEventListener('click', () => {
+            if (typeof openDmModal === 'function') openDmModal();
+          });
+          rowScroll.appendChild(emptyOn);
+        } else {
+          onlineContacts.slice(0, 14).forEach((person, i) => {
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'flex flex-col items-center gap-1 shrink-0 w-14 cursor-pointer group active:scale-95 transition';
+            const arId = getArIdForRoom(person, i);
+            const firstName = (person.name || 'User').split(' ')[0];
+            tile.innerHTML = `
+              <div class="relative w-12 h-12 rounded-full">
+                <div class="w-12 h-12 rounded-full overflow-hidden bg-white border-2 border-emerald-400/70 shadow-xs">
+                  ${render3dArAvatarSvg(arId, { smiling: true })}
+                </div>
+                <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0D1117] ch-online-dot absolute bottom-0 right-0"></span>
+              </div>
+              <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200 truncate w-full text-center">${firstName}</span>
+            `;
+            tile.addEventListener('click', () => {
+              activeRoomId = person.id;
+              isChatThreadOpen = true;
+              person.unread = 0;
+              if (typeof saveState === 'function') saveState();
+              if (typeof renderApp === 'function') renderApp();
+              messageInput?.focus();
+            });
+            rowScroll.appendChild(tile);
+          });
+        }
+
+        stripBox.appendChild(rowScroll);
+        return stripBox;
+      }
+
+      function renderReferenceHomeFeed() {
+        const histEl = document.getElementById('chat-history-view');
+        if (!histEl || typeof rooms === 'undefined') return;
+        const isCleanMode = !(window.uiPrefs && window.uiPrefs.listStyle === 'snap');
+        if (!isCleanMode) return;
+
+        // Sync compact filter tab counts & active state
+        const lockedRooms = rooms.filter(r => r.locked);
+        const pool = (typeof isVaultOpen !== 'undefined' && isVaultOpen) ? lockedRooms : rooms.filter(r => !r.locked);
+        const curFilter = window.activeChatFilter || (window.uiPrefs && window.uiPrefs.defaultFilter) || 'all';
+
+        const dmPool = pool.filter(r => r.type === 'dm');
+        const grpPool = pool.filter(r => r.type === 'group' || r.type === 'broadcast');
+        const fcAll = document.getElementById('filter-count-all');
+        const fcDm = document.getElementById('filter-count-dm');
+        const fcGrp = document.getElementById('filter-count-group');
+        if (fcAll) fcAll.textContent = pool.length;
+        if (fcDm) fcDm.textContent = dmPool.length;
+        if (fcGrp) fcGrp.textContent = grpPool.length;
+
+        document.querySelectorAll('.chat-filter-tab').forEach(btn => {
+          const active = btn.dataset.chatFilter === curFilter;
+          btn.className = active
+            ? 'chat-filter-tab rounded-full text-[11px] font-extrabold transition cursor-pointer bg-[#1E1F24] dark:bg-white text-white dark:text-slate-900 shadow-2xs'
+            : 'chat-filter-tab rounded-full text-[11px] font-bold transition cursor-pointer bg-white dark:bg-[#161B22] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800';
+        });
+
+        const q = (typeof searchQuery === 'string' ? searchQuery : '').trim().toLowerCase();
+        let filtered = curFilter === 'dm' ? dmPool : (curFilter === 'group' ? grpPool : pool);
+        if (q) {
+          filtered = filtered.filter(r =>
+            (r.name && r.name.toLowerCase().includes(q)) ||
+            (r.messages && r.messages.some(m => (m.text && m.text.toLowerCase().includes(q)) || (m.attachment && m.attachment.title && m.attachment.title.toLowerCase().includes(q))))
+          );
+        }
+        const sorted = [...filtered].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+        const existingVault = histEl.firstElementChild && histEl.firstElementChild.textContent && histEl.firstElementChild.textContent.includes('Locked Chats');
+        const vaultNode = existingVault ? histEl.firstElementChild.cloneNode(true) : null;
+
+        histEl.innerHTML = '';
+        if (vaultNode) histEl.appendChild(vaultNode);
+
+        // Hero Header ("Message" + "Create a message" + Rounded Square '+' Button)
+        const hero = document.createElement('div');
+        hero.className = 'flex items-center justify-between px-1 pt-1.5 pb-2';
+        hero.innerHTML = `
+          <div class="min-w-0">
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">Message</h1>
+            <p class="text-[11px] font-medium text-slate-400 dark:text-slate-500">Create a message</p>
+          </div>
+          <button type="button" id="ref-hero-plus-btn" class="ch-anim-illust-pulse w-10 h-10 rounded-2xl bg-[#1E1F24] dark:bg-white text-white dark:text-slate-900 flex items-center justify-center text-lg font-bold shadow-md cursor-pointer shrink-0" title="New Message">+</button>
+        `;
+        hero.querySelector('#ref-hero-plus-btn')?.addEventListener('click', () => {
+          const fabMenu = document.getElementById('fab-new-menu');
+          if (fabMenu) fabMenu.classList.toggle('hidden');
+          else if (typeof openDmModal === 'function') openDmModal();
+        });
+        histEl.appendChild(hero);
+
+        // Messenger-style "Online Now" horizontal strip
+        histEl.appendChild(renderMessengerOnlineStrip(pool));
+
+        if (sorted.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'ch-msg-home-card text-center py-7 px-5 space-y-2';
+          empty.innerHTML = `
+            <p class="text-sm font-extrabold text-slate-900 dark:text-white">${q ? `No chats matching "${searchQuery}"` : 'No messages yet'}</p>
+            <p class="text-xs text-slate-400">${q ? 'Try another search term' : 'Tap + above to start a new chat with any Gmail ID'}</p>
+          `;
+          histEl.appendChild(empty);
+          return;
+        }
+
+        const RING_GRADS = [
+          'from-amber-400 via-orange-400 to-rose-400',
+          'from-emerald-300 via-teal-400 to-sky-400',
+          'from-fuchsia-400 via-purple-500 to-indigo-500',
+          'from-orange-400 via-amber-300 to-yellow-400',
+          'from-sky-400 via-indigo-400 to-purple-400'
+        ];
+        const BADGE_COLORS = ['bg-amber-400', 'bg-sky-500', 'bg-rose-500', 'bg-emerald-500', 'bg-purple-500'];
+
+        sorted.forEach((room, idx) => {
+          const lastMsg = room.messages && room.messages.length > 0 ? room.messages[room.messages.length - 1] : null;
+          const card = document.createElement('div');
+          card.setAttribute('role', 'button');
+          card.tabIndex = 0;
+          card.className = 'ch-msg-home-card flex items-center justify-between gap-3 cursor-pointer select-none';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-3.5 min-w-0 flex-1';
+
+          const ringGrad = RING_GRADS[idx % RING_GRADS.length];
+          const arId = getArIdForRoom(room, idx);
+          const isOn = isRoomOnlineNow(room);
+
+          const avBox = document.createElement('div');
+          avBox.className = `relative w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr ${ringGrad} shrink-0`;
+          avBox.innerHTML = `
+            <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden ring-2 ring-white dark:ring-[#161B22]">
+              ${render3dArAvatarSvg(arId)}
+            </div>
+            ${isOn ? '<span class="w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#161B22] ch-online-dot absolute bottom-0 right-0"></span>' : ''}
+          `;
+
+          const textCol = document.createElement('div');
+          textCol.className = 'min-w-0 flex-1';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'flex items-center gap-1.5';
+          const nameEl = document.createElement('p');
+          nameEl.className = 'text-[15px] font-bold text-slate-900 dark:text-white truncate';
+          nameEl.textContent = room.name;
+          titleRow.appendChild(nameEl);
+          if (room.pinned) {
+            const pBadge = document.createElement('span');
+            pBadge.className = 'text-[11px]';
+            pBadge.textContent = '📌';
+            titleRow.appendChild(pBadge);
+          }
+
+          const subEl = document.createElement('p');
+          subEl.className = 'text-xs text-slate-400 dark:text-slate-400 truncate mt-0.5';
+          if (lastMsg) {
+            const rawTxt = (lastMsg.text || (lastMsg.attachment ? `📎 ${lastMsg.attachment.title}` : '')).replace(/\[\[file:([^\]]+)\]\]/g, '📄 $1').replace(/\*\*|\[red\]|\[\/red\]/g, '');
+            subEl.textContent = lastMsg.isMe ? `You: ${rawTxt}` : rawTxt;
+          } else {
+            subEl.textContent = isOn ? 'Online now' : (room.email || room.subtitle || 'Say hi!');
+          }
+
+          textCol.appendChild(titleRow);
+          textCol.appendChild(subEl);
+          left.appendChild(avBox);
+          left.appendChild(textCol);
+
+          const right = document.createElement('div');
+          right.className = 'flex flex-col items-end justify-center gap-1.5 shrink-0';
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'text-[11px] font-medium text-slate-400';
+          timeEl.textContent = lastMsg && lastMsg.time ? lastMsg.time.replace(/\s?(AM|PM)/i, '') : '';
+          right.appendChild(timeEl);
+
+          if ((room.unread || 0) > 0) {
+            const cnt = document.createElement('span');
+            const bCol = BADGE_COLORS[idx % BADGE_COLORS.length];
+            cnt.className = `w-5 h-5 rounded-full ${bCol} text-white text-[10px] font-extrabold flex items-center justify-center shadow-2xs`;
+            cnt.textContent = room.unread > 9 ? '9+' : String(room.unread);
+            right.appendChild(cnt);
+          }
+
+          card.appendChild(left);
+          card.appendChild(right);
+
+          card.addEventListener('click', () => {
+            activeRoomId = room.id;
+            isChatThreadOpen = true;
+            room.unread = 0;
+            if (typeof searchQuery !== 'undefined') searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            clearSearchBtn?.classList.add('hidden');
+            if (typeof saveState === 'function') saveState();
+            if (typeof renderApp === 'function') renderApp();
+            messageInput?.focus();
+          });
+
+          histEl.appendChild(card);
+        });
+      }
+
+      if (typeof renderApp === 'function') {
+        const _prevRender = window.renderApp;
+        window.renderApp = function() {
+          _prevRender();
+          const isMainChats = (activeView === 'chat') && !isChatThreadOpen;
+          document.body.classList.toggle('ch-home-v37', isMainChats);
+          const hdr = document.getElementById('main-app-header');
+          if (hdr) hdr.classList.toggle('hidden', isMainChats);
+          if (isMainChats) {
+            renderReferenceHomeFeed();
+          }
+        };
+      }
+
+      if (typeof renderApp === 'function' && typeof currentUser !== 'undefined' && currentUser) {
+        window.renderApp();
+      }
     })();
   </script>
 

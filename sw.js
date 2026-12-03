@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chateams-v3.6.1';
+const CACHE_NAME = 'chateams-v3.10.0';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
