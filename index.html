@@ -1149,63 +1149,55 @@ html, body { overflow-x: hidden; max-width: 100vw; }
  }
 
  
-    /* === CHATEAMS v4.2.0 CLEAN CHAT THREAD, LONG-PRESS MENU/REACTIONS & ANIMATED AR STICKERS === */
+    /* === CHATEAMS v5.0.0 MASTER UNIFIED CSS === */
     #fab-camera-btn, #chat-fab-btn, #chat-quick-bar, #smart-reply-bar { display: none !important; }
+    #messages .group .opacity-0, #messages .group .group-hover\:opacity-100 { display: none !important; }
+    #messages .msg-bubble-me, #messages .msg-bubble-them { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
-    /* Keep messages clean & spacious without hover clutter bars */
-    #messages .group .opacity-0,
-    #messages .group .group-hover\:opacity-100 {
-      display: none !important;
+    /* Real 3D Pixar Avatar Living Animations */
+    @keyframes ch3dBreathe {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.035) translateY(-2.5px); }
     }
-    #messages .msg-bubble-me,
-    #messages .msg-bubble-them {
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    /* Animated 3D Illustration Sticker Animations */
-    @keyframes chStickerFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-4px) scale(1.04); }
-    }
-    @keyframes chStickerSmilePop {
+    @keyframes ch3dTalk {
       0%, 100% { transform: scale(1) rotate(0deg); }
-      35% { transform: scale(1.12) rotate(-3deg); }
-      70% { transform: scale(1.06) rotate(3deg); }
+      25% { transform: scale(1.05) rotate(-1.5deg) translateY(-3px); }
+      75% { transform: scale(1.05) rotate(1.5deg) translateY(-2px); }
     }
+    @keyframes ch3dSmilePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12) translateY(-4px); }
+      100% { transform: scale(1.04) translateY(-1px); }
+    }
+    .ch-3d-img-live {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      animation: ch3dBreathe 3.2s ease-in-out infinite;
+      transform-origin: center bottom;
+      display: block;
+    }
+    .ch-3d-img-talk {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      animation: ch3dTalk 1.8s ease-in-out infinite;
+      transform-origin: center bottom;
+      display: block;
+    }
+    .ch-3d-img-smiling {
+      animation: ch3dSmilePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+    }
+
     @keyframes chStickerLabelPopup {
       0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
       70% { opacity: 1; transform: translate(-50%, -4px) scale(1.05); }
       100% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
     }
-    .ch-sticker-3d-anim {
-      animation: chStickerFloat 2.5s ease-in-out infinite;
-      transform-origin: center bottom;
-    }
-    .ch-sticker-3d-smile {
-      animation: chStickerSmilePop 1.9s ease-in-out infinite;
-      transform-origin: center bottom;
-    }
     .ch-sticker-popup-badge {
-      position: fixed;
-      left: 50%;
-      bottom: 132px;
-      z-index: 95;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      background: #16332B;
-      color: #C5E876;
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-      pointer-events: none;
+      position: fixed; left: 50%; bottom: 132px; z-index: 95;
+      padding: 6px 14px; border-radius: 9999px;
+      background: #16332B; color: #C5E876; font-size: 12px; font-weight: 800;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35); pointer-events: none;
       animation: chStickerLabelPopup 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
-    html.dark .ch-sticker-popup-badge {
-      background: #BCEB5E;
-      color: #0C1A14;
-    }
+    html.dark .ch-sticker-popup-badge { background: #BCEB5E; color: #0C1A14; }
 
     @keyframes chMicWave { 0%, 100% { transform: scaleY(0.45); opacity: 0.55; } 50% { transform: scaleY(1.25); opacity: 1; } }
     @keyframes chMicGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(244, 116, 72, 0.35); } 50% { box-shadow: 0 0 0 7px rgba(244, 116, 72, 0); } }
@@ -1220,29 +1212,23 @@ html, body { overflow-x: hidden; max-width: 100vw; }
     .ch-search-anim-open { animation: chSearchSlideDown 0.26s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; transform-origin: top center; }
     @keyframes chOnlinePulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.75; } }
     .ch-online-dot { animation: chOnlinePulse 1.8s ease-in-out infinite; }
+
     body.ch-home-v37 #chat-filter-bar { display: block !important; padding: 4px 14px 6px 14px !important; background: transparent !important; border: none !important; }
     body.ch-home-v37 #chat-filter-bar > div:nth-child(2) { display: none !important; }
     body.ch-home-v37 .chat-filter-tab { flex: 0 0 auto !important; padding: 4px 10px !important; font-size: 11px !important; border-radius: 9999px !important; line-height: 1.2 !important; }
     body.ch-home-v37 .chat-filter-tab span { font-size: 9.5px !important; }
+
     #auth-screen, #google-chooser-modal > div, #auth-password-modal > form { width: 100% !important; max-width: min(400px, calc(100vw - 24px)) !important; box-sizing: border-box !important; overflow-x: hidden !important; }
     @media (max-width: 639px) { #auth-screen { max-width: 100vw !important; width: 100vw !important; } }
     #chat-thread-view, #chat-list-shell, #contact-profile-page, #settings-modal > div { will-change: transform, opacity; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-    @keyframes chArFloat { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-4px) scale(1.015); } }
-    @keyframes chArSmileBurst { 0% { transform: scale(1); } 35% { transform: scale(1.07) translateY(-4px); } 65% { transform: scale(0.98) translateY(1px); } 100% { transform: scale(1.03) translateY(-1px); } }
-    @keyframes chArEyeLook { 0%, 100% { transform: translate(0px, 0px); } 25% { transform: translate(-2.2px, -0.8px); } 55% { transform: translate(2.2px, -0.8px); } 80% { transform: translate(0px, 1px); } }
-    @keyframes chArBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
-    @keyframes chArHairSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.6deg); } }
-    .ch-ar-character { animation: chArFloat 3.4s ease-in-out infinite; transform-origin: center bottom; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .ch-ar-character.ch-ar-smiling { animation: chArSmileBurst 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-    .ch-ar-eye-sight { animation: chArEyeLook 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .ch-ar-eye-blink { animation: chArBlink 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .ch-ar-hair-sway { animation: chArHairSway 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+
     @keyframes chIllustFloat { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-2.5px) scale(1.05); } }
     @keyframes chIllustBounce { 0%, 100% { transform: translateY(0px) rotate(0deg); } 40% { transform: translateY(-3px) rotate(-5deg); } 75% { transform: translateY(1px) rotate(4deg); } }
     @keyframes chIllustPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
     .ch-anim-illust-float { display: inline-flex; animation: chIllustFloat 2.4s ease-in-out infinite; transform-origin: center; }
     .ch-anim-illust-bounce { display: inline-flex; animation: chIllustBounce 2.1s ease-in-out infinite; transform-origin: center; }
     .ch-anim-illust-pulse { display: inline-flex; animation: chIllustPulse 1.9s ease-in-out infinite; transform-origin: center; }
+
     body.ch-home-v37 #chat-list-shell { background-color: #FAFAFA !important; }
     html.dark body.ch-home-v37 #chat-list-shell { background-color: #0D1117 !important; }
     body.ch-home-v37 #chat-history-view { background-color: #FAFAFA !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; box-shadow: none !important; padding: 4px 14px 96px 14px !important; }
@@ -2206,16 +2192,16 @@ html, body { overflow-x: hidden; max-width: 100vw; }
  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
  <div class="flex items-center justify-between">
  <span class="font-bold text-slate-800 dark:text-slate-100">🔄 App Version &amp; GitHub Update</span>
- <span id="update-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Up to Date (v3.5.0)</span>
+ <span id="update-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Up to Date (v5.0.0)</span>
  </div>
  <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
  <div class="flex justify-between">
  <span class="text-slate-500">Installed Version:</span>
- <span id="installed-version-label" class="font-bold text-slate-900 dark:text-white">v3.5.0 · Build 3500</span>
+ <span id="installed-version-label" class="font-bold text-slate-900 dark:text-white">v5.0.0 · Build 5000</span>
  </div>
  <div class="flex justify-between">
  <span class="text-slate-500">Latest Available:</span>
- <span id="remote-version-label" class="font-bold text-indigo-600 dark:text-indigo-400">v3.5.0 · Build 3500</span>
+ <span id="remote-version-label" class="font-bold text-indigo-600 dark:text-indigo-400">v5.0.0 · Build 5000</span>
  </div>
  <div class="flex justify-between">
  <span class="text-slate-500">Last Checked:</span>
@@ -3543,8 +3529,8 @@ html, body { overflow-x: hidden; max-width: 100vw; }
  <!-- 3. JavaScript Logic -->
  <script>
  const quickEmojis = ['❤️', '👍', '👎', '😂', '‼️', '❓'];
- const APP_VERSION = '3.5.0';
- const APP_BUILD = 3500;
+ const APP_VERSION = '5.0.0';
+ const APP_BUILD = 5000;
  const STORAGE_KEY = 'chateams_prod_v2_state';
  const LEGACY_DEMO_IDS = new Set(['team-hangout', 'dev-group', 'office-broadcast', 'priya', 'karthik']);
  const LEGACY_DEMO_EMAILS = new Set([
@@ -11587,18 +11573,7 @@ html, body { overflow-x: hidden; max-width: 100vw; }
  setTimeout(applyUserAnimatedIdolEverywhere, 300);
  })();
 
- // Mobile PWA / Browser Back Swipe Guard via History API
- try {
- if (window.history && window.history.pushState) {
- window.history.pushState({ chateamsGuard: true }, '');
- window.addEventListener('popstate', () => {
- const res = window.handleChateamsBackButton();
- if (res === 'handled') {
- window.history.pushState({ chateamsGuard: true }, '');
- }
- });
- }
- } catch (e) {}
+ // Unified Back Controller loaded in v5.0.0 MASTER below
  })();
  </script>
 
@@ -11942,6 +11917,18 @@ html, body { overflow-x: hidden; max-width: 100vw; }
               if (perm.receive !== 'granted') perm = await Push.requestPermissions();
               if (perm.receive === 'granted') {
                 await Push.register();
+                Push.addListener('registration', async (token) => {
+                  const safeKey = userEmail.toLowerCase().replace(/[.#$\[\]]/g, '_');
+                  try {
+                    if (typeof firebase !== 'undefined' && firebase.database) {
+                      await firebase.database().ref(`fcm_tokens/${safeKey}`).set({ token: token.value, updatedAt: Date.now() });
+                    }
+                  } catch (e) {}
+                });
+                Push.addListener('pushNotificationActionPerformed', (action) => {
+                  const rid = action.notification?.data?.roomId;
+                  if (rid) { activeRoomId = rid; isChatThreadOpen = true; if (typeof renderApp === 'function') renderApp(); }
+                });
               }
             } catch (e) {}
           }
@@ -12033,13 +12020,60 @@ html, body { overflow-x: hidden; max-width: 100vw; }
 
 
   <script>
-    /* === CHATEAMS v4.2.0 CLEAN THREAD, LONG-PRESS MENU/REACTIONS & ANIMATED AR STICKERS === */
+    /* === CHATEAMS v5.0.0 MASTER ENGINE: ALL FEATURES UNIFIED === */
     (function() {
       let _backBusy = false;
       let _lastBackExit = 0;
       let _isHomeSearchOpen = false;
       let _pendingStatusVideo = '';
 
+      // 1. REAL 3D PIXAR-STYLE ANIMATED ILLUSTRATION AVATARS
+      const PIXAR_AVATARS = [
+        { id: 'ar_m_1', gender: 'male', label: 'Hoodie Smile', src: './avatars/m1.jpg' },
+        { id: 'ar_m_2', gender: 'male', label: 'Denim Cheer', src: './avatars/m2.jpg' },
+        { id: 'ar_m_3', gender: 'male', label: 'White Shirt', src: './avatars/m3.jpg' },
+        { id: 'ar_m_4', gender: 'male', label: 'Curly Grin', src: './avatars/m4.jpg' },
+        { id: 'ar_m_5', gender: 'male', label: 'Wavy Joy', src: './avatars/m5.jpg' },
+        { id: 'ar_f_1', gender: 'female', label: 'Floral Glow', src: './avatars/f1.jpg' },
+        { id: 'ar_f_2', gender: 'female', label: 'Teal Smile', src: './avatars/f2.jpg' },
+        { id: 'ar_f_3', gender: 'female', label: 'Glasses Cute', src: './avatars/f3.jpg' },
+        { id: 'ar_f_4', gender: 'female', label: 'Wavy Bright', src: './avatars/f4.jpg' }
+      ];
+
+      function getAvatarObj(id) {
+        return PIXAR_AVATARS.find(a => a.id === id) || PIXAR_AVATARS[0];
+      }
+      function getMyArId() {
+        return (typeof appSettings !== 'undefined' && appSettings && appSettings.arAvatarId) || (typeof currentUser !== 'undefined' && currentUser && currentUser.arAvatarId) || 'ar_m_1';
+      }
+      function getArIdForRoom(room, idx = 0) {
+        if (!room) return PIXAR_AVATARS[0].id;
+        if (room.arAvatarId) return room.arAvatarId;
+        const n = (room.name || '').toLowerCase();
+        const isFem = /\b(priya|divya|meera|ananya|kavya|ranjitha|sita|lakshmi|devi|aishwarya|shruti|nisha|pooja|anitha|deepa|geetha|rekha|sneha)\b/.test(n);
+        const pool = isFem ? PIXAR_AVATARS.filter(p => p.gender === 'female') : PIXAR_AVATARS.filter(p => p.gender === 'male');
+        // Deterministic hash by name/id so each contact always gets their own unique character
+        let h = idx;
+        const key = String(room.email || room.name || room.id || '');
+        for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+        return pool[h % pool.length].id;
+      }
+
+      function render3dImgHtml(arId, mode = 'live') {
+        const av = getAvatarObj(arId);
+        const cls = mode === 'talk' ? 'ch-3d-img-talk' : 'ch-3d-img-live';
+        return `<img src="${av.src}" alt="${av.label}" class="${cls}" />`;
+      }
+
+      // Profile picture helper: uses custom uploaded photo if user explicitly set one; otherwise uses 3D Animated Illustration!
+      function renderProfileOr3dHtml(customPhoto, arId, force3d = false, mode = 'live') {
+        if (!force3d && customPhoto && (customPhoto.startsWith('data:') || customPhoto.startsWith('http'))) {
+          return `<img src="${customPhoto}" alt="Profile" class="w-full h-full object-cover" />`;
+        }
+        return render3dImgHtml(arId, mode);
+      }
+
+      // 2. BOLD ANIMATED SVG ICON PACK
       const BOLD_ICONS = {
         settings: `<span class="ch-gear-anim"><svg class="w-6 h-6" viewBox="0 0 28 28" fill="none"><path d="M11.6 3.2c.6-1.2 2.2-1.2 2.8 0l.8 1.7c.4.8 1.3 1.2 2.2.9l1.8-.6c1.2-.4 2.4.7 2 2l-.6 1.8c-.3.9.1 1.8.9 2.2l1.7.8c1.2.6 1.2 2.2 0 2.8l-1.7.8c-.8.4-1.2 1.3-.9 2.2l.6 1.8c.4 1.2-.7 2.4-2 2l-1.8-.6c-.9-.3-1.8.1-2.2.9l-.8 1.7c-.6 1.2-2.2 1.2-2.8 0l-.8-1.7c-.4-.8-1.3-1.2-2.2-.9l-1.8.6c-1.2.4-2.4-.7-2-2l.6-1.8c.3-.9-.1-1.8-.9-2.2l-1.7-.8c-1.2-.6-1.2-2.2 0-2.8l1.7-.8c.8-.4 1.2-1.3.9-2.2l-.6-1.8c-.4-1.2.7-2.4 2-2l1.8.6c.9.3 1.8-.1 2.2-.9l.8-1.7z" fill="#C5E876" stroke="#16332B" stroke-width="2.1" stroke-linejoin="round"/><circle cx="13" cy="13.5" r="4.2" fill="#F47448" stroke="#16332B" stroke-width="2"/><circle cx="13" cy="13.5" r="1.5" fill="#FFFFFF"/></svg></span>`,
         search: `<span class="ch-anim-illust-float"><svg class="w-5 h-5" viewBox="0 0 26 26" fill="none"><circle cx="11.5" cy="11.5" r="7" fill="#C5E876" stroke="#16332B" stroke-width="2.3"/><circle cx="9.5" cy="9.5" r="1.8" fill="#FFFFFF" opacity="0.85"/><path d="M17 17l5 5" stroke="#F47448" stroke-width="3" stroke-linecap="round"/></svg></span>`,
@@ -12056,253 +12090,6 @@ html, body { overflow-x: hidden; max-width: 100vw; }
         navNotes: `<span class="ch-anim-illust-float"><svg class="w-6 h-6" viewBox="0 0 28 28" fill="none"><path d="M16.5 4H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.5L16.5 4z" fill="#FFE6A7" stroke="#16332B" stroke-width="2" stroke-linejoin="round"/><path d="M16 4v6h6M9.5 14.5h9M9.5 18.5h5.5" stroke="#16332B" stroke-width="2" stroke-linecap="round"/></svg></span>`
       };
 
-      // -----------------------------------------------------------
-      // 1. 3D AR ILLUSTRATED STICKERS (MATCHING PROFILE AVATARS, NO LABELS UNDERNEATH, POP-UP LABEL ON TAP!)
-      // -----------------------------------------------------------
-      const AR_STICKER_PACK = [
-        { id: 'st_ar_hi', presetId: 'ar_m_1', popupText: '👋 Hey! Good to see you!', smile: true, pose: 'wave' },
-        { id: 'st_ar_lol', presetId: 'ar_m_2', popupText: '😂 Haha! Too funny!', smile: true, pose: 'laugh' },
-        { id: 'st_ar_love', presetId: 'ar_f_1', popupText: '❤️ Love this!', smile: true, pose: 'heart' },
-        { id: 'st_ar_cool', presetId: 'ar_m_3', popupText: '😎 Looking awesome!', smile: true, pose: 'cool' },
-        { id: 'st_ar_joy', presetId: 'ar_f_2', popupText: '🥳 Yay! Let us celebrate!', smile: true, pose: 'sparkle' },
-        { id: 'st_ar_sweet', presetId: 'ar_f_4', popupText: '😊 So sweet!', smile: true, pose: 'heart' },
-        { id: 'st_ar_cheer', presetId: 'ar_m_4', popupText: '🙌 Great job!', smile: true, pose: 'sparkle' },
-        { id: 'st_ar_glow', presetId: 'ar_f_3', popupText: '✨ Shining bright!', smile: true, pose: 'wave' },
-        { id: 'st_ar_quiff', presetId: 'ar_m_5', popupText: '🔥 On fire!', smile: true, pose: 'laugh' },
-        { id: 'st_ar_pony', presetId: 'ar_f_5', popupText: '💖 Miss you!', smile: true, pose: 'heart' },
-        { id: 'st_ar_crew', presetId: 'ar_m_6', popupText: '👍 Deal done!', smile: true, pose: 'wave' },
-        { id: 'st_ar_bloom', presetId: 'ar_f_6', popupText: '🌸 Happy vibes!', smile: true, pose: 'sparkle' }
-      ];
-
-      function buildArStickerArtSvg(stObj, uid) {
-        const isFemale = stObj.presetId.startsWith('ar_f_');
-        const skinTop = isFemale ? '#FAD4B6' : '#F6C8A4';
-        const skinBot = isFemale ? '#E3A37C' : '#DC9C72';
-        const hairCol = isFemale ? '#6B3E26' : '#5C3A21';
-        const shirtCol = isFemale ? '#FDE8FF' : '#C5E876';
-        const accentBadge = stObj.pose === 'heart'
-          ? `<path d="M155 42c-8-7-20 0-12 11l12 13 12-13c8-11-4-18-12-11z" fill="#F43F5E"/>`
-          : (stObj.pose === 'laugh'
-            ? `<circle cx="156" cy="48" r="14" fill="#FBBF24" stroke="#16332B" stroke-width="2"/><text x="150" y="53" font-size="13" font-weight="900" fill="#16332B">!</text>`
-            : `<circle cx="156" cy="48" r="12" fill="#6CD8A5" stroke="#16332B" stroke-width="2"/><path d="M151 48l3.5 3.5 6.5-7" fill="none" stroke="#16332B" stroke-width="2.4" stroke-linecap="round"/>`);
-
-        return `<svg viewBox="0 0 200 210" class="w-full h-full object-contain select-none ch-sticker-3d-smile">
-          <defs>
-            <linearGradient id="stbg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F6F4FB"/></linearGradient>
-            <radialGradient id="stsk_${uid}" cx="42%" cy="35%" r="65%"><stop offset="0%" stop-color="${skinTop}"/><stop offset="100%" stop-color="${skinBot}"/></radialGradient>
-          </defs>
-          <rect width="200" height="210" rx="28" fill="url(#stbg_${uid})"/>
-          <path d="M32 210 C36 164 62 148 100 148 C138 148 164 164 168 210 Z" fill="${shirtCol}" stroke="#16332B" stroke-width="1.6"/>
-          <rect x="86" y="126" width="28" height="26" rx="11" fill="url(#stsk_${uid})"/>
-          <ellipse cx="67" cy="96" rx="8" ry="12" fill="${skinBot}"/><ellipse cx="133" cy="96" rx="8" ry="12" fill="${skinBot}"/>
-          <path d="M70 80 C70 50 83 42 100 42 C117 42 130 50 130 80 C130 112 118 136 100 136 C82 136 70 112 70 80 Z" fill="url(#stsk_${uid})"/>
-          <ellipse cx="80" cy="100" rx="8" ry="5" fill="#F47448" opacity="0.28"/><ellipse cx="120" cy="100" rx="8" ry="5" fill="#F47448" opacity="0.28"/>
-          <path d="M81 80 Q90 75 97 79" fill="none" stroke="${hairCol}" stroke-width="3.2" stroke-linecap="round"/><path d="M103 79 Q110 75 119 80" fill="none" stroke="${hairCol}" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M83 92 Q90 84 97 92" fill="none" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/><path d="M103 92 Q110 84 117 92" fill="none" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>
-          <ellipse cx="100" cy="99" rx="7.5" ry="6" fill="${skinBot}"/>
-          <path d="M82 109 Q100 128 118 109 Q100 116 82 109 Z" fill="#FF7B7B" stroke="#5A3320" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M85 111 Q100 116 115 111" fill="#FFFFFF" stroke="#5A3320" stroke-width="1.5"/>
-          <path d="M68 76 C66 46 84 36 106 38 C122 40 132 50 132 72 C120 60 98 58 76 68 Z" fill="${hairCol}"/>
-          ${accentBadge}
-        </svg>`;
-      }
-
-      function triggerStickerPopupBadge(text) {
-        if (!text) return;
-        document.querySelectorAll('.ch-sticker-popup-badge').forEach(el => el.remove());
-        const badge = document.createElement('div');
-        badge.className = 'ch-sticker-popup-badge';
-        badge.textContent = text;
-        document.body.appendChild(badge);
-        setTimeout(() => {
-          badge.style.transition = 'opacity 0.25s ease';
-          badge.style.opacity = '0';
-          setTimeout(() => badge.remove(), 260);
-        }, 1700);
-      }
-
-      // Override sticker renderer so stickers have ZERO text/letters underneath, and pop up text when tapped!
-      window.renderChateamsStickerHtml = function(stickerId, sizeCls = 'w-24 h-24') {
-        const s = AR_STICKER_PACK.find(x => x.id === stickerId) || AR_STICKER_PACK[0];
-        const uid = `${s.id}_${Math.random().toString(36).slice(2, 7)}`;
-        return `<div class="${sizeCls} rounded-3xl overflow-hidden shadow-sm border border-slate-200/70 dark:border-slate-700 bg-white flex items-center justify-center p-1">${buildArStickerArtSvg(s, uid)}</div>`;
-      };
-
-      function refreshArStickerPicker() {
-        const grid = document.getElementById('eg-stickers-grid');
-        const tabs = document.getElementById('sticker-char-tabs');
-        const pop = document.getElementById('emoji-gif-popover');
-        if (!grid) return;
-
-        if (tabs) {
-          tabs.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-[#16332B] dark:bg-[#BCEB5E] text-white dark:text-[#0C1A14] text-[10px] font-extrabold">✨ 3D AR Stickers (Tap to Pop &amp; Send)</span>`;
-        }
-        grid.className = 'grid grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-0.5';
-        grid.innerHTML = '';
-
-        AR_STICKER_PACK.forEach(st => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'p-1 rounded-2xl hover:scale-105 active:scale-95 transition cursor-pointer flex items-center justify-center bg-white dark:bg-[#0F1613] border border-slate-200/70 dark:border-slate-800';
-          btn.innerHTML = window.renderChateamsStickerHtml(st.id, 'w-20 h-20');
-          btn.addEventListener('click', () => {
-            triggerStickerPopupBadge(st.popupText);
-            const inp = document.getElementById('message-input');
-            if (inp) {
-              inp.value = `[[sticker:${st.id}]]`;
-              pop?.classList.add('hidden');
-              document.getElementById('chat-form')?.requestSubmit();
-            }
-          });
-          grid.appendChild(btn);
-        });
-      }
-
-      // Upgrade [[sticker:...]] in chat bubbles with NO text below + tap to pop up label
-      function upgradeChatBubbleStickers() {
-        const msgBox = document.getElementById('messages');
-        if (!msgBox) return;
-        msgBox.querySelectorAll('p').forEach(p => {
-          const m = (p.textContent || '').trim().match(/^\[\[sticker:([a-zA-Z0-9_]+)\]\]$/);
-          if (m && !p.dataset.arStickerDone) {
-            p.dataset.arStickerDone = '1';
-            const stObj = AR_STICKER_PACK.find(x => x.id === m[1]) || AR_STICKER_PACK[0];
-            p.className = 'cursor-pointer inline-flex items-center justify-center';
-            p.innerHTML = window.renderChateamsStickerHtml(stObj.id, 'w-28 h-28');
-            p.addEventListener('click', (ev) => {
-              ev.stopPropagation();
-              triggerStickerPopupBadge(stObj.popupText);
-            });
-          }
-        });
-      }
-
-      // -----------------------------------------------------------
-      // 2. LONG-PRESS MESSAGE MENU (REACTIONS + PIN + DELETE ONLY; NO TAP CLUTTER)
-      // -----------------------------------------------------------
-      const LONG_PRESS_REACTIONS = ['❤️', '👍', '😂', '🔥', '😍', '🙏'];
-
-      function openLongPressMessageSheet(room, msg, anchorEl) {
-        document.querySelectorAll('#ch-longpress-sheet').forEach(el => el.remove());
-
-        const backdrop = document.createElement('div');
-        backdrop.id = 'ch-longpress-sheet';
-        backdrop.className = 'fixed inset-0 z-[85] bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4';
-
-        const card = document.createElement('div');
-        card.className = 'w-full max-w-xs rounded-3xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-slate-700 shadow-2xl p-4 space-y-3 text-slate-900 dark:text-white';
-        card.addEventListener('click', (e) => e.stopPropagation());
-
-        // Reaction row (only shown on long press!)
-        const rxRow = document.createElement('div');
-        rxRow.className = 'flex items-center justify-between gap-1 px-2 py-1.5 rounded-2xl bg-slate-100 dark:bg-[#0D1117]';
-        LONG_PRESS_REACTIONS.forEach(emo => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'w-9 h-9 rounded-full hover:bg-white dark:hover:bg-slate-800 hover:scale-125 active:scale-95 transition flex items-center justify-center text-lg cursor-pointer';
-          b.textContent = emo;
-          b.addEventListener('click', () => {
-            backdrop.remove();
-            if (typeof toggleReaction === 'function') {
-              toggleReaction(room.id, msg.id, emo);
-            }
-          });
-          rxRow.appendChild(b);
-        });
-        card.appendChild(rxRow);
-
-        // Actions: Pin & Delete
-        const actionsCol = document.createElement('div');
-        actionsCol.className = 'space-y-1.5';
-
-        const isPinned = room.pinnedMessageId === msg.id;
-        const pinBtn = document.createElement('button');
-        pinBtn.type = 'button';
-        pinBtn.className = 'w-full py-2.5 px-3.5 rounded-2xl bg-slate-50 dark:bg-[#0D1117] hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold flex items-center justify-between cursor-pointer';
-        pinBtn.innerHTML = `<span>${isPinned ? '📌 Unpin Message' : '📌 Pin Message'}</span><span class="text-slate-400">→</span>`;
-        pinBtn.addEventListener('click', () => {
-          room.pinnedMessageId = isPinned ? null : msg.id;
-          backdrop.remove();
-          if (typeof saveState === 'function') saveState();
-          if (typeof renderMessages === 'function') renderMessages(true);
-          if (typeof showToast === 'function') showToast(isPinned ? 'Unpinned' : 'Pinned 📌');
-        });
-        actionsCol.appendChild(pinBtn);
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'w-full py-2.5 px-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-600 dark:text-rose-400 text-xs font-extrabold flex items-center justify-between cursor-pointer';
-        delBtn.innerHTML = `<span>🗑️ Delete Message</span><span>→</span>`;
-        delBtn.addEventListener('click', () => {
-          room.messages = (room.messages || []).filter(m => m.id !== msg.id);
-          if (room.pinnedMessageId === msg.id) room.pinnedMessageId = null;
-          backdrop.remove();
-          if (typeof saveState === 'function') saveState();
-          if (typeof renderMessages === 'function') renderMessages(true);
-          if (typeof showToast === 'function') showToast('Message deleted');
-        });
-        actionsCol.appendChild(delBtn);
-
-        card.appendChild(actionsCol);
-        backdrop.appendChild(card);
-        backdrop.addEventListener('click', () => backdrop.remove());
-        document.body.appendChild(backdrop);
-      }
-
-      function attachLongPressToBubbles() {
-        const room = typeof getActiveRoom === 'function' ? getActiveRoom() : null;
-        if (!room || !Array.isArray(room.messages)) return;
-        const msgBox = document.getElementById('messages');
-        if (!msgBox) return;
-
-        const wrappers = Array.from(msgBox.children).filter(el => el.classList && el.classList.contains('group'));
-        const visMsgs = room.messages;
-        wrappers.forEach((wrap, idx) => {
-          const msgObj = visMsgs[idx];
-          if (!msgObj) return;
-          const bubble = wrap.querySelector('.msg-bubble-me, .msg-bubble-them');
-          if (!bubble || bubble.dataset.chLpBound === '1') return;
-          bubble.dataset.chLpBound = '1';
-
-          let lpTimer = null;
-          let moved = false;
-
-          const startPress = (e) => {
-            moved = false;
-            clearTimeout(lpTimer);
-            lpTimer = setTimeout(() => {
-              if (!moved) {
-                try { if (navigator.vibrate) navigator.vibrate(25); } catch {}
-                openLongPressMessageSheet(room, msgObj, bubble);
-              }
-            }, 460);
-          };
-          const cancelPress = () => {
-            clearTimeout(lpTimer);
-          };
-          const markMove = () => {
-            moved = true;
-            clearTimeout(lpTimer);
-          };
-
-          bubble.addEventListener('touchstart', startPress, { passive: true });
-          bubble.addEventListener('touchmove', markMove, { passive: true });
-          bubble.addEventListener('touchend', cancelPress);
-          bubble.addEventListener('touchcancel', cancelPress);
-          bubble.addEventListener('mousedown', startPress);
-          bubble.addEventListener('mousemove', markMove);
-          bubble.addEventListener('mouseup', cancelPress);
-          bubble.addEventListener('mouseleave', cancelPress);
-          bubble.addEventListener('contextmenu', (ev) => {
-            ev.preventDefault();
-            openLongPressMessageSheet(room, msgObj, bubble);
-          });
-        });
-      }
-
-      // -----------------------------------------------------------
-      // 3. BOLD ANIMATED ICONS & IRONCLAD BACK BUTTON
-      // -----------------------------------------------------------
       window.renderAnimatedMediaNoteIcon = function(mode, recording) {
         const btn = document.getElementById('media-note-btn');
         if (!btn) return;
@@ -12311,7 +12098,6 @@ html, body { overflow-x: hidden; max-width: 100vw; }
         btn.classList.add('ch-mic-btn-live');
         btn.classList.toggle('ch-mic-btn-recording', !!recording);
       };
-
       window.syncCallIconStates = function() {
         const mBtn = document.getElementById('call-mute-btn');
         if (mBtn) {
@@ -12323,28 +12109,16 @@ html, body { overflow-x: hidden; max-width: 100vw; }
       };
 
       function applyBoldIllustratedIconsEverywhere() {
-        const sBtn = document.getElementById('mobile-search-toggle-btn');
-        if (sBtn) sBtn.innerHTML = BOLD_ICONS.search;
+        const sBtn = document.getElementById('mobile-search-toggle-btn'); if (sBtn) sBtn.innerHTML = BOLD_ICONS.search;
         const cfgBtn = document.getElementById('open-settings-btn');
-        if (cfgBtn) {
-          cfgBtn.innerHTML = BOLD_ICONS.settings;
-          cfgBtn.className = 'ch-ico-anim w-10 h-10 rounded-2xl border-2 border-[#16332B]/15 dark:border-[#BCEB5E]/30 bg-white dark:bg-[#17221D] shadow-sm transition cursor-pointer flex items-center justify-center shrink-0';
-        }
-        const backBtn = document.getElementById('back-to-chats-btn');
-        if (backBtn) backBtn.innerHTML = BOLD_ICONS.back;
-        const vcBtn = document.getElementById('voice-call-btn');
-        if (vcBtn) vcBtn.innerHTML = BOLD_ICONS.voiceCall;
-        const vidBtn = document.getElementById('video-call-btn');
-        if (vidBtn) vidBtn.innerHTML = BOLD_ICONS.videoCall;
-        const mBtn = document.getElementById('media-note-btn');
-        if (mBtn) window.renderAnimatedMediaNoteIcon(mBtn.dataset.mode || 'voice', false);
+        if (cfgBtn) { cfgBtn.innerHTML = BOLD_ICONS.settings; cfgBtn.className = 'ch-ico-anim w-10 h-10 rounded-2xl border-2 border-[#16332B]/15 dark:border-[#BCEB5E]/30 bg-white dark:bg-[#17221D] shadow-sm transition cursor-pointer flex items-center justify-center shrink-0'; }
+        const backBtn = document.getElementById('back-to-chats-btn'); if (backBtn) backBtn.innerHTML = BOLD_ICONS.back;
+        const vcBtn = document.getElementById('voice-call-btn'); if (vcBtn) vcBtn.innerHTML = BOLD_ICONS.voiceCall;
+        const vidBtn = document.getElementById('video-call-btn'); if (vidBtn) vidBtn.innerHTML = BOLD_ICONS.videoCall;
+        const mBtn = document.getElementById('media-note-btn'); if (mBtn) window.renderAnimatedMediaNoteIcon(mBtn.dataset.mode || 'voice', false);
 
         const cBtn = document.getElementById('tab-chat-btn');
-        if (cBtn) {
-          const badge = cBtn.querySelector('#nav-chat-unread-badge');
-          const lbl = cBtn.querySelector('.nav-tab-label');
-          cBtn.innerHTML = `<span class="relative inline-flex">${BOLD_ICONS.navChats}${badge ? badge.outerHTML : ''}</span>${lbl ? lbl.outerHTML : '<span class="nav-tab-label text-[11px] mt-0.5">Chats</span>'}`;
-        }
+        if (cBtn) { const badge = cBtn.querySelector('#nav-chat-unread-badge'); const lbl = cBtn.querySelector('.nav-tab-label'); cBtn.innerHTML = `<span class="relative inline-flex">${BOLD_ICONS.navChats}${badge ? badge.outerHTML : ''}</span>${lbl ? lbl.outerHTML : '<span class="nav-tab-label text-[11px] mt-0.5">Chats</span>'}`; }
         const stBtn = document.getElementById('tab-status-btn');
         if (stBtn) { const lbl = stBtn.querySelector('.nav-tab-label'); stBtn.innerHTML = BOLD_ICONS.navStatus + (lbl ? lbl.outerHTML : '<span class="nav-tab-label text-[11px] mt-0.5">Status</span>'); }
         const clBtn = document.getElementById('tab-calls-btn');
@@ -12353,77 +12127,617 @@ html, body { overflow-x: hidden; max-width: 100vw; }
         if (ntBtn) { const lbl = ntBtn.querySelector('.nav-tab-label'); ntBtn.innerHTML = BOLD_ICONS.navNotes + (lbl ? lbl.outerHTML : '<span class="nav-tab-label text-[11px] mt-0.5">Takeaways</span>'); }
       }
 
+      // 3. DUAL 3D ANIMATED AVATAR VOICE CALLS + VIDEO CALL DEFAULT CAM ON + REMOTE 3D AVATAR LOADING
+      function renderDualArVoiceStage(peerRoom) {
+        const stage = document.getElementById('call-voice-stage');
+        if (!stage) return;
+        const myId = getMyArId();
+        const peerId = getArIdForRoom(peerRoom, 0);
+        const myName = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? currentUser.name.split(' ')[0] : 'You';
+        const peerName = (peerRoom && peerRoom.name) ? peerRoom.name.split(' ')[0] : 'Caller';
+
+        // Even if they have custom profile photos, Voice Calls ALWAYS show BOTH users' 3D Animated Illustration Avatars talking!
+        stage.innerHTML = `
+          <div class="w-full flex items-center justify-center gap-3 px-2">
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-28 h-36 rounded-[28px] overflow-hidden bg-white shadow-xl ring-4 ring-[#C5E876]">
+                ${render3dImgHtml(myId, 'talk')}
+              </div>
+              <span class="text-xs font-extrabold text-[#16332B] dark:text-[#F4F2EB] px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-[#17221D]">${myName}</span>
+            </div>
+            <div class="flex items-center gap-1 px-2.5 py-2 rounded-full bg-white/90 dark:bg-[#17221D] shadow-md shrink-0">
+              <span class="w-1.5 h-3.5 rounded-full bg-[#16332B] dark:bg-[#C5E876] ch-wave-bar"></span>
+              <span class="w-1.5 h-6 rounded-full bg-[#87BD3E] ch-wave-bar ch-wave-bar-2"></span>
+              <span class="w-1.5 h-8 rounded-full bg-[#F47448] ch-wave-bar ch-wave-bar-3"></span>
+              <span class="w-1.5 h-6 rounded-full bg-[#87BD3E] ch-wave-bar ch-wave-bar-4"></span>
+              <span class="w-1.5 h-3.5 rounded-full bg-[#16332B] dark:bg-[#C5E876] ch-wave-bar ch-wave-bar-5"></span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-28 h-36 rounded-[28px] overflow-hidden bg-white shadow-xl ring-4 ring-[#FA9EFF]">
+                ${render3dImgHtml(peerId, 'talk')}
+              </div>
+              <span class="text-xs font-extrabold text-[#16332B] dark:text-[#F4F2EB] px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-[#17221D]">${peerName}</span>
+            </div>
+          </div>`;
+      }
+
+      function renderRemoteVideoArLoading(peerRoom, statusLabel) {
+        const placeholder = document.getElementById('call-video-placeholder');
+        if (!placeholder) return;
+        const peerId = getArIdForRoom(peerRoom, 0);
+        const peerName = (peerRoom && peerRoom.name) || 'Caller';
+        placeholder.classList.remove('hidden');
+        placeholder.className = 'absolute inset-0 flex flex-col items-center justify-center gap-4 text-white bg-gradient-to-b from-[#161B22] via-[#0D1117] to-black z-15';
+        placeholder.innerHTML = `
+          <div class="relative w-44 h-60 rounded-[34px] overflow-hidden bg-white shadow-2xl ring-4 ring-[#C5E876]/80">
+            ${render3dImgHtml(peerId, 'talk')}
+          </div>
+          <div class="flex flex-col items-center gap-1 text-center px-4">
+            <p class="text-lg font-extrabold text-white">${peerName}</p>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold text-[#C5E876]">
+              <span class="w-2 h-2 rounded-full bg-[#C5E876] animate-ping"></span>
+              ${statusLabel || 'Waiting for video...'}
+            </span>
+          </div>`;
+      }
+
+      function syncLocalPipCameraState() {
+        const pipWrap = document.getElementById('local-pip-wrap');
+        const localVid = document.getElementById('local-call-video');
+        if (!pipWrap || !localVid) return;
+        let arFallback = document.getElementById('local-pip-ar-fallback');
+        if (typeof isCamOff !== 'undefined' && isCamOff) {
+          localVid.classList.add('hidden');
+          if (!arFallback) {
+            arFallback = document.createElement('div');
+            arFallback.id = 'local-pip-ar-fallback';
+            arFallback.className = 'w-full h-full bg-white flex items-center justify-center';
+            pipWrap.insertBefore(arFallback, pipWrap.firstChild);
+          }
+          arFallback.innerHTML = render3dImgHtml(getMyArId(), 'talk');
+          arFallback.classList.remove('hidden');
+        } else {
+          localVid.classList.remove('hidden');
+          if (arFallback) arFallback.classList.add('hidden');
+        }
+      }
+
+      if (typeof startCall === 'function') {
+        const _origStartCall = startCall;
+        window.startCall = async function(mode, targetRoom, isAnsweringIncoming = false) {
+          const room = targetRoom || (typeof getActiveRoom === 'function' ? getActiveRoom() : null);
+          _origStartCall(mode, targetRoom, isAnsweringIncoming);
+          if (mode === 'voice') {
+            renderDualArVoiceStage(room);
+          } else if (mode === 'video') {
+            isCamOff = false;
+            renderRemoteVideoArLoading(room, isAnsweringIncoming ? 'Connecting video...' : `Calling ${room ? room.name : ''}...`);
+            syncLocalPipCameraState();
+            try {
+              if (typeof getOrCreateCallStream === 'function') {
+                const stream = await getOrCreateCallStream('video');
+                const localVid = document.getElementById('local-call-video');
+                if (stream && localVid) {
+                  localVid.srcObject = stream;
+                  localVid.muted = true;
+                  localVid.play().catch(() => {});
+                  stream.getVideoTracks().forEach(t => { t.enabled = true; });
+                }
+              }
+            } catch (e) {}
+            const remoteVid = document.getElementById('remote-call-video');
+            if (remoteVid) {
+              remoteVid.onplaying = () => {
+                const ph = document.getElementById('call-video-placeholder');
+                if (ph && remoteVid.srcObject && remoteVid.srcObject.getVideoTracks().some(t => t.enabled && t.readyState === 'live')) {
+                  ph.classList.add('hidden');
+                }
+              };
+            }
+          }
+          if (typeof window.syncCallIconStates === 'function') window.syncCallIconStates();
+        };
+      }
+
+      document.getElementById('call-cam-btn')?.addEventListener('click', () => {
+        setTimeout(() => {
+          try { if (typeof callMediaStream !== 'undefined' && callMediaStream) callMediaStream.getVideoTracks().forEach(t => { t.enabled = !isCamOff; }); } catch (e) {}
+          syncLocalPipCameraState();
+        }, 30);
+      });
+
+      // 4. NATIVE LOCAL NOTIFICATIONS BRIDGE (INLINE REPLY + MARK AS READ + ANSWER/DECLINE)
+      if (typeof window.showChateamsSystemNotification === 'function') {
+        const _origSysNotif = window.showChateamsSystemNotification;
+        window.showChateamsSystemNotification = async function(title, opts = {}) {
+          const LocalNotif = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+          if (LocalNotif) {
+            try {
+              const isCall = opts.tag === 'chateams-incoming-call';
+              await LocalNotif.schedule({
+                notifications: [{
+                  id: Math.floor(Date.now() % 2000000000),
+                  title: title || 'CHATEAMS',
+                  body: opts.body || '',
+                  channelId: isCall ? 'chateams_calls' : 'chateams_messages',
+                  actionTypeId: isCall ? 'CHATEAMS_CALL_ACTIONS' : 'CHATEAMS_MSG_ACTIONS',
+                  ongoing: isCall,
+                  extra: { roomId: opts.roomId || (typeof activeRoomId !== 'undefined' ? activeRoomId : '') }
+                }]
+              });
+              return true;
+            } catch (e) {}
+          }
+          return _origSysNotif(title, opts);
+        };
+      }
+
+      // 5. INITIAL MALE/FEMALE PIXAR AVATAR PICKER + 9:16 SCROLL-ONLY CONTACT PROFILE
+      function setupPixarAvatarPicker() {
+        const mPrev = document.getElementById('gender-male-preview');
+        const fPrev = document.getElementById('gender-female-preview');
+        if (mPrev) mPrev.innerHTML = render3dImgHtml('ar_m_1');
+        if (fPrev) fPrev.innerHTML = render3dImgHtml('ar_f_1');
+
+        let selGender = 'male';
+        let selId = getMyArId();
+
+        function renderGrid() {
+          const grid = document.getElementById('idol-gallery-grid');
+          if (!grid) return;
+          const items = PIXAR_AVATARS.filter(p => p.gender === selGender);
+          grid.innerHTML = '';
+          items.forEach(item => {
+            const active = item.id === selId;
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = `flex flex-col items-center gap-1 p-1.5 rounded-2xl bg-white dark:bg-[#17221D] border-2 transition cursor-pointer ${active ? 'border-[#F47448] ring-2 ring-[#F47448]/30' : 'border-transparent'}`;
+            tile.innerHTML = `<div class="w-full aspect-[9/12] rounded-xl overflow-hidden bg-white">${render3dImgHtml(item.id)}</div><span class="text-[10px] font-bold truncate w-full text-center text-[#16332B] dark:text-[#F4F2EB]">${item.label}</span>`;
+            tile.addEventListener('click', () => {
+              selId = item.id;
+              renderGrid();
+              const img = tile.querySelector('img');
+              if (img) { img.classList.add('ch-3d-img-smiling'); setTimeout(() => img.classList.remove('ch-3d-img-smiling'), 600); }
+            });
+            grid.appendChild(tile);
+          });
+        }
+
+        document.getElementById('pick-gender-male-btn')?.addEventListener('click', () => { selGender = 'male'; if (!selId.startsWith('ar_m_')) selId = 'ar_m_1'; renderGrid(); });
+        document.getElementById('pick-gender-female-btn')?.addEventListener('click', () => { selGender = 'female'; if (!selId.startsWith('ar_f_')) selId = 'ar_f_1'; renderGrid(); });
+
+        const _origOpenIdol = window.openAnimatedIdolPicker;
+        window.openAnimatedIdolPicker = function(isFirst = false) {
+          if (typeof _origOpenIdol === 'function') _origOpenIdol(isFirst);
+          selId = getMyArId();
+          selGender = selId.startsWith('ar_f_') ? 'female' : 'male';
+          renderGrid();
+        };
+
+        document.getElementById('save-idol-btn')?.addEventListener('click', () => {
+          if (appSettings) { appSettings.arAvatarId = selId; appSettings.gender = selGender; if (typeof saveSettings === 'function') saveSettings(); }
+          if (currentUser) { currentUser.arAvatarId = selId; if (typeof saveState === 'function') saveState(); }
+          const setAv = document.getElementById('settings-profile-avatar');
+          if (setAv) setAv.innerHTML = renderProfileOr3dHtml(appSettings && appSettings.avatarDataUrl, selId);
+          if (typeof renderApp === 'function') renderApp();
+        }, true);
+
+        renderGrid();
+      }
+
+      function setupScrollOnlyContactProfile() {
+        const pPage = document.getElementById('contact-profile-page');
+        if (!pPage || document.getElementById('ar-profile-hero-916')) return;
+        const container = pPage.querySelector('.max-w-lg');
+        if (!container || !container.children[0]) return;
+        const firstCard = container.children[0];
+        firstCard.className = 'bg-white dark:bg-[#161B22] border border-slate-200 dark:border-slate-800 rounded-3xl p-4 flex flex-col items-center text-center shadow-sm space-y-3';
+        firstCard.innerHTML = `
+          <div class="relative w-full max-w-[240px] aspect-[9/16] rounded-3xl overflow-hidden bg-white shadow-md border border-slate-200/80 dark:border-slate-700 cursor-pointer" id="ar-profile-hero-916" title="Tap to smile!">
+            <div id="cinfo-avatar-box" class="w-full h-full flex items-center justify-center"></div>
+            <button type="button" id="ar-change-contact-avatar-btn" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/80 text-white text-[11px] font-bold backdrop-blur-xs cursor-pointer shadow-md">🎭 Change Avatar</button>
+          </div>
+          <div class="space-y-0.5 w-full pt-1">
+            <h3 id="cinfo-name" class="text-xl font-extrabold text-slate-900 dark:text-white truncate">Contact Name</h3>
+            <p id="cinfo-email" class="hidden"></p><p id="cinfo-bio" class="hidden"></p>
+          </div>
+          <div class="grid grid-cols-4 gap-2 w-full pt-1">
+            <button id="cinfo-action-call-btn" type="button" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl bg-[#6CD8A5]/20 hover:bg-[#6CD8A5]/30 text-[#16332B] dark:text-[#6CD8A5] font-bold text-[11px] transition cursor-pointer"><span class="text-base">📲</span><span>Call</span></button>
+            <button id="cinfo-action-voice-btn" type="button" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] transition cursor-pointer"><span class="text-base">📞</span><span>Voice Call</span></button>
+            <button id="cinfo-action-video-btn" type="button" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 text-purple-700 dark:text-purple-300 font-bold text-[11px] transition cursor-pointer"><span class="text-base">📹</span><span>Video Call</span></button>
+            <button id="cinfo-action-msg-btn" type="button" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-800 dark:text-slate-100 font-bold text-[11px] transition cursor-pointer"><span class="text-base">💬</span><span>Message</span></button>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-400 pt-1">↓ Scroll down for Disappearing Messages &amp; More</p>`;
+        document.getElementById('cinfo-action-call-btn')?.addEventListener('click', () => { pPage.classList.add('hidden'); if (typeof startCall === 'function') startCall('voice'); });
+        document.getElementById('cinfo-action-voice-btn')?.addEventListener('click', () => { pPage.classList.add('hidden'); if (typeof startCall === 'function') startCall('voice'); });
+        document.getElementById('cinfo-action-video-btn')?.addEventListener('click', () => { pPage.classList.add('hidden'); if (typeof startCall === 'function') startCall('video'); });
+        document.getElementById('cinfo-action-msg-btn')?.addEventListener('click', () => { pPage.classList.add('hidden'); document.getElementById('message-input')?.focus(); });
+        document.getElementById('ar-profile-hero-916')?.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('#ar-change-contact-avatar-btn')) return;
+          const img = document.querySelector('#cinfo-avatar-box img');
+          if (img) { img.classList.add('ch-3d-img-smiling'); setTimeout(() => img.classList.remove('ch-3d-img-smiling'), 650); }
+        });
+        document.getElementById('ar-change-contact-avatar-btn')?.addEventListener('click', (e) => { e.stopPropagation(); if (typeof window.openAnimatedIdolPicker === 'function') window.openAnimatedIdolPicker(false); });
+      }
+
+      // 6. 3D PIXAR STICKERS (NO TEXT BELOW, POP-UP BADGE ON TAP!)
+      const AR_STICKER_PACK = [
+        { id: 'st_ar_hi', arId: 'ar_m_1', popupText: '👋 Hey! Good to see you!' },
+        { id: 'st_ar_lol', arId: 'ar_m_4', popupText: '😂 Haha! Too funny!' },
+        { id: 'st_ar_love', arId: 'ar_f_1', popupText: '❤️ Love this!' },
+        { id: 'st_ar_cool', arId: 'ar_m_2', popupText: '😎 Looking awesome!' },
+        { id: 'st_ar_joy', arId: 'ar_f_2', popupText: '🥳 Yay! Celebrate!' },
+        { id: 'st_ar_sweet', arId: 'ar_f_3', popupText: '😊 So sweet!' },
+        { id: 'st_ar_cheer', arId: 'ar_m_5', popupText: '🙌 Great job!' },
+        { id: 'st_ar_glow', arId: 'ar_f_4', popupText: '✨ Shining bright!' },
+        { id: 'st_ar_deal', arId: 'ar_m_3', popupText: '👍 Deal done!' }
+      ];
+
+      function triggerStickerPopupBadge(text) {
+        if (!text) return;
+        document.querySelectorAll('.ch-sticker-popup-badge').forEach(el => el.remove());
+        const badge = document.createElement('div');
+        badge.className = 'ch-sticker-popup-badge';
+        badge.textContent = text;
+        document.body.appendChild(badge);
+        setTimeout(() => { badge.style.transition = 'opacity 0.25s ease'; badge.style.opacity = '0'; setTimeout(() => badge.remove(), 260); }, 1700);
+      }
+
+      window.renderChateamsStickerHtml = function(stickerId, sizeCls = 'w-24 h-24') {
+        const s = AR_STICKER_PACK.find(x => x.id === stickerId) || AR_STICKER_PACK[0];
+        return `<div class="${sizeCls} rounded-3xl overflow-hidden shadow-sm border border-slate-200/70 dark:border-slate-700 bg-white flex items-center justify-center">${render3dImgHtml(s.arId, 'talk')}</div>`;
+      };
+
+      function refreshArStickerPicker() {
+        const grid = document.getElementById('eg-stickers-grid');
+        const tabs = document.getElementById('sticker-char-tabs');
+        const pop = document.getElementById('emoji-gif-popover');
+        if (!grid) return;
+        if (tabs) tabs.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-[#16332B] dark:bg-[#BCEB5E] text-white dark:text-[#0C1A14] text-[10px] font-extrabold">✨ 3D AR Stickers</span>`;
+        grid.className = 'grid grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-0.5';
+        grid.innerHTML = '';
+        AR_STICKER_PACK.forEach(st => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'p-1 rounded-2xl hover:scale-105 active:scale-95 transition cursor-pointer flex items-center justify-center bg-white dark:bg-[#0F1613] border border-slate-200/70 dark:border-slate-800';
+          btn.innerHTML = window.renderChateamsStickerHtml(st.id, 'w-20 h-20');
+          btn.addEventListener('click', () => {
+            triggerStickerPopupBadge(st.popupText);
+            const inp = document.getElementById('message-input');
+            if (inp) { inp.value = `[[sticker:${st.id}]]`; pop?.classList.add('hidden'); document.getElementById('chat-form')?.requestSubmit(); }
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      // 7. UPGRADE EVERY CHAT MESSAGE AVATAR TO 3D ANIMATED ILLUSTRATION + LONG-PRESS ONLY MENU + STICKERS
+      const LONG_PRESS_REACTIONS = ['❤️', '👍', '😂', '🔥', '😍', '🙏'];
+      function openLongPressMessageSheet(room, msg) {
+        document.querySelectorAll('#ch-longpress-sheet').forEach(el => el.remove());
+        const backdrop = document.createElement('div');
+        backdrop.id = 'ch-longpress-sheet';
+        backdrop.className = 'fixed inset-0 z-[85] bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4';
+        const card = document.createElement('div');
+        card.className = 'w-full max-w-xs rounded-3xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-slate-700 shadow-2xl p-4 space-y-3 text-slate-900 dark:text-white';
+        card.addEventListener('click', (e) => e.stopPropagation());
+
+        const rxRow = document.createElement('div');
+        rxRow.className = 'flex items-center justify-between gap-1 px-2 py-1.5 rounded-2xl bg-slate-100 dark:bg-[#0D1117]';
+        LONG_PRESS_REACTIONS.forEach(emo => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'w-9 h-9 rounded-full hover:bg-white dark:hover:bg-slate-800 hover:scale-125 active:scale-95 transition flex items-center justify-center text-lg cursor-pointer';
+          b.textContent = emo;
+          b.addEventListener('click', () => { backdrop.remove(); if (typeof toggleReaction === 'function') toggleReaction(room.id, msg.id, emo); });
+          rxRow.appendChild(b);
+        });
+        card.appendChild(rxRow);
+
+        const isPinned = room.pinnedMessageId === msg.id;
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.className = 'w-full py-2.5 px-3.5 rounded-2xl bg-slate-50 dark:bg-[#0D1117] hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold flex items-center justify-between cursor-pointer';
+        pinBtn.innerHTML = `<span>${isPinned ? '📌 Unpin Message' : '📌 Pin Message'}</span><span class="text-slate-400">→</span>`;
+        pinBtn.addEventListener('click', () => { room.pinnedMessageId = isPinned ? null : msg.id; backdrop.remove(); if (typeof saveState === 'function') saveState(); if (typeof renderMessages === 'function') renderMessages(true); if (typeof showToast === 'function') showToast(isPinned ? 'Unpinned' : 'Pinned 📌'); });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'w-full py-2.5 px-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-600 dark:text-rose-400 text-xs font-extrabold flex items-center justify-between cursor-pointer';
+        delBtn.innerHTML = `<span>🗑️ Delete Message</span><span>→</span>`;
+        delBtn.addEventListener('click', () => { room.messages = (room.messages || []).filter(m => m.id !== msg.id); if (room.pinnedMessageId === msg.id) room.pinnedMessageId = null; backdrop.remove(); if (typeof saveState === 'function') saveState(); if (typeof renderMessages === 'function') renderMessages(true); if (typeof showToast === 'function') showToast('Message deleted'); });
+
+        const actionsCol = document.createElement('div');
+        actionsCol.className = 'space-y-1.5';
+        actionsCol.appendChild(pinBtn);
+        actionsCol.appendChild(delBtn);
+        card.appendChild(actionsCol);
+        backdrop.appendChild(card);
+        backdrop.addEventListener('click', () => backdrop.remove());
+        document.body.appendChild(backdrop);
+      }
+
+      function enhanceChatThreadMessages() {
+        const room = typeof getActiveRoom === 'function' ? getActiveRoom() : null;
+        if (!room || !Array.isArray(room.messages)) return;
+        const msgBox = document.getElementById('messages');
+        if (!msgBox) return;
+
+        const peerArId = getArIdForRoom(room, 0);
+        const myArId = getMyArId();
+        const myCustomPhoto = (typeof appSettings !== 'undefined' && appSettings && appSettings.avatarDataUrl) || (typeof currentUser !== 'undefined' && currentUser && currentUser.avatarPhoto) || '';
+        const peerCustomPhoto = room.avatarPhoto || '';
+
+        const wrappers = Array.from(msgBox.children).filter(el => el.classList && el.classList.contains('group'));
+        wrappers.forEach((wrap, idx) => {
+          const msgObj = room.messages[idx];
+          if (!msgObj) return;
+
+          // Replace message avatar with 3D Animated Illustration (unless custom profile photo is set)
+          const avDiv = wrap.querySelector('.w-8.h-8.rounded-full');
+          if (avDiv && !avDiv.dataset.ch3dAvDone) {
+            avDiv.dataset.ch3dAvDone = '1';
+            avDiv.innerHTML = msgObj.isMe
+              ? renderProfileOr3dHtml(myCustomPhoto, myArId, false, 'live')
+              : renderProfileOr3dHtml(peerCustomPhoto, peerArId, false, 'live');
+          }
+
+          // Upgrade [[sticker:...]] inside bubble
+          wrap.querySelectorAll('p').forEach(p => {
+            const m = (p.textContent || '').trim().match(/^\[\[sticker:([a-zA-Z0-9_]+)\]\]$/);
+            if (m && !p.dataset.arStickerDone) {
+              p.dataset.arStickerDone = '1';
+              const stObj = AR_STICKER_PACK.find(x => x.id === m[1]) || AR_STICKER_PACK[0];
+              p.className = 'cursor-pointer inline-flex items-center justify-center';
+              p.innerHTML = window.renderChateamsStickerHtml(stObj.id, 'w-28 h-28');
+              p.addEventListener('click', (ev) => { ev.stopPropagation(); triggerStickerPopupBadge(stObj.popupText); });
+            }
+          });
+
+          // Bind Long-Press ONLY menu
+          const bubble = wrap.querySelector('.msg-bubble-me, .msg-bubble-them');
+          if (bubble && bubble.dataset.chLpBound !== '1') {
+            bubble.dataset.chLpBound = '1';
+            let lpTimer = null, moved = false;
+            const startPress = () => { moved = false; clearTimeout(lpTimer); lpTimer = setTimeout(() => { if (!moved) { try { navigator.vibrate?.(25); } catch {} openLongPressMessageSheet(room, msgObj); } }, 460); };
+            const cancelPress = () => clearTimeout(lpTimer);
+            const markMove = () => { moved = true; clearTimeout(lpTimer); };
+            bubble.addEventListener('touchstart', startPress, { passive: true });
+            bubble.addEventListener('touchmove', markMove, { passive: true });
+            bubble.addEventListener('touchend', cancelPress);
+            bubble.addEventListener('touchcancel', cancelPress);
+            bubble.addEventListener('mousedown', startPress);
+            bubble.addEventListener('mousemove', markMove);
+            bubble.addEventListener('mouseup', cancelPress);
+            bubble.addEventListener('mouseleave', cancelPress);
+            bubble.addEventListener('contextmenu', (ev) => { ev.preventDefault(); openLongPressMessageSheet(room, msgObj); });
+          }
+        });
+      }
+
+      // 8. HOME PAGE: MESSAGE HEADER + ANIMATED SEARCH + SETTINGS + DIRECT '+' + MESSENGER ONLINE STRIP + COMPACT FILTERS
+      function isRoomOnlineNow(room) {
+        if (!room || room.type !== 'dm' || room.muted) return false;
+        const email = String(room.email || '').toLowerCase();
+        if (typeof appSettings !== 'undefined' && Array.isArray(appSettings.blockedEmails) && appSettings.blockedEmails.includes(email)) return false;
+        return room.isOnline !== false;
+      }
+
+      function renderMessengerOnlineStrip(pool) {
+        const onlineContacts = pool.filter(r => isRoomOnlineNow(r));
+        const stripBox = document.createElement('div');
+        stripBox.id = 'messenger-online-strip';
+        stripBox.className = 'mb-3 px-0.5';
+        stripBox.innerHTML = `<div class="flex items-center justify-between px-1 mb-2"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 ch-online-dot inline-block"></span><span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Online Now</span></div><span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">${onlineContacts.length} active</span></div>`;
+        const rowScroll = document.createElement('div');
+        rowScroll.className = 'flex items-center gap-3 overflow-x-auto no-scrollbar pb-1';
+        if (onlineContacts.length === 0) {
+          const emptyOn = document.createElement('div');
+          emptyOn.className = 'w-full py-2 px-3 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-100 dark:border-slate-800 text-[11px] text-slate-400 flex items-center justify-between';
+          emptyOn.innerHTML = `<span>No friends online right now</span><button type="button" id="online-add-friend-btn" class="text-indigo-600 dark:text-indigo-400 font-bold cursor-pointer">+ Add Contact</button>`;
+          emptyOn.querySelector('#online-add-friend-btn')?.addEventListener('click', () => { if (typeof openDmModal === 'function') openDmModal(); });
+          rowScroll.appendChild(emptyOn);
+        } else {
+          onlineContacts.slice(0, 14).forEach((person, i) => {
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'flex flex-col items-center gap-1 shrink-0 w-14 cursor-pointer group active:scale-95 transition';
+            const arId = getArIdForRoom(person, i);
+            const firstName = (person.name || 'User').split(' ')[0];
+            tile.innerHTML = `<div class="relative w-12 h-12 rounded-full"><div class="w-12 h-12 rounded-full overflow-hidden bg-white border-2 border-emerald-400/70 shadow-xs">${renderProfileOr3dHtml(person.avatarPhoto, arId)}</div><span class="w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0D1117] ch-online-dot absolute bottom-0 right-0"></span></div><span class="text-[10px] font-bold text-slate-700 dark:text-slate-200 truncate w-full text-center">${firstName}</span>`;
+            tile.addEventListener('click', () => { activeRoomId = person.id; isChatThreadOpen = true; person.unread = 0; if (typeof saveState === 'function') saveState(); if (typeof renderApp === 'function') renderApp(); messageInput?.focus(); });
+            rowScroll.appendChild(tile);
+          });
+        }
+        stripBox.appendChild(rowScroll);
+        return stripBox;
+      }
+
+      function renderReferenceHomeFeed() {
+        const histEl = document.getElementById('chat-history-view');
+        if (!histEl || typeof rooms === 'undefined') return;
+        const lockedRooms = rooms.filter(r => r.locked);
+        const pool = (typeof isVaultOpen !== 'undefined' && isVaultOpen) ? lockedRooms : rooms.filter(r => !r.locked);
+        const curFilter = window.activeChatFilter || 'all';
+        const dmPool = pool.filter(r => r.type === 'dm');
+        const grpPool = pool.filter(r => r.type === 'group' || r.type === 'broadcast');
+        if (document.getElementById('filter-count-all')) document.getElementById('filter-count-all').textContent = pool.length;
+        if (document.getElementById('filter-count-dm')) document.getElementById('filter-count-dm').textContent = dmPool.length;
+        if (document.getElementById('filter-count-group')) document.getElementById('filter-count-group').textContent = grpPool.length;
+
+        document.querySelectorAll('.chat-filter-tab').forEach(btn => {
+          const active = btn.dataset.chatFilter === curFilter;
+          btn.className = active
+            ? 'chat-filter-tab rounded-full text-[11px] font-extrabold transition cursor-pointer bg-[#1E1F24] dark:bg-white text-white dark:text-slate-900 shadow-2xs'
+            : 'chat-filter-tab rounded-full text-[11px] font-bold transition cursor-pointer bg-white dark:bg-[#161B22] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800';
+        });
+
+        const q = (typeof searchQuery === 'string' ? searchQuery : '').trim().toLowerCase();
+        let filtered = curFilter === 'dm' ? dmPool : (curFilter === 'group' ? grpPool : pool);
+        if (q) {
+          filtered = filtered.filter(r => (r.name && r.name.toLowerCase().includes(q)) || (r.email && r.email.toLowerCase().includes(q)) || (r.messages && r.messages.some(m => (m.text && m.text.toLowerCase().includes(q)) || (m.attachment && m.attachment.title && m.attachment.title.toLowerCase().includes(q)))));
+        }
+        const sorted = [...filtered].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+        const hadSearchFocus = document.activeElement && document.activeElement.id === 'ref-home-search-input';
+        const prevSelPos = hadSearchFocus ? document.activeElement.selectionStart : null;
+        histEl.innerHTML = '';
+
+        const hero = document.createElement('div');
+        hero.className = 'flex items-center justify-between px-1 pt-1.5 pb-2 gap-2';
+        hero.innerHTML = `
+          <div class="min-w-0"><h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">Message</h1><p class="text-[11px] font-medium text-slate-400 dark:text-slate-500">Create a message</p></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="ref-hero-search-btn" class="w-10 h-10 rounded-2xl bg-white dark:bg-[#161B22] border-2 border-[#16332B]/12 dark:border-slate-700 flex items-center justify-center shadow-sm cursor-pointer shrink-0 active:scale-95 transition">${BOLD_ICONS.search}</button>
+            <button type="button" id="ref-hero-settings-btn" class="w-10 h-10 rounded-2xl bg-white dark:bg-[#161B22] border-2 border-[#16332B]/12 dark:border-slate-700 flex items-center justify-center shadow-sm cursor-pointer shrink-0 active:scale-95 transition">${BOLD_ICONS.settings}</button>
+            <button type="button" id="ref-hero-plus-btn" class="w-10 h-10 rounded-2xl bg-[#1E1F24] dark:bg-white text-white dark:text-slate-900 flex items-center justify-center shadow-md cursor-pointer shrink-0 active:scale-95 transition">${BOLD_ICONS.plus}</button>
+          </div>`;
+        hero.querySelector('#ref-hero-plus-btn')?.addEventListener('click', () => { if (typeof openDmModal === 'function') openDmModal(); });
+        hero.querySelector('#ref-hero-settings-btn')?.addEventListener('click', () => { if (typeof syncSettingsUI === 'function') syncSettingsUI(); document.getElementById('settings-modal')?.classList.remove('hidden'); });
+        hero.querySelector('#ref-hero-search-btn')?.addEventListener('click', () => { _isHomeSearchOpen = !_isHomeSearchOpen; if (!_isHomeSearchOpen) searchQuery = ''; renderReferenceHomeFeed(); if (_isHomeSearchOpen) setTimeout(() => { document.getElementById('ref-home-search-input')?.focus(); }, 60); });
+        histEl.appendChild(hero);
+
+        if (_isHomeSearchOpen || q) {
+          const sBar = document.createElement('div');
+          sBar.id = 'ref-home-search-bar';
+          sBar.className = 'ch-search-anim-open mb-3 flex items-center gap-2 px-3 py-2 rounded-2xl bg-white dark:bg-[#161B22] border-2 border-[#C5E876] dark:border-slate-700 shadow-sm';
+          sBar.innerHTML = `${BOLD_ICONS.search}<input id="ref-home-search-input" type="text" placeholder="Search messages or contacts..." autocomplete="off" class="flex-1 min-w-0 bg-transparent text-xs font-semibold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" /><button type="button" id="ref-home-search-close" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 text-xs font-bold flex items-center justify-center cursor-pointer shrink-0">✕</button>`;
+          const sInp = sBar.querySelector('#ref-home-search-input');
+          if (sInp) { sInp.value = searchQuery || ''; sInp.addEventListener('input', (e) => { searchQuery = e.target.value; renderReferenceHomeFeed(); }); }
+          sBar.querySelector('#ref-home-search-close')?.addEventListener('click', () => { _isHomeSearchOpen = false; searchQuery = ''; renderReferenceHomeFeed(); });
+          histEl.appendChild(sBar);
+          if (hadSearchFocus && sInp) { sInp.focus(); if (prevSelPos !== null) { try { sInp.setSelectionRange(prevSelPos, prevSelPos); } catch {} } }
+        }
+
+        if (!q) histEl.appendChild(renderMessengerOnlineStrip(pool));
+
+        if (sorted.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'ch-msg-home-card text-center py-7 px-5 space-y-2';
+          empty.innerHTML = `<p class="text-sm font-extrabold text-slate-900 dark:text-white">${q ? `No messages matching "${searchQuery}"` : 'No messages yet'}</p><p class="text-xs text-slate-400">${q ? 'Try a different keyword' : 'Tap + above to create a new contact'}</p>`;
+          histEl.appendChild(empty);
+          return;
+        }
+
+        const RING_GRADS = ['from-amber-400 via-orange-400 to-rose-400', 'from-emerald-300 via-teal-400 to-sky-400', 'from-fuchsia-400 via-purple-500 to-indigo-500', 'from-orange-400 via-amber-300 to-yellow-400', 'from-sky-400 via-indigo-400 to-purple-400'];
+        const BADGE_COLORS = ['bg-amber-400', 'bg-sky-500', 'bg-rose-500', 'bg-emerald-500', 'bg-purple-500'];
+
+        sorted.forEach((room, idx) => {
+          let previewMsg = (room.messages && room.messages.length > 0) ? room.messages[room.messages.length - 1] : null;
+          if (q && room.messages) {
+            const matched = [...room.messages].reverse().find(m => (m.text && m.text.toLowerCase().includes(q)) || (m.attachment && m.attachment.title && m.attachment.title.toLowerCase().includes(q)));
+            if (matched) previewMsg = matched;
+          }
+          const card = document.createElement('div');
+          card.setAttribute('role', 'button');
+          card.tabIndex = 0;
+          card.className = 'ch-msg-home-card flex items-center justify-between gap-3 cursor-pointer select-none';
+          const arId = getArIdForRoom(room, idx);
+          const isOn = isRoomOnlineNow(room);
+          const rawTxt = previewMsg ? (previewMsg.text || (previewMsg.attachment ? `📎 ${previewMsg.attachment.title}` : '')).replace(/\[\[sticker:[^\]]+\]\]/g, '🎭 Sticker').replace(/\[\[file:([^\]]+)\]\]/g, '📄 $1').replace(/\*\*|\[red\]|\[\/red\]/g, '') : (isOn ? 'Online now' : (room.email || 'Say hi!'));
+          const subTxt = previewMsg && previewMsg.isMe ? `You: ${rawTxt}` : rawTxt;
+          const tStr = previewMsg && previewMsg.time ? previewMsg.time.replace(/\s?(AM|PM)/i, '') : '';
+          card.innerHTML = `
+            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+              <div class="relative w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr ${RING_GRADS[idx % RING_GRADS.length]} shrink-0">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden ring-2 ring-white dark:ring-[#161B22]">${renderProfileOr3dHtml(room.avatarPhoto, arId)}</div>
+                ${isOn ? '<span class="w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#161B22] ch-online-dot absolute bottom-0 right-0"></span>' : ''}
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[15px] font-bold text-slate-900 dark:text-white truncate">${room.name}</p>
+                <p class="text-xs text-slate-400 truncate mt-0.5">${subTxt}</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end justify-center gap-1.5 shrink-0">
+              <span class="text-[11px] font-medium text-slate-400">${tStr}</span>
+              ${(room.unread || 0) > 0 ? `<span class="w-5 h-5 rounded-full ${BADGE_COLORS[idx % BADGE_COLORS.length]} text-white text-[10px] font-extrabold flex items-center justify-center">${room.unread > 9 ? '9+' : room.unread}</span>` : ''}
+            </div>`;
+          card.addEventListener('click', () => { activeRoomId = room.id; isChatThreadOpen = true; room.unread = 0; _isHomeSearchOpen = false; searchQuery = ''; if (typeof saveState === 'function') saveState(); if (typeof renderApp === 'function') renderApp(); messageInput?.focus(); });
+          histEl.appendChild(card);
+        });
+      }
+
+      // 9. STATUS TAB PHOTO/VIDEO SUPPORT
+      const statusVideoBtn = document.getElementById('status-video-btn');
+      const statusVideoInput = document.getElementById('status-video-input');
+      const statusPreviewVid = document.getElementById('status-preview-video');
+      const statusPreviewImg = document.getElementById('status-preview-img');
+      const viewerVid = document.getElementById('viewer-video');
+      const viewerImg = document.getElementById('viewer-image');
+
+      function openStatusWithMode(mode) {
+        _pendingStatusVideo = '';
+        if (typeof openAddStatusModal === 'function') openAddStatusModal();
+        if (statusPreviewVid) { statusPreviewVid.src = ''; statusPreviewVid.classList.add('hidden'); }
+        if (mode === 'photo') setTimeout(() => { document.getElementById('status-photo-input')?.click(); }, 100);
+        else if (mode === 'video') setTimeout(() => { statusVideoInput?.click(); }, 100);
+      }
+      statusVideoBtn?.addEventListener('click', () => { if (!statusVideoInput) return; statusVideoInput.value = ''; statusVideoInput.click(); });
+      statusVideoInput?.addEventListener('change', () => {
+        const file = statusVideoInput.files && statusVideoInput.files[0]; if (!file) return;
+        _pendingStatusVideo = URL.createObjectURL(file);
+        if (typeof pendingStatusImage !== 'undefined') pendingStatusImage = '';
+        if (statusPreviewImg) { statusPreviewImg.src = ''; statusPreviewImg.classList.add('hidden'); }
+        if (statusPreviewVid) { statusPreviewVid.src = _pendingStatusVideo; statusPreviewVid.classList.remove('hidden'); }
+      });
+      document.getElementById('add-status-form')?.addEventListener('submit', (ev) => {
+        if (!_pendingStatusVideo) return;
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        const text = (document.getElementById('status-text-input')?.value || '').trim();
+        statuses.unshift({ id: nextId++, name: (currentUser && currentUser.name) || 'You', avatar: (currentUser && currentUser.avatar) || 'ME', color: 'from-emerald-500 to-teal-600', bg: 'from-indigo-600 to-purple-600', text, image: '', video: _pendingStatusVideo, time: 'Just now', createdAt: Date.now(), viewed: false });
+        _pendingStatusVideo = '';
+        if (statusPreviewVid) { statusPreviewVid.src = ''; statusPreviewVid.classList.add('hidden'); }
+        if (typeof closeAddStatusModal === 'function') closeAddStatusModal();
+        if (typeof saveState === 'function') saveState();
+        if (typeof renderStatusStrip === 'function') renderStatusStrip();
+        if (typeof showToast === 'function') showToast('🎬 Video Status posted!');
+      }, true);
+      if (typeof window.openStatusViewer === 'function') {
+        const _origViewer = window.openStatusViewer;
+        window.openStatusViewer = function(statusObj) {
+          _origViewer(statusObj);
+          if (viewerVid) {
+            if (statusObj && statusObj.video) { viewerImg?.classList.add('hidden'); viewerVid.src = statusObj.video; viewerVid.classList.remove('hidden'); viewerVid.play().catch(() => {}); }
+            else { viewerVid.pause(); viewerVid.src = ''; viewerVid.classList.add('hidden'); }
+          }
+        };
+      }
+      function enhanceStatusTabPicker() {
+        const strip = document.getElementById('status-strip');
+        if (!strip || document.getElementById('ch-status-media-bar')) return;
+        const bar = document.createElement('div');
+        bar.id = 'ch-status-media-bar';
+        bar.className = 'grid grid-cols-3 gap-2 pt-1';
+        bar.innerHTML = `<button type="button" id="st-pick-photo-btn" class="ch-ico-anim py-2.5 px-2 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-800 dark:text-white cursor-pointer"><span>🖼️</span><span>Photo</span></button><button type="button" id="st-pick-video-btn" class="ch-ico-anim py-2.5 px-2 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-800 dark:text-white cursor-pointer"><span>🎬</span><span>Video</span></button><button type="button" id="st-pick-text-btn" class="ch-ico-anim py-2.5 px-2 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-800 dark:text-white cursor-pointer"><span>✍️</span><span>Text</span></button>`;
+        if (strip.firstElementChild) strip.insertBefore(bar, strip.firstElementChild.nextSibling); else strip.appendChild(bar);
+        bar.querySelector('#st-pick-photo-btn')?.addEventListener('click', () => openStatusWithMode('photo'));
+        bar.querySelector('#st-pick-video-btn')?.addEventListener('click', () => openStatusWithMode('video'));
+        bar.querySelector('#st-pick-text-btn')?.addEventListener('click', () => openStatusWithMode('text'));
+      }
+
+      // 10. IRONCLAD BACK BUTTON CONTROLLER
       window.handleChateamsBackButton = function() {
         if (_backBusy) return 'handled';
-        _backBusy = true;
-        setTimeout(() => { _backBusy = false; }, 220);
+        _backBusy = true; setTimeout(() => { _backBusy = false; }, 220);
         try {
-          if (document.getElementById('ch-longpress-sheet')) {
-            document.querySelectorAll('#ch-longpress-sheet').forEach(el => el.remove());
-            return 'handled';
-          }
+          if (document.getElementById('ch-longpress-sheet')) { document.querySelectorAll('#ch-longpress-sheet').forEach(el => el.remove()); return 'handled'; }
           const callMod = document.getElementById('call-modal');
-          if (callMod && !callMod.classList.contains('hidden')) {
-            if (typeof endCall === 'function') endCall(); else callMod.classList.add('hidden');
-            return 'handled';
-          }
+          if (callMod && !callMod.classList.contains('hidden')) { if (typeof endCall === 'function') endCall(); else callMod.classList.add('hidden'); return 'handled'; }
           const incMod = document.getElementById('incoming-call-modal');
-          if (incMod && !incMod.classList.contains('hidden')) {
-            document.getElementById('decline-incoming-btn')?.click();
-            return 'handled';
-          }
-          if (_isHomeSearchOpen) {
-            _isHomeSearchOpen = false;
-            if (typeof searchQuery !== 'undefined') searchQuery = '';
-            if (typeof renderApp === 'function') renderApp();
-            return 'handled';
-          }
+          if (incMod && !incMod.classList.contains('hidden')) { document.getElementById('decline-incoming-btn')?.click(); return 'handled'; }
+          if (_isHomeSearchOpen) { _isHomeSearchOpen = false; searchQuery = ''; if (typeof renderApp === 'function') renderApp(); return 'handled'; }
           for (const pid of ['mobile-chat-more-menu', 'attach-menu', 'effects-menu', 'emoji-gif-popover', 'fab-new-menu', 'send-options-menu', 'chat-quick-drawer', 'screen-share-picker']) {
-            const pel = document.getElementById(pid);
-            if (pel && !pel.classList.contains('hidden')) { pel.classList.add('hidden'); return 'handled'; }
+            const pel = document.getElementById(pid); if (pel && !pel.classList.contains('hidden')) { pel.classList.add('hidden'); return 'handled'; }
           }
           for (const mid of ['google-chooser-modal', 'auth-password-modal', 'gender-idol-modal', 'call-add-modal', 'dev-pin-modal', 'vault-pin-modal', 'status-viewers-modal', 'status-viewer-modal', 'album-gallery-modal', 'unlimited-share-modal', 'batch-media-modal', 'schedule-modal', 'edit-msg-modal', 'poll-modal', 'wallpaper-modal', 'location-modal', 'contact-modal', 'dm-modal', 'manage-members-modal', 'broadcast-modal', 'channel-modal', 'add-status-modal', 'settings-modal']) {
             const el = document.getElementById(mid);
-            if (el && !el.classList.contains('hidden')) {
-              if (mid === 'status-viewer-modal' && typeof closeStatusViewer === 'function') closeStatusViewer();
-              else el.classList.add('hidden');
-              return 'handled';
-            }
+            if (el && !el.classList.contains('hidden')) { if (mid === 'status-viewer-modal' && typeof closeStatusViewer === 'function') closeStatusViewer(); else el.classList.add('hidden'); return 'handled'; }
           }
           const profPage = document.getElementById('contact-profile-page');
-          if (profPage && !profPage.classList.contains('hidden')) {
-            profPage.classList.add('hidden');
-            if (typeof activeView !== 'undefined') activeView = 'chat';
-            if (typeof isChatThreadOpen !== 'undefined') isChatThreadOpen = true;
-            if (typeof renderApp === 'function') renderApp();
-            return 'handled';
-          }
-          const searchWrap = document.getElementById('search-box-wrap');
-          if (searchWrap && !searchWrap.classList.contains('hidden')) {
-            searchWrap.classList.add('hidden');
-            if (typeof searchQuery !== 'undefined') searchQuery = '';
-            const si = document.getElementById('search-input');
-            if (si) si.value = '';
-            if (typeof renderApp === 'function') renderApp();
-            return 'handled';
-          }
-          if (typeof activeView !== 'undefined' && activeView === 'chat' && typeof isChatThreadOpen !== 'undefined' && isChatThreadOpen) {
-            isChatThreadOpen = false;
-            if (typeof renderApp === 'function') renderApp();
-            return 'handled';
-          }
-          if (typeof activeView !== 'undefined' && activeView !== 'chat') {
-            activeView = 'chat';
-            if (typeof isChatThreadOpen !== 'undefined') isChatThreadOpen = false;
-            if (typeof renderApp === 'function') renderApp();
-            return 'handled';
-          }
+          if (profPage && !profPage.classList.contains('hidden')) { profPage.classList.add('hidden'); activeView = 'chat'; isChatThreadOpen = true; if (typeof renderApp === 'function') renderApp(); return 'handled'; }
+          if (typeof activeView !== 'undefined' && activeView === 'chat' && typeof isChatThreadOpen !== 'undefined' && isChatThreadOpen) { isChatThreadOpen = false; if (typeof renderApp === 'function') renderApp(); return 'handled'; }
+          if (typeof activeView !== 'undefined' && activeView !== 'chat') { activeView = 'chat'; isChatThreadOpen = false; if (typeof renderApp === 'function') renderApp(); return 'handled'; }
           const now = Date.now();
-          if (now - _lastBackExit > 2000) {
-            _lastBackExit = now;
-            if (typeof showToast === 'function') showToast('Press back again to exit CHATEAMS');
-            return 'handled';
-          }
+          if (now - _lastBackExit > 2000) { _lastBackExit = now; if (typeof showToast === 'function') showToast('Press back again to exit CHATEAMS'); return 'handled'; }
           return 'exit';
         } catch (e) { return 'handled'; }
       };
@@ -12433,56 +12747,82 @@ html, body { overflow-x: hidden; max-width: 100vw; }
           const CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
           if (CapApp && typeof CapApp.addListener === 'function' && !window.__chCapBackBound) {
             window.__chCapBackBound = true;
-            CapApp.addListener('backButton', () => {
-              const res = window.handleChateamsBackButton();
-              if (res === 'exit' && typeof CapApp.exitApp === 'function') CapApp.exitApp();
-            });
+            CapApp.addListener('backButton', () => { const res = window.handleChateamsBackButton(); if (res === 'exit' && typeof CapApp.exitApp === 'function') CapApp.exitApp(); });
           }
         } catch (e) {}
       }
       bindCapacitorBackListener();
       setTimeout(bindCapacitorBackListener, 800);
-
       try {
         if (window.history && window.history.pushState && !window.__chHistGuard) {
           window.__chHistGuard = true;
           window.history.pushState({ chateamsGuard: true }, '');
-          window.addEventListener('popstate', () => {
-            const res = window.handleChateamsBackButton();
-            if (res === 'handled') window.history.pushState({ chateamsGuard: true }, '');
-          });
+          window.addEventListener('popstate', () => { const res = window.handleChateamsBackButton(); if (res === 'handled') window.history.pushState({ chateamsGuard: true }, ''); });
         }
       } catch (e) {}
 
-      // Observe #messages updates to keep thread super clean, attach long-press menu, and upgrade AR stickers
-      const msgTarget = document.getElementById('messages');
-      if (msgTarget && typeof MutationObserver !== 'undefined') {
-        const obs = new MutationObserver(() => {
-          attachLongPressToBubbles();
-          upgradeChatBubbleStickers();
-        });
-        obs.observe(msgTarget, { childList: true, subtree: true });
+      // Wire filter tabs & sync avatars everywhere
+      document.querySelectorAll('.chat-filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => { window.activeChatFilter = btn.dataset.chatFilter || 'all'; if (typeof renderApp === 'function') renderApp(); });
+      });
+      document.getElementById('emoji-open-btn')?.addEventListener('click', () => { setTimeout(() => refreshArStickerPicker(), 30); }, true);
+
+      function syncAllAvatars() {
+        setupScrollOnlyContactProfile();
+        const room = typeof getActiveRoom === 'function' ? getActiveRoom() : null;
+        const activeArId = getArIdForRoom(room, 0);
+        const myCustom = (typeof appSettings !== 'undefined' && appSettings && appSettings.avatarDataUrl) || '';
+
+        const setAv = document.getElementById('settings-profile-avatar');
+        if (setAv) setAv.innerHTML = renderProfileOr3dHtml(myCustom, getMyArId());
+
+        const cBox = document.getElementById('cinfo-avatar-box');
+        const cName = document.getElementById('cinfo-name');
+        if (cBox && room) cBox.innerHTML = renderProfileOr3dHtml(room.avatarPhoto, activeArId);
+        if (cName && room) cName.textContent = room.name || 'Contact';
+
+        const rAv = document.getElementById('room-avatar');
+        if (rAv && room && typeof isChatThreadOpen !== 'undefined' && isChatThreadOpen && activeView === 'chat') {
+          rAv.innerHTML = renderProfileOr3dHtml(room.avatarPhoto, activeArId);
+          rAv.className = 'w-10 h-10 rounded-full overflow-hidden shrink-0 shadow-sm bg-white border border-slate-200 dark:border-slate-700';
+        }
+
+        const incAv = document.getElementById('incoming-call-avatar');
+        if (incAv && room) {
+          incAv.innerHTML = render3dImgHtml(activeArId, 'talk');
+          incAv.className = 'absolute w-28 h-36 rounded-3xl overflow-hidden shadow-2xl ring-4 ring-white dark:ring-[#17221D] bg-white';
+        }
       }
 
-      document.getElementById('emoji-open-btn')?.addEventListener('click', () => {
-        setTimeout(() => refreshArStickerPicker(), 30);
-      }, true);
+      const msgTarget = document.getElementById('messages');
+      if (msgTarget && typeof MutationObserver !== 'undefined') {
+        new MutationObserver(() => { enhanceChatThreadMessages(); }).observe(msgTarget, { childList: true, subtree: true });
+      }
 
       if (typeof renderApp === 'function') {
         const _prevRender = window.renderApp;
         window.renderApp = function() {
           _prevRender();
           applyBoldIllustratedIconsEverywhere();
-          attachLongPressToBubbles();
-          upgradeChatBubbleStickers();
+          syncAllAvatars();
+          const isMainChats = (activeView === 'chat') && !isChatThreadOpen;
+          document.body.classList.toggle('ch-home-v37', isMainChats);
+          const hdr = document.getElementById('main-app-header');
+          if (hdr) hdr.classList.toggle('hidden', isMainChats);
+          if (isMainChats) renderReferenceHomeFeed();
+          if (activeView === 'status') enhanceStatusTabPicker();
+          enhanceChatThreadMessages();
           refreshArStickerPicker();
         };
       }
 
+      setupPixarAvatarPicker();
       applyBoldIllustratedIconsEverywhere();
+      syncAllAvatars();
       refreshArStickerPicker();
-      attachLongPressToBubbles();
-      upgradeChatBubbleStickers();
+      if (typeof renderApp === 'function' && typeof currentUser !== 'undefined' && currentUser) {
+        window.renderApp();
+      }
     })();
   </script>
 

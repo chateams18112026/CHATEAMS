@@ -55,7 +55,7 @@ jobs:
             cp icon-192.png apple-touch-icon.png
           fi
 
-      - name: Prepare Web Assets (www) & Safe FCM Flag
+      - name: Prepare Web Assets (www) & 3D Avatars + Safe FCM Flag
         env:
           GS_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
@@ -63,6 +63,9 @@ jobs:
           for f in index.html manifest.json sw.js icon.svg icon-192.png icon-512.png apple-touch-icon.png; do
             if [ -f "$f" ]; then cp "$f" www/; fi
           done
+          if [ -d "avatars" ]; then
+            cp -r avatars www/
+          fi
           if [ -n "$GS_JSON" ]; then
             echo "window.CHATEAMS_HAS_FCM = true;" > www/chateams-fcm-flag.js
           else

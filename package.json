@@ -1,6 +1,6 @@
 {
   "name": "chateams",
-  "version": "4.2.0",
+  "version": "5.0.0",
   "description": "CHATEAMS \u2014 Messaging, HD Voice & Video Calls, Status & Cloud Sync",
   "private": true,
   "dependencies": {
