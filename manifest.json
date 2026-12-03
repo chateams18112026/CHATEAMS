@@ -1,7 +1,7 @@
 {
   "name": "CHATEAMS",
   "short_name": "CHATEAMS",
-  "description": "CHATEAMS — Messaging, HD Voice & Video Calls, Status & Cloud Sync",
+  "description": "CHATEAMS \u2014 Messaging, HD Voice & Video Calls, Status & Cloud Sync",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F6F4FB",

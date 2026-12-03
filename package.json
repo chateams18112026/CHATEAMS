@@ -1,7 +1,14 @@
 {
-  "name": "chateams-push-api",
-  "version": "1.0.0",
+  "name": "chateams",
+  "version": "3.5.0",
+  "description": "CHATEAMS \u2014 Messaging, HD Voice & Video Calls, Status & Cloud Sync",
+  "private": true,
   "dependencies": {
-    "firebase-admin": "^12.0.0"
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/push-notifications": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
   }
 }
