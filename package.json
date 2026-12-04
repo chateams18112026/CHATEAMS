@@ -1,16 +1,15 @@
 {
   "name": "chateams",
-  "version": "6.0.0",
-  "description": "CHATEAMS \u2014 Pixar 3D Ultimate Edition",
-  "private": true,
+  "version": "14.0.0",
+  "description": "CHATEAMS v14.0.0 Monochrome Editorial Messenger \u2014 WebRTC Calls, Notification Sounds, Android Adaptive Icon & Background Push",
+  "license": "MIT",
   "dependencies": {
-    "@capacitor/core": "^6.1.2",
-    "@capacitor/android": "^6.1.2",
-    "@capacitor/app": "^6.0.1",
-    "@capacitor/local-notifications": "^6.1.1",
-    "@capacitor/push-notifications": "^6.0.2"
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0",
+    "@capacitor/push-notifications": "^6.0.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.1.2"
+    "@capacitor/cli": "^6.0.0"
   }
 }
