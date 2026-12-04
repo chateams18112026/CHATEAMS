@@ -1,15 +1,15 @@
-name: Build CHATEAMS Android APK
+name: Build CHATEAMS v5.0.0 APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repo
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js 22
@@ -18,130 +18,37 @@ jobs:
           node-version: '22'
 
       - name: Setup Java 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Generate Custom CHATEAMS Launcher Icons (192 & 512)
-        run: |
-          node << 'EOF'
-          const fs = require('fs');
-          const svg512 = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-            <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#C5E876"/>
-                <stop offset="100%" stop-color="#6CD8A5"/>
-              </linearGradient>
-            </defs>
-            <rect width="512" height="512" rx="120" fill="#16332B"/>
-            <circle cx="256" cy="256" r="176" fill="url(#g1)"/>
-            <circle cx="256" cy="225" r="74" fill="#FAD4B6"/>
-            <path d="M182 210 C180 154 220 132 260 135 C295 138 320 162 318 205 C296 184 235 180 182 210 Z" fill="#2B1B12"/>
-            <circle cx="228" cy="224" r="9" fill="#16332B"/>
-            <circle cx="284" cy="224" r="9" fill="#16332B"/>
-            <path d="M224 256 Q256 286 288 256" fill="none" stroke="#16332B" stroke-width="10" stroke-linecap="round"/>
-            <path d="M148 410 C155 342 202 312 256 312 C310 312 357 342 364 410 Z" fill="#F47448"/>
-          </svg>`;
-          fs.writeFileSync('icon.svg', svg512);
-          EOF
-          if command -v convert >/dev/null 2>&1; then
-            convert -background none -resize 512x512 icon.svg icon-512.png
-            convert -background none -resize 192x192 icon.svg icon-192.png
-            cp icon-192.png apple-touch-icon.png
-          elif command -v rsvg-convert >/dev/null 2>&1; then
-            rsvg-convert -w 512 -h 512 icon.svg -o icon-512.png
-            rsvg-convert -w 192 -h 192 icon.svg -o icon-192.png
-            cp icon-192.png apple-touch-icon.png
-          fi
+      - name: Install dependencies
+        run: npm install
 
-      - name: Prepare Web Assets (www) & 3D Avatars + Safe FCM Flag
-        env:
-          GS_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      - name: Prepare www folder with HD Avatars, Stickers & v5.0.0 Fix
         run: |
           mkdir -p www
-          for f in index.html manifest.json sw.js icon.svg icon-192.png icon-512.png apple-touch-icon.png; do
-            if [ -f "$f" ]; then cp "$f" www/; fi
-          done
+          cp index.html manifest.json sw.js www/ || true
+          if [ -f "v5-fix.js" ]; then
+            cp v5-fix.js www/
+            if ! grep -q "v5-fix.js" www/index.html; then
+              sed -i 's|</body>|<script src="./v5-fix.js"></script></body>|g' www/index.html
+            fi
+          fi
           if [ -d "avatars" ]; then
-            cp -r avatars www/
+            cp -r avatars www/avatars
           fi
-          if [ -n "$GS_JSON" ]; then
-            echo "window.CHATEAMS_HAS_FCM = true;" > www/chateams-fcm-flag.js
-          else
-            echo "window.CHATEAMS_HAS_FCM = false;" > www/chateams-fcm-flag.js
+          if [ -d "stickers" ]; then
+            cp -r stickers www/stickers
           fi
 
-      - name: Install Clean Capacitor Dependencies
+      - name: Add & Sync Android Platform
         run: |
-          npm install --legacy-peer-deps
-
-      - name: Build Clean Android Project, Launcher Icons, FCM & Native Back Guard
-        env:
-          GS_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          rm -rf android
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
-          if [ -n "$GS_JSON" ]; then
-            echo "$GS_JSON" | base64 --decode > android/app/google-services.json
-          fi
-          node << 'EOF'
-          const fs = require('fs');
-          const path = require('path');
-          const { execSync } = require('child_process');
-
-          const srcSvg = 'icon.svg';
-          const resDir = 'android/app/src/main/res';
-          if (fs.existsSync(resDir) && fs.existsSync(srcSvg)) {
-            const sizes = { 'mipmap-mdpi': 48, 'mipmap-hdpi': 72, 'mipmap-xhdpi': 96, 'mipmap-xxhdpi': 144, 'mipmap-xxxhdpi': 192 };
-            for (const [folder, px] of Object.entries(sizes)) {
-              const dir = path.join(resDir, folder);
-              if (fs.existsSync(dir)) {
-                try {
-                  execSync(`convert -background none -resize ${px}x${px} ${srcSvg} ${dir}/ic_launcher.png`);
-                  execSync(`convert -background none -resize ${px}x${px} ${srcSvg} ${dir}/ic_launcher_round.png`);
-                  execSync(`convert -background none -resize ${px}x${px} ${srcSvg} ${dir}/ic_launcher_foreground.png`);
-                } catch (e) {}
-              }
-            }
-          }
-
-          const mainAct = 'android/app/src/main/java/com/chateams/app/MainActivity.java';
-          if (fs.existsSync(mainAct)) {
-            const javaCode = [
-              'package com.chateams.app;',
-              '',
-              'import android.os.Bundle;',
-              'import androidx.activity.OnBackPressedCallback;',
-              'import com.getcapacitor.BridgeActivity;',
-              '',
-              'public class MainActivity extends BridgeActivity {',
-              '    @Override',
-              '    protected void onCreate(Bundle savedInstanceState) {',
-              '        super.onCreate(savedInstanceState);',
-              '        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {',
-              '            @Override',
-              '            public void handleOnBackPressed() {',
-              '                if (getBridge() != null && getBridge().getWebView() != null) {',
-              '                    getBridge().getWebView().evaluateJavascript(',
-              '                        "(function(){ return (typeof window.handleChateamsBackButton === 'function') ? window.handleChateamsBackButton() : 'handled'; })()",',
-              '                        value -> {',
-              '                            if (value != null && value.contains("exit")) {',
-              '                                finish();',
-              '                            }',
-              '                        }',
-              '                    );',
-              '                }',
-              '            }',
-              '        });',
-              '    }',
-              '}',
-              ''
-            ].join('\n');
-            fs.writeFileSync(mainAct, javaCode, 'utf8');
-          }
-          EOF
 
       - name: Build Debug APK
         run: |
@@ -149,8 +56,8 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload CHATEAMS APK
+      - name: Upload CHATEAMS v5.0.0 APK
         uses: actions/upload-artifact@v4
         with:
-          name: CHATEAMS-APK
+          name: CHATEAMS-v5.0.0-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
