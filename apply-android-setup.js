@@ -3,8 +3,7 @@ const path = require('path');
 
 // 1. Copy all custom CHATEAMS monochrome launcher icons into Android res/mipmap-*
 const resDir = 'android/app/src/main/res';
-const densities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'];
-densities.forEach(d => {
+['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'].forEach(d => {
   const srcD = path.join('icons', 'mipmap-' + d);
   const dstD = path.join(resDir, 'mipmap-' + d);
   if (fs.existsSync(srcD) && fs.existsSync(dstD)) {
@@ -14,14 +13,12 @@ densities.forEach(d => {
     });
   }
 });
-
-// Set crisp solid #0D0D0D launcher background color
-const bgXmlPath = path.join(resDir, 'values', 'ic_launcher_background.xml');
 if (fs.existsSync(path.join(resDir, 'values'))) {
-  fs.writeFileSync(bgXmlPath, '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0D0D0D</color>\n</resources>\n', 'utf8');
+  fs.writeFileSync(path.join(resDir, 'values', 'ic_launcher_background.xml'),
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0D0D0D</color>\n</resources>\n', 'utf8');
 }
 
-// 2. Patch MainActivity.java: High-Importance NotificationChannel (with sound + vibration) + Runtime Permissions + Native OnBackPressedCallback
+// 2. Patch MainActivity.java: Bulletproof Native Back Button (NEVER closes app unless JS returns "EXIT" on double-back at Home!)
 const mainAct = 'android/app/src/main/java/com/chateams/app/MainActivity.java';
 if (fs.existsSync(mainAct)) {
   const javaCode = `package com.chateams.app;
@@ -40,7 +37,6 @@ public class MainActivity extends BridgeActivity {
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
 
-    // Create High-Importance Outside-App Notification Channel with Sound & Vibration
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       NotificationChannel ch = new NotificationChannel(
         "chateams_messages",
@@ -53,7 +49,6 @@ public class MainActivity extends BridgeActivity {
       if (nm != null) nm.createNotificationChannel(ch);
     }
 
-    // Request runtime permissions for Notifications, Camera & Microphone
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       ActivityCompat.requestPermissions(this, new String[]{
         Manifest.permission.POST_NOTIFICATIONS,
@@ -69,17 +64,18 @@ public class MainActivity extends BridgeActivity {
       }, 101);
     }
 
-    // Proper Native Back Button Dispatch
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override
       public void handleOnBackPressed() {
         if (getBridge() != null && getBridge().getWebView() != null) {
           getBridge().getWebView().evaluateJavascript(
-            "(function(){ return window.handleAndroidBack ? window.handleAndroidBack() : false; })()",
-            result -> { if ("false".equals(result)) finish(); }
+            "(function(){ try { return window.handleAndroidBack ? window.handleAndroidBack() : 'HANDLED'; } catch(e) { return 'HANDLED'; } })()",
+            result -> {
+              if ("\"EXIT\"".equals(result)) {
+                finish();
+              }
+            }
           );
-        } else {
-          finish();
         }
       }
     });
@@ -87,13 +83,16 @@ public class MainActivity extends BridgeActivity {
 }
 `;
   fs.writeFileSync(mainAct, javaCode, 'utf8');
-  console.log('Patched MainActivity.java with NotificationChannel, Permissions & OnBackPressedCallback.');
+  console.log('Patched MainActivity.java with bulletproof double-back EXIT guard.');
 }
 
-// 3. Ensure all required AndroidManifest.xml permissions
+// 3. Patch AndroidManifest.xml: disable Android 14+ predictive back bypass + add permissions
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
 if (fs.existsSync(manifestPath)) {
   let xml = fs.readFileSync(manifestPath, 'utf8');
+  if (!xml.includes('enableOnBackInvokedCallback')) {
+    xml = xml.replace('<application', '<application android:enableOnBackInvokedCallback="false"');
+  }
   [
     'android.permission.INTERNET',
     'android.permission.POST_NOTIFICATIONS',
@@ -105,5 +104,5 @@ if (fs.existsSync(manifestPath)) {
     if (!xml.includes(p)) xml = xml.replace('<application', `    <uses-permission android:name="${p}" />\n    <application`);
   });
   fs.writeFileSync(manifestPath, xml, 'utf8');
-  console.log('Updated AndroidManifest.xml permissions.');
+  console.log('Updated AndroidManifest.xml with enableOnBackInvokedCallback=false + permissions.');
 }
