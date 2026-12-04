@@ -1,7 +1,7 @@
 {
   "name": "chateams",
-  "version": "5.0.0",
-  "description": "CHATEAMS \u2014 Messaging, HD Voice & Video Calls, Status & Cloud Sync",
+  "version": "6.0.0",
+  "description": "CHATEAMS \u2014 Pixar 3D Ultimate Edition",
   "private": true,
   "dependencies": {
     "@capacitor/core": "^6.1.2",

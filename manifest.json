@@ -1,12 +1,10 @@
 {
   "name": "CHATEAMS",
   "short_name": "CHATEAMS",
-  "description": "CHATEAMS \u2014 Messaging, HD Voice & Video Calls, Status & Cloud Sync",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F6F4FB",
-  "theme_color": "#F6F4FB",
-  "orientation": "any",
+  "background_color": "#1e1b4b",
+  "theme_color": "#1e1b4b",
   "icons": [
     {
       "src": "./icon-192.png",
