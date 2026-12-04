@@ -1915,8 +1915,18 @@
         </span>
       </button>
 
+      <button class="login-pill-btn" id="createGoogleAccountBtn" type="button" style="margin-top:10px;background:transparent;color:var(--ink);border:1.6px solid var(--line-strong);box-shadow:none;">
+        <span style="display:inline-flex;align-items:center;gap:10px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span>Create New Google Account</span>
+        </span>
+        <span class="login-arrow-dot" style="background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);">
+          <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+      </button>
+
       <div style="margin-top:14px;font-size:12.5px;color:var(--ink-muted);text-align:center;line-height:1.45;">
-        Select or create your Google Account directly.<br/>You can edit your display name anytime inside Profile.
+        Uses your device's Google accounts with 1 tap.<br/>Or tap Create New Google Account to add a fresh one.
       </div>
 
       <!-- Choose a Style Light / Dark Switcher (261292.jpg) -->
@@ -3394,11 +3404,82 @@
         initFirebaseSync("");
       }
 
-      // Wire Google Sign-In button (Android APK uses signInWithRedirect -> Google Account Picker -> returns straight into CHATEAMS!)
+      // Native Android Google Account Picker callbacks (CredentialManager -> Firebase signInWithCredential)
+      window.onNativeGoogleSignInSuccess = async function (payload) {
+        const gBtnEl = document.getElementById("googleSignInBtn");
+        const gTxtEl = document.getElementById("googleSignInText");
+        try {
+          if (!payload || !payload.idToken) {
+            showAuthError("Google Sign-In did not return a valid token. Please try again.");
+            return;
+          }
+          const db = ensureFirebaseApp();
+          if (!db || !window.firebase || !firebase.auth) {
+            showAuthError("Please check your internet connection and try again.");
+            return;
+          }
+          if (gTxtEl) gTxtEl.textContent = "Signing in...";
+          await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+          const cred = firebase.auth.GoogleAuthProvider.credential(payload.idToken);
+          const res = await firebase.auth().signInWithCredential(cred);
+          const userEmail = (res && res.user && res.user.email) || payload.email || "";
+          const userName = (res && res.user && res.user.displayName) || payload.displayName || (userEmail ? userEmail.split("@")[0] : "CHATEAMS User");
+          if (userEmail) {
+            completeSignIn(userName, userEmail);
+            showToast("Signed in with Google ✓");
+          } else {
+            showAuthError("Could not read your Google email. Please try again.");
+          }
+        } catch (err) {
+          showAuthError("Firebase Sign-In error: " + (err && err.message ? err.message : "Please try again."));
+        } finally {
+          if (gTxtEl) gTxtEl.textContent = "Continue with Google";
+          if (gBtnEl) gBtnEl.disabled = false;
+        }
+      };
+
+      window.onNativeGoogleSignInError = function (err) {
+        const gBtnEl = document.getElementById("googleSignInBtn");
+        const gTxtEl = document.getElementById("googleSignInText");
+        if (gTxtEl) gTxtEl.textContent = "Continue with Google";
+        if (gBtnEl) gBtnEl.disabled = false;
+        const code = (err && err.code) ? String(err.code) : "";
+        const msg = (err && err.message) ? String(err.message) : "";
+        if (code.includes("USER_CANCELED") || code.includes("CANCELED") || msg.toLowerCase().includes("cancel")) {
+          return;
+        }
+        if (code.includes("NO_CREDENTIAL") || msg.toLowerCase().includes("no credential")) {
+          showAuthError("No Google account found on this device. Tap 'Create New Google Account' below to add one.");
+          return;
+        }
+        showAuthError("Google Sign-In error: " + (msg || code || "Please try again."));
+      };
+
+      // Wire Create New Google Account button (opens native Android Add Account or system Chrome signup)
+      const createAccBtn = document.getElementById("createGoogleAccountBtn");
+      if (createAccBtn) {
+        createAccBtn.addEventListener("click", () => {
+          showAuthError("");
+          if (window.ChateamsNativeAuth && typeof window.ChateamsNativeAuth.createNewGoogleAccount === "function") {
+            window.ChateamsNativeAuth.createNewGoogleAccount();
+          } else {
+            window.open("https://accounts.google.com/signup", "_blank", "noopener");
+          }
+        });
+      }
+
+      // Wire Google Sign-In button (Android APK uses Native Credential Manager 1-tap Device Account Picker!)
       const gBtn = document.getElementById("googleSignInBtn");
       const gTxt = document.getElementById("googleSignInText");
       if (gBtn) {
         gBtn.addEventListener("click", async () => {
+          showAuthError("");
+          if (window.ChateamsNativeAuth && typeof window.ChateamsNativeAuth.signInWithGoogle === "function") {
+            if (gTxt) gTxt.textContent = "Choose Account...";
+            gBtn.disabled = true;
+            window.ChateamsNativeAuth.signInWithGoogle();
+            return;
+          }
           showAuthError("");
           const isCanvasSandbox = !location.protocol.startsWith("http") || location.href.startsWith("about:") || (window.self !== window.top);
           if (isCanvasSandbox) {
