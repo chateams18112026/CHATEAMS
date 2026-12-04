@@ -57,6 +57,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.webkit.CookieManager;
 import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -109,6 +110,12 @@ public class MainActivity extends BridgeActivity {
       ws.setMediaPlaybackRequiresUserGesture(false);
       ws.setJavaScriptEnabled(true);
       ws.setDomStorageEnabled(true);
+      ws.setJavaScriptCanOpenWindowsAutomatically(true);
+      String cleanUa = ws.getUserAgentString().replace("; wv", "").replace("Version/4.0 ", "");
+      ws.setUserAgentString(cleanUa);
+      CookieManager cm = CookieManager.getInstance();
+      cm.setAcceptCookie(true);
+      cm.setAcceptThirdPartyCookies(getBridge().getWebView(), true);
       getBridge().getWebView().setWebChromeClient(new WebChromeClient() {
         @Override
         public void onPermissionRequest(final PermissionRequest request) {

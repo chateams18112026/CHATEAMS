@@ -1,4 +1,4 @@
-name: Build CHATEAMS v14.0.0 Production APK
+name: Build CHATEAMS v19.0.0 Production APK
 on:
   push:
     branches: [ main, master ]
@@ -25,5 +25,5 @@ jobs:
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: CHATEAMS-v14.0.0-PRODUCTION-APK
+          name: CHATEAMS-v19.0.0-PRODUCTION-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
