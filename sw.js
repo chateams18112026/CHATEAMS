@@ -1,6 +1,13 @@
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  try {
+    const url = new URL(e.request.url);
+    if (url.origin !== self.location.origin) return;
+  } catch (err) { return; }
+  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+});
 
 self.addEventListener('push', event => {
   let data = { title: 'CHATEAMS', body: 'New message received' };

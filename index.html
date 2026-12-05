@@ -1880,6 +1880,89 @@
     .typing-dots-bubble span:nth-child(3) { animation-delay: 0.32s; }
 
       @keyframes statusProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  
+    /* === v20.0.0 LOCKED SIGNATURE LIME-YELLOW (#B6F03A) ACCENT SYSTEM (No Layout Changes, Default Fixed) === */
+    .mono-icon-btn.solid {
+      background: var(--lime) !important;
+      color: var(--lime-ink) !important;
+      border-color: var(--lime) !important;
+    }
+    .notif-count-dot {
+      background: var(--lime) !important;
+      color: var(--lime-ink) !important;
+      font-weight: 800 !important;
+    }
+    .dock-btn.active svg {
+      stroke: var(--lime) !important;
+    }
+    .seg-btn.active {
+      background: var(--lime) !important;
+      color: var(--lime-ink) !important;
+      font-weight: 800 !important;
+    }
+    .chip-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--lime) !important;
+    }
+    .settings-ico-wrap, .set-icon, .profile-badge-dot {
+      background: rgba(182, 240, 58, 0.22) !important;
+      border-color: rgba(182, 240, 58, 0.65) !important;
+    }
+    .status-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .status-action-btn:active { transform: scale(0.92); }
+    .status-action-btn.lime {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: var(--lime);
+    }
+    .status-setting-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-setting-pill svg { stroke: var(--ink); }
+    .lime-primary-btn {
+      background: var(--lime) !important;
+      color: var(--lime-ink) !important;
+      border-color: var(--lime) !important;
+      font-weight: 800 !important;
+    }
+    #settingsLayer .mono-row svg.ico,
+    #myProfileLayer .mono-row svg.ico {
+      background: rgba(182, 240, 58, 0.24);
+      padding: 4px;
+      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+    }
+    body.dark-mode #settingsLayer .mono-row svg.ico,
+    body.dark-mode #myProfileLayer .mono-row svg.ico {
+      background: rgba(182, 240, 58, 0.18);
+      stroke: var(--lime);
+    }
+
   </style>
 </head>
 <body>
@@ -1926,7 +2009,7 @@
       </button>
 
       <div style="margin-top:14px;font-size:12.5px;color:var(--ink-muted);text-align:center;line-height:1.45;">
-        Uses your device's Google accounts with 1 tap.<br/>Or tap Create New Google Account to add a fresh one. <span style="opacity:.6;">· v19.8.0</span>
+        Uses your device's Google accounts with 1 tap.<br/>Or tap Create New Google Account to add a fresh one. <span style="opacity:.6;">· v20.0.0</span>
       </div>
 
       <!-- Choose a Style Light / Dark Switcher (261292.jpg) -->
@@ -3006,23 +3089,39 @@
         right.innerHTML = "";
 
         if (page === "status") {
+          if (!state.statusSettings) {
+            state.statusSettings = { timing: "24h", privacy: "My Contacts", allowReplies: true, showViewers: true, hdUpload: true };
+          }
+          const stSet = state.statusSettings;
           title.textContent = "Status";
-          right.innerHTML = `<button class="chip-btn active" id="addStatusBtn">+ Update</button>`;
-          const mine = state.statuses.find(x => x.isMine) || { text: "Tap to add a 24h status update", time: "" };
+          right.innerHTML = `
+            <button class="status-setting-pill" id="openStatusSettingsBtn" type="button" title="Status Settings">
+              <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </button>`;
+          const mine = state.statuses.find(x => x.isMine) || { text: `Tap + or camera · ${stSet.timing} · ${stSet.privacy}`, time: "" };
           const recent = state.statuses.filter(x => !x.isMine && !x.seen);
           const viewed = state.statuses.filter(x => !x.isMine && x.seen);
           body.innerHTML = `
             <div class="mono-card">
-              <button class="mono-row" id="myStatusTrigger">
-                <div style="display:flex;align-items:center;gap:12px;">
-                  <div class="peep-avatar-ring" style="border-color:var(--ink);"><img class="ink-art" src="${state.profile.avatar}" alt="" /></div>
-                  <div>
+              <div class="mono-row" style="justify-content:space-between;gap:10px;cursor:default;">
+                <div id="myStatusTrigger" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer;">
+                  <div class="peep-avatar-ring" style="border:2px solid var(--lime);"><img class="ink-art" src="${state.profile.avatar}" alt="" /></div>
+                  <div style="min-width:0;">
                     <div style="font-weight:800;">My Status</div>
-                    <div style="font-size:12px;color:var(--ink-muted);">${esc(mine.text)} · ${esc(mine.time)}</div>
+                    <div style="font-size:12px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(mine.text)}${mine.time ? " · " + esc(mine.time) : ""}</div>
                   </div>
                 </div>
-                <span class="chip-btn active">Add</span>
-              </button>
+                <div style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0;">
+                  <button type="button" class="status-action-btn" id="myStatusCameraBtn" title="Camera Status" aria-label="Camera Status">
+                    <svg class="ico" style="width:17px;height:17px;" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </button>
+                  <button type="button" class="status-action-btn lime" id="myStatusPlusBtn" title="Add Status" aria-label="Add Status">
+                    <svg class="ico" style="width:18px;height:18px;stroke:#0D0D0D;" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+              </div>
+              <input id="directStatusCamInp" type="file" accept="image/*,video/*" capture="environment" style="display:none;" />
             </div>
             <div class="sec-label">Recent Updates (${recent.length})</div>
             <div class="mono-card">
@@ -4322,11 +4421,16 @@
           state.profile.phone = document.getElementById("edPhone").value.trim();
           state.profile.email = document.getElementById("edEmail").value.trim();
           persistAll(); renderMyProfile(); showToast("Account saved");
-        } else if (e.target.closest("#addStatusBtn")) openStatusComposer();
+        } else if (e.target.closest("#openStatusSettingsBtn")) openStatusSettingsModal();
         else if (e.target.closest("#markReadBtn")) { state.notifications.forEach(n => n.unread = false); renderNotifBadge(); openSubPage("notifications", state.subFrom); }
       });
 
       document.getElementById("subPageBody").addEventListener("click", (e) => {
+        if (e.target.closest("#myStatusPlusBtn")) { openStatusComposer(); return; }
+        if (e.target.closest("#myStatusCameraBtn")) {
+          openStatusComposer(true);
+          return;
+        }
         if (e.target.closest("#myStatusTrigger")) { openStatusComposer(); return; }
         const vst = e.target.closest("[data-view-status]");
         if (vst) {
@@ -4398,7 +4502,58 @@
       let pendingStatusMedia = null; // { kind: 'photo'|'video', url, dur }
       let pendingStatusDur = 60;
 
-      function openStatusComposer() {
+      function openStatusSettingsModal() {
+        if (!state.statusSettings) {
+          state.statusSettings = { timing: "24h", privacy: "My Contacts", allowReplies: true, showViewers: true, hdUpload: true };
+        }
+        const s = state.statusSettings;
+        const timings = ["12h", "24h", "48h"];
+        const privacies = ["My Contacts", "Close Friends Only", "My Contacts Except...", "Only Share With..."];
+        actionModalBox.innerHTML = `
+          <div class="editorial-title" style="font-size:18px;font-weight:800;margin-bottom:4px;">Status Settings</div>
+          <div style="font-size:12px;color:var(--ink-muted);margin-bottom:12px;">Control your status expiry timing, audience privacy, and replies.</div>
+
+          <div style="font-size:11.5px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Status Timing (Auto-Expire)</div>
+          <div class="seg-group" style="width:100%;margin-bottom:12px;">
+            ${timings.map(t => `<button type="button" class="seg-btn ${s.timing === t ? "active" : ""}" data-st-timing="${t}" style="flex:1;">${t === "12h" ? "12 Hours" : t === "24h" ? "24 Hours" : "48 Hours"}</button>`).join("")}
+          </div>
+
+          <div style="font-size:11.5px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Status Privacy</div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
+            ${privacies.map(p => `
+              <button type="button" class="chip-btn ${s.privacy === p ? "lime-primary-btn" : ""}" data-st-privacy="${esc(p)}" style="justify-content:space-between;width:100%;padding:9px 12px;text-align:left;">
+                <span>${esc(p)}</span>
+                <span>${s.privacy === p ? "✓" : ""}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="mono-card" style="margin-bottom:12px;">
+            <div class="mono-row" style="padding:10px 12px;">
+              <div><div style="font-weight:700;font-size:13.5px;">Allow Status Replies</div><div style="font-size:11.5px;color:var(--ink-muted);">Friends can reply directly to your status</div></div>
+              <button type="button" class="mono-toggle ${s.allowReplies ? "on" : ""}" data-st-tog="allowReplies"></button>
+            </div>
+            <div class="mono-row" style="padding:10px 12px;">
+              <div><div style="font-weight:700;font-size:13.5px;">Show Viewers List</div><div style="font-size:11.5px;color:var(--ink-muted);">See who viewed your status updates</div></div>
+              <button type="button" class="mono-toggle ${s.showViewers ? "on" : ""}" data-st-tog="showViewers"></button>
+            </div>
+            <div class="mono-row" style="padding:10px 12px;">
+              <div><div style="font-weight:700;font-size:13.5px;">HD Media Quality</div><div style="font-size:11.5px;color:var(--ink-muted);">Upload crisp photos & 60s videos</div></div>
+              <button type="button" class="mono-toggle ${s.hdUpload ? "on" : ""}" data-st-tog="hdUpload"></button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="chip-btn lime-primary-btn" id="saveStatusSettingsBtn">Done</button>
+          </div>
+        `;
+        actionModal.classList.add("open");
+      }
+
+      function openStatusComposer(autoOpenCamera) {
+        if (!state.statusSettings) {
+          state.statusSettings = { timing: "24h", privacy: "My Contacts", allowReplies: true, showViewers: true, hdUpload: true };
+        }
         pendingStatusMedia = null;
         pendingStatusDur = 60;
         const contactChips = state.chats
@@ -4408,7 +4563,7 @@
           .join("");
 
         actionModalBox.innerHTML = `
-          <div class="editorial-title" style="font-size:18px;font-weight:800;margin-bottom:8px;">New Status (24h · Up to 60s)</div>
+          <div class="editorial-title" style="font-size:18px;font-weight:800;margin-bottom:8px;">New Status (${esc(state.statusSettings.timing)} · ${esc(state.statusSettings.privacy)})</div>
           <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <button type="button" class="chip-btn active" id="pickStatusMediaBtn" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;">
               <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
@@ -4438,6 +4593,15 @@
           </div>
         `;
         actionModal.classList.add("open");
+        if (autoOpenCamera) {
+          setTimeout(() => {
+            const inp = document.getElementById("statusMediaFileInp");
+            if (inp) {
+              inp.setAttribute("capture", "environment");
+              inp.click();
+            }
+          }, 80);
+        }
       }
 
       // Friends & Groups panels interactions
@@ -4504,12 +4668,30 @@
             <div class="mono-field"><input id="newChatHandleInp" type="text" placeholder="@Username (e.g. @friend)" /></div>
           </div>
           <div id="newChatSearchErr" style="color:var(--danger);font-size:12px;font-weight:600;min-height:16px;margin-bottom:6px;"></div>
+              <div id="chateamsUserDir" style="margin:6px 0 10px;max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
           <div style="display:flex;gap:8px;justify-content:flex-end;">
             <button class="chip-btn" id="cancelModBtn">Cancel</button>
             <button class="chip-btn active" id="confirmNewChatBtn">Search & Chat</button>
           </div>
         `;
         actionModal.classList.add("open");
+          (async () => {
+            const dirEl = document.getElementById("chateamsUserDir");
+            if (!dirEl) return;
+            dirEl.innerHTML = '<div style="font-size:11.5px;color:var(--ink-muted);">Loading CHATEAMS users...</div>';
+            try {
+              const myK = getMyUserKey();
+              const users = (await restListUsers()).filter(u => normalizeUserKey(u.key) !== myK);
+              if (!users.length) {
+                dirEl.innerHTML = '<div style="font-size:11.5px;color:var(--ink-muted);">No other CHATEAMS users synced yet.</div>';
+                return;
+              }
+              dirEl.innerHTML = '<div style="font-size:11px;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.4px;">On CHATEAMS (Tap to chat)</div>' +
+                users.map(u => `<button type="button" class="chip-btn" data-quick-user="${escapeHtml(u.key)}" data-quick-name="${escapeHtml(u.name || u.key)}" data-quick-av="${escapeHtml(u.avatarPhoto || u.avatarKey || 'ind_man_polo')}" style="justify-content:space-between;width:100%;padding:9px 12px;text-align:left;"><span style="font-weight:700;">${escapeHtml(u.name || u.key)}</span><span style="font-size:11.5px;color:var(--ink-muted);">@${escapeHtml(u.key)}</span></button>`).join("");
+            } catch (err) {
+              dirEl.innerHTML = '<div style="font-size:11.5px;color:#B42318;">Directory error: ' + escapeHtml(err && err.message ? err.message : "check rules") + '</div>';
+            }
+          })();
       });
 
       actionModal.addEventListener("click", (e) => {
@@ -4602,6 +4784,35 @@
         } else if (e.target.closest("#confirmNewGrpBtn")) {
           const n = document.getElementById("newGrpName").value.trim();
           if (n) { const id = "g_" + Date.now(); state.chats.unshift({ id, name: n, isGroup: true, groupType: "private", inviteLink: "https://chateams.app/join/" + id.slice(-5), members: [{ name: "Rooban (You)", role: "Admin", avatar: state.profile.avatar }], unread: 0, muted: false, translateLang: "off", disappearing: "Off", avatar: P.ind_man_jacket, time: "Now", messages: [] }); actionModal.classList.remove("open"); persistAll(); openHomeDockTab("chats"); selectChat(id); }
+        } else if (e.target.closest("[data-st-timing]")) {
+          if (!state.statusSettings) state.statusSettings = { timing: "24h", privacy: "My Contacts", allowReplies: true, showViewers: true, hdUpload: true };
+          state.statusSettings.timing = e.target.closest("[data-st-timing]").dataset.stTiming;
+          persistAll();
+          openStatusSettingsModal();
+        } else if (e.target.closest("[data-st-privacy]")) {
+          if (!state.statusSettings) state.statusSettings = { timing: "24h", privacy: "My Contacts", allowReplies: true, showViewers: true, hdUpload: true };
+          state.statusSettings.privacy = e.target.closest("[data-st-privacy]").dataset.stPrivacy;
+          persistAll();
+          openStatusSettingsModal();
+        } else if (e.target.closest("[data-st-tog]")) {
+          if (!state.statusSettings) state.statusSettings = { timing: "24h", privacy: "My Contacts", allowReplies: true, showViewers: true, hdUpload: true };
+          const k = e.target.closest("[data-st-tog]").dataset.stTog;
+          state.statusSettings[k] = !state.statusSettings[k];
+          persistAll();
+          openStatusSettingsModal();
+        } else if (e.target.closest("#saveStatusSettingsBtn")) {
+          persistAll();
+          actionModal.classList.remove("open");
+          if (state.subPage === "status") openSubPage("status", state.subFrom);
+          showToast("Status settings saved ✓");
+        } else if (e.target.closest("[data-quick-user]")) {
+          const qb = e.target.closest("[data-quick-user]");
+          const c = getOrCreateFirestoreChat(qb.dataset.quickUser, qb.dataset.quickName, qb.dataset.quickAv);
+          actionModal.classList.remove("open");
+          persistAll();
+          openHomeDockTab("chats");
+          selectChat(c.id);
+          showToast((qb.dataset.quickName || qb.dataset.quickUser) + " connected ✓");
         } else if (e.target.closest("#confirmNewChatBtn")) {
           const emailQ = (document.getElementById("newChatEmailInp") && document.getElementById("newChatEmailInp").value.trim()) || "";
           const userQ = (document.getElementById("newChatHandleInp") && document.getElementById("newChatHandleInp").value.trim()) || "";
@@ -4804,8 +5015,11 @@
           if (!firebase.apps || !firebase.apps.length) {
             firebase.initializeApp(FIREBASE_CONFIG);
           }
+          if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform() && navigator.serviceWorker) {
+            navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+          }
           fbDb = firebase.firestore();
-          try { fbDb.settings({ experimentalForceLongPolling: true, useFetchStreams: false }); } catch (e) {}
+          try { fbDb.settings({ experimentalAutoDetectLongPolling: true }); } catch (e) {}
           return fbDb;
         } catch (e) {
           return { __error: (e && (e.code || e.message)) ? String(e.code || e.message) : "firestore-error" };
@@ -4861,32 +5075,91 @@
         return c;
       }
 
+      const FS_REST_BASE = "https://firestore.googleapis.com/v1/projects/chateams1811/databases/(default)/documents";
+
+      async function getFbIdToken() {
+        try {
+          if (window.firebase && firebase.auth && firebase.auth().currentUser) {
+            return await firebase.auth().currentUser.getIdToken();
+          }
+        } catch (e) {}
+        return "";
+      }
+
+      function parseFsDoc(docJson) {
+        if (!docJson || !docJson.fields) return null;
+        const f = docJson.fields;
+        const str = (k) => (f[k] && (f[k].stringValue !== undefined ? f[k].stringValue : (f[k].integerValue || ""))) || "";
+        const num = (k) => (f[k] && f[k].integerValue !== undefined ? Number(f[k].integerValue) : 0);
+        const bool = (k) => Boolean(f[k] && f[k].booleanValue);
+        const docId = docJson.name ? docJson.name.split("/").pop() : str("key");
+        return {
+          key: str("key") || docId,
+          handle: str("handle") || ("@" + docId),
+          name: str("name") || docId,
+          email: str("email"),
+          phone: str("phone"),
+          avatarKey: str("avatarKey") || "ind_man_polo",
+          avatarPhoto: str("avatarPhoto") || "",
+          online: bool("online"),
+          updatedAt: num("updatedAt")
+        };
+      }
+
+      async function restSaveUserProfile(myKey, profilePayload) {
+        const token = await getFbIdToken();
+        const headers = { "Content-Type": "application/json" };
+        if (token) headers["Authorization"] = "Bearer " + token;
+        const fields = {
+          key: { stringValue: String(profilePayload.key || myKey) },
+          handle: { stringValue: String(profilePayload.handle || ("@" + myKey)) },
+          name: { stringValue: String(profilePayload.name || myKey) },
+          email: { stringValue: String(profilePayload.email || "") },
+          phone: { stringValue: String(profilePayload.phone || "") },
+          avatarKey: { stringValue: String(profilePayload.avatarKey || "ind_man_polo") },
+          online: { booleanValue: true },
+          updatedAt: { integerValue: String(Date.now()) }
+        };
+        const url = `${FS_REST_BASE}/users/${encodeURIComponent(myKey)}`;
+        const resp = await fetch(url, { method: "PATCH", headers, body: JSON.stringify({ fields }) });
+        if (!resp.ok) {
+          let errMsg = "HTTP " + resp.status;
+          try { const j = await resp.json(); if (j && j.error && j.error.message) errMsg = j.error.message; } catch (e) {}
+          throw new Error(errMsg);
+        }
+        return await resp.json();
+      }
+
+      async function restListUsers() {
+        const token = await getFbIdToken();
+        const headers = {};
+        if (token) headers["Authorization"] = "Bearer " + token;
+        const resp = await fetch(`${FS_REST_BASE}/users?pageSize=50`, { headers });
+        if (!resp.ok) {
+          let errMsg = "HTTP " + resp.status;
+          try { const j = await resp.json(); if (j && j.error && j.error.message) errMsg = j.error.message; } catch (e) {}
+          throw new Error(errMsg);
+        }
+        const data = await resp.json();
+        return (data.documents || []).map(parseFsDoc).filter(Boolean);
+      }
+
       async function lookupFirestoreUser(rawQuery) {
-        const db = ensureFirebaseApp();
         const qClean = normalizeUserKey(rawQuery);
         const qLower = String(rawQuery || "").trim().toLowerCase();
         const qDigits = String(rawQuery || "").replace(/[^0-9]/g, "");
-        if (!db) return null;
+        const directKey = qLower.includes("@") && qLower.includes(".") ? normalizeUserKey(qLower.split("@")[0]) : qClean;
         try {
-          // 1. Direct lookup by doc key (@handle or email prefix)
-          const directKey = qLower.includes("@") && qLower.includes(".") ? normalizeUserKey(qLower.split("@")[0]) : qClean;
-          if (directKey) {
-            const d = await db.collection("users").doc(directKey).get();
-            if (d.exists) return d.data();
-          }
-          // 2. Lookup by exact email
-          if (qLower.includes("@") && qLower.includes(".")) {
-            const snap = await db.collection("users").where("email", "==", qLower).limit(1).get();
-            if (!snap.empty) return snap.docs[0].data();
-          }
-          // 3. Lookup by phone digits
-          if (qDigits.length >= 7) {
-            const snap = await db.collection("users").where("phone", "==", qDigits).limit(1).get();
-            if (!snap.empty) return snap.docs[0].data();
-          }
-          return null;
+          const allUsers = await restListUsers();
+          const match = allUsers.find(u => {
+            const uk = normalizeUserKey(u.key || u.handle);
+            const ue = String(u.email || "").trim().toLowerCase();
+            const up = String(u.phone || "").replace(/[^0-9]/g, "");
+            return (directKey && uk === directKey) || (qLower && ue === qLower) || (qDigits.length >= 7 && up === qDigits);
+          });
+          return match || null;
         } catch (e) {
-          return null;
+          return { __error: (e && e.message) ? String(e.message) : "firestore-error" };
         }
       }
 
@@ -5049,12 +5322,13 @@
           updatedAt: Date.now()
         };
         if (passHash) profilePayload.passHash = passHash;
-        db.collection("users").doc(myKey).set(profilePayload, { merge: true }).then(() => {
+        restSaveUserProfile(myKey, profilePayload).then(() => {
           setNetUI(true, "Cloud Sync · @" + myKey);
         }).catch((err) => {
-          const code = (err && (err.code || err.message)) ? String(err.code || err.message) : "sync-failed";
+          const code = (err && err.message) ? String(err.message).slice(0, 42) : "sync-failed";
           setNetUI(false, "Sync Error · " + code);
         });
+        try { db.collection("users").doc(myKey).set(profilePayload, { merge: true }).catch(() => {}); } catch (e) {}
 
         // 2. Subscribe to all chats involving myKey (auto-discovers incoming messages from new contacts!)
         if (unsubChatsList) { try { unsubChatsList(); } catch (e) {} }

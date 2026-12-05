@@ -1,7 +1,7 @@
 {
   "name": "chateams",
-  "version": "19.8.0",
-  "description": "CHATEAMS v19.8.0 \u2014 Android WebView Firestore Long-Polling Fix + 1-Tap CHATEAMS User Directory",
+  "version": "20.0.0",
+  "description": "CHATEAMS v20.0.0 \u2014 Status Settings (Timing & Privacy), Plus+Camera Status Actions & Signature Lime-Yellow Accents",
   "license": "MIT",
   "dependencies": {
     "@capacitor/core": "^6.0.0",
