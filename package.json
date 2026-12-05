@@ -1,7 +1,7 @@
 {
   "name": "chateams",
-  "version": "20.1.0",
-  "description": "CHATEAMS v20.0.0 \u2014 Status Settings (Timing & Privacy), Plus+Camera Status Actions & Signature Lime-Yellow Accents",
+  "version": "20.2.0",
+  "description": "CHATEAMS v20.2.0 \u2014 Native File/Photo/Video Picker Fix, Full-Screen Portrait Incoming Call & Status Media Fix",
   "license": "MIT",
   "dependencies": {
     "@capacitor/core": "^6.0.0",

@@ -227,7 +227,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.webkit.CookieManager;
 import android.webkit.PermissionRequest;
-import android.webkit.WebChromeClient;
+import com.getcapacitor.BridgeWebChromeClient;
 import android.webkit.WebSettings;
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.app.ActivityCompat;
@@ -282,7 +282,7 @@ public class MainActivity extends BridgeActivity {
       CookieManager cm = CookieManager.getInstance();
       cm.setAcceptCookie(true);
       cm.setAcceptThirdPartyCookies(getBridge().getWebView(), true);
-      getBridge().getWebView().setWebChromeClient(new WebChromeClient() {
+      getBridge().getWebView().setWebChromeClient(new BridgeWebChromeClient(getBridge()) {
         @Override
         public void onPermissionRequest(final PermissionRequest request) {
           runOnUiThread(() -> request.grant(request.getResources()));
@@ -327,7 +327,9 @@ if (fs.existsSync(manifestPath)) {
     'android.permission.VIBRATE',
     'android.permission.CAMERA',
     'android.permission.RECORD_AUDIO',
-    'android.permission.MODIFY_AUDIO_SETTINGS'
+    'android.permission.MODIFY_AUDIO_SETTINGS',
+    'android.permission.READ_MEDIA_IMAGES',
+    'android.permission.READ_MEDIA_VIDEO'
   ].forEach(p => {
     if (!xml.includes(p)) xml = xml.replace('<application', `    <uses-permission android:name="${p}" />\n    <application`);
   });
