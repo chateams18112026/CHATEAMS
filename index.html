@@ -2009,7 +2009,7 @@
       </button>
 
       <div style="margin-top:14px;font-size:12.5px;color:var(--ink-muted);text-align:center;line-height:1.45;">
-        Uses your device's Google accounts with 1 tap.<br/>Or tap Create New Google Account to add a fresh one. <span style="opacity:.6;">· v20.0.0</span>
+        Uses your device's Google accounts with 1 tap.<br/>Or tap Create New Google Account to add a fresh one. <span style="opacity:.6;">· v20.1.0</span>
       </div>
 
       <!-- Choose a Style Light / Dark Switcher (261292.jpg) -->
@@ -5079,8 +5079,19 @@
 
       async function getFbIdToken() {
         try {
-          if (window.firebase && firebase.auth && firebase.auth().currentUser) {
-            return await firebase.auth().currentUser.getIdToken();
+          ensureFirebaseApp();
+          if (window.firebase && firebase.auth) {
+            let u = firebase.auth().currentUser;
+            if (!u) {
+              u = await new Promise((resolve) => {
+                let done = false;
+                const t = setTimeout(() => { if (!done) { done = true; resolve(firebase.auth().currentUser || null); } }, 2500);
+                const unsub = firebase.auth().onAuthStateChanged((user) => {
+                  if (user && !done) { done = true; clearTimeout(t); try { unsub(); } catch (e) {} resolve(user); }
+                });
+              });
+            }
+            if (u) return await u.getIdToken();
           }
         } catch (e) {}
         return "";
@@ -5120,7 +5131,7 @@
           online: { booleanValue: true },
           updatedAt: { integerValue: String(Date.now()) }
         };
-        const url = `${FS_REST_BASE}/users/${encodeURIComponent(myKey)}`;
+        const url = `${FS_REST_BASE}/users/${encodeURIComponent(myKey)}?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`;
         const resp = await fetch(url, { method: "PATCH", headers, body: JSON.stringify({ fields }) });
         if (!resp.ok) {
           let errMsg = "HTTP " + resp.status;
@@ -5134,7 +5145,7 @@
         const token = await getFbIdToken();
         const headers = {};
         if (token) headers["Authorization"] = "Bearer " + token;
-        const resp = await fetch(`${FS_REST_BASE}/users?pageSize=50`, { headers });
+        const resp = await fetch(`${FS_REST_BASE}/users?pageSize=50&key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`, { headers });
         if (!resp.ok) {
           let errMsg = "HTTP " + resp.status;
           try { const j = await resp.json(); if (j && j.error && j.error.message) errMsg = j.error.message; } catch (e) {}
