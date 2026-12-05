@@ -15,14 +15,12 @@ const resDir = 'android/app/src/main/res';
   }
 });
 
-// Remove default Capacitor vector foregrounds that override our PNG icons on Android 8-15
 [
   path.join(resDir, 'drawable', 'ic_launcher_foreground.xml'),
   path.join(resDir, 'drawable-v24', 'ic_launcher_foreground.xml'),
   path.join(resDir, 'drawable', 'ic_launcher_background.xml')
 ].forEach(p => { if (fs.existsSync(p)) fs.unlinkSync(p); });
 
-// Set solid #0D0D0D adaptive icon background color
 if (fs.existsSync(path.join(resDir, 'values'))) {
   fs.writeFileSync(
     path.join(resDir, 'values', 'ic_launcher_background.xml'),
@@ -31,7 +29,6 @@ if (fs.existsSync(path.join(resDir, 'values'))) {
   );
 }
 
-// Point mipmap-anydpi-v26/ic_launcher.xml & ic_launcher_round.xml directly to custom CHATEAMS PNG foreground
 const anydpiDir = path.join(resDir, 'mipmap-anydpi-v26');
 fs.mkdirSync(anydpiDir, { recursive: true });
 const adaptiveXml = `<?xml version="1.0" encoding="utf-8"?>
@@ -44,7 +41,7 @@ fs.writeFileSync(path.join(anydpiDir, 'ic_launcher.xml'), adaptiveXml, 'utf8');
 fs.writeFileSync(path.join(anydpiDir, 'ic_launcher_round.xml'), adaptiveXml, 'utf8');
 console.log('Installed CHATEAMS Adaptive Launcher Icon for Android 8-15.');
 
-// 2. Copy fixed debug keystore & patch android/app/build.gradle with permanent signingConfig + Credential Manager dependencies
+// 2. Copy permanent debug keystore & append signingConfig + Credential Manager dependencies to android/app/build.gradle
 if (fs.existsSync('chateams-debug.keystore')) {
   fs.copyFileSync('chateams-debug.keystore', 'android/app/chateams-debug.keystore');
   console.log('Copied permanent chateams-debug.keystore into android/app/.');
@@ -53,10 +50,11 @@ if (fs.existsSync('chateams-debug.keystore')) {
 const appBuildGradle = 'android/app/build.gradle';
 if (fs.existsSync(appBuildGradle)) {
   let gradle = fs.readFileSync(appBuildGradle, 'utf8');
-
-  // Add permanent debug signingConfig so SHA-1 stays identical across every GitHub Actions build
   if (!gradle.includes('chateams-debug.keystore')) {
-    const signingBlock = `    signingConfigs {
+    gradle += `
+
+android {
+    signingConfigs {
         debug {
             storeFile file('chateams-debug.keystore')
             storePassword 'chateams1811'
@@ -64,56 +62,34 @@ if (fs.existsSync(appBuildGradle)) {
             keyPassword 'chateams1811'
         }
     }
-    buildTypes {`;
-    gradle = gradle.replace(/\bbuildTypes\s*\{/, signingBlock.trim());
+}
+`;
   }
-
-  // Add Android Jetpack Credential Manager + Google Identity Services dependencies for Native 1-Tap Account Picker
   if (!gradle.includes('androidx.credentials:credentials:')) {
-    const credDeps = `    implementation "androidx.credentials:credentials:1.3.0"
+    gradle += `
+
+dependencies {
+    implementation "androidx.credentials:credentials:1.3.0"
     implementation "androidx.credentials:credentials-play-services-auth:1.3.0"
     implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
-}`;
-    const lastBrace = gradle.lastIndexOf('}');
-    if (lastBrace !== -1) {
-      // Insert inside dependencies { ... }
-      const depIdx = gradle.indexOf('dependencies {');
-      if (depIdx !== -1) {
-        const depClose = gradle.indexOf('}', depIdx);
-        if (depClose !== -1) {
-          gradle = gradle.slice(0, depClose) + '\n    implementation "androidx.credentials:credentials:1.3.0"\n    implementation "androidx.credentials:credentials-play-services-auth:1.3.0"\n    implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"\n' + gradle.slice(depClose);
-        }
-      }
-    }
+}
+`;
   }
   fs.writeFileSync(appBuildGradle, gradle, 'utf8');
-  console.log('Patched android/app/build.gradle with permanent signingConfig + Credential Manager dependencies.');
+  console.log('Updated android/app/build.gradle with permanent signingConfig + Credential Manager dependencies.');
 }
 
-// 3. Patch MainActivity.java with:
-//    - Native Android Google Account Picker (CredentialManager + GetSignInWithGoogleOption)
-//    - Native Add/Create Google Account launcher (Settings.ACTION_ADD_ACCOUNT + Chrome fallback)
-//    - WebChromeClient Camera & Mic grant + top-priority Back handler + NotificationChannel
-const mainAct = 'android/app/src/main/java/com/chateams/app/MainActivity.java';
-if (fs.existsSync(mainAct)) {
-  const javaCode = `package com.chateams.app;
+// 3. Create official Capacitor Plugin: ChateamsAuthPlugin.java
+const javaDir = 'android/app/src/main/java/com/chateams/app';
+fs.mkdirSync(javaDir, { recursive: true });
 
-import android.Manifest;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
+const pluginJava = `package com.chateams.app;
+
+import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
 import android.provider.Settings;
-import android.webkit.CookieManager;
-import android.webkit.JavascriptInterface;
-import android.webkit.PermissionRequest;
-import android.webkit.WebChromeClient;
-import android.webkit.WebSettings;
-import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
-import androidx.core.app.ActivityCompat;
 import androidx.credentials.Credential;
 import androidx.credentials.CredentialManager;
 import androidx.credentials.CredentialManagerCallback;
@@ -121,21 +97,129 @@ import androidx.credentials.CustomCredential;
 import androidx.credentials.GetCredentialRequest;
 import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.GetCredentialException;
-import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import org.json.JSONObject;
 
-public class MainActivity extends BridgeActivity {
+@CapacitorPlugin(name = "ChateamsAuth")
+public class ChateamsAuthPlugin extends Plugin {
   private static final String GOOGLE_WEB_CLIENT_ID = "56399299650-d9fgjvannp5emf7ljtcqrj4dsbv3nmr2.apps.googleusercontent.com";
-  private OnBackPressedCallback chateamsBackCallback;
-  private boolean nativeAuthAttached = false;
   private final ExecutorService authExecutor = Executors.newSingleThreadExecutor();
 
+  @PluginMethod
+  public void signInWithGoogle(final PluginCall call) {
+    final Activity activity = getActivity();
+    if (activity == null) {
+      call.reject("Activity unavailable", "NO_ACTIVITY");
+      return;
+    }
+
+    activity.runOnUiThread(() -> {
+      try {
+        CredentialManager credentialManager = CredentialManager.create(activity);
+        GetSignInWithGoogleOption googleOption = new GetSignInWithGoogleOption.Builder(GOOGLE_WEB_CLIENT_ID)
+          .build();
+        GetCredentialRequest request = new GetCredentialRequest.Builder()
+          .addCredentialOption(googleOption)
+          .build();
+
+        credentialManager.getCredentialAsync(
+          activity,
+          request,
+          null,
+          authExecutor,
+          new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+            @Override
+            public void onResult(@NonNull GetCredentialResponse result) {
+              try {
+                Credential credential = result.getCredential();
+                if (credential instanceof CustomCredential &&
+                    GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(credential.getType())) {
+                  GoogleIdTokenCredential googleCred = GoogleIdTokenCredential.createFrom(credential.getData());
+                  JSObject ret = new JSObject();
+                  ret.put("idToken", googleCred.getIdToken());
+                  ret.put("email", googleCred.getId());
+                  ret.put("displayName", googleCred.getDisplayName() != null ? googleCred.getDisplayName() : "");
+                  ret.put("photoUrl", googleCred.getProfilePictureUri() != null ? googleCred.getProfilePictureUri().toString() : "");
+                  call.resolve(ret);
+                } else {
+                  call.reject("Unexpected credential type", "UNEXPECTED_CREDENTIAL");
+                }
+              } catch (Exception ex) {
+                call.reject(ex.getMessage() != null ? ex.getMessage() : "Credential parse error", "PARSE_ERROR");
+              }
+            }
+
+            @Override
+            public void onError(@NonNull GetCredentialException e) {
+              call.reject(e.getMessage() != null ? e.getMessage() : "Google Sign-In failed", e.getType());
+            }
+          }
+        );
+      } catch (Exception ex) {
+        call.reject(ex.getMessage() != null ? ex.getMessage() : "Failed to launch Google Picker", "LAUNCH_ERROR");
+      }
+    });
+  }
+
+  @PluginMethod
+  public void createNewGoogleAccount(final PluginCall call) {
+    final Activity activity = getActivity();
+    if (activity == null) {
+      call.reject("Activity unavailable", "NO_ACTIVITY");
+      return;
+    }
+    activity.runOnUiThread(() -> {
+      try {
+        Intent addAcc = new Intent(Settings.ACTION_ADD_ACCOUNT);
+        addAcc.putExtra(Settings.EXTRA_ACCOUNT_TYPES, new String[]{"com.google"});
+        activity.startActivity(addAcc);
+        call.resolve();
+      } catch (Exception ex) {
+        try {
+          Intent browser = new Intent(Intent.ACTION_VIEW, Uri.parse("https://accounts.google.com/signup"));
+          activity.startActivity(browser);
+          call.resolve();
+        } catch (Exception ex2) {
+          call.reject("Could not open account creation", "OPEN_FAILED");
+        }
+      }
+    });
+  }
+}
+`;
+fs.writeFileSync(path.join(javaDir, 'ChateamsAuthPlugin.java'), pluginJava, 'utf8');
+console.log('Created ChateamsAuthPlugin.java.');
+
+// 4. Patch MainActivity.java: register ChateamsAuthPlugin BEFORE super.onCreate() so it is 100% available on page load!
+const mainAct = path.join(javaDir, 'MainActivity.java');
+const javaCode = `package com.chateams.app;
+
+import android.Manifest;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.webkit.CookieManager;
+import android.webkit.PermissionRequest;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import androidx.activity.OnBackPressedCallback;
+import androidx.core.app.ActivityCompat;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+  private OnBackPressedCallback chateamsBackCallback;
+
   @Override
-  protected void onCreate(Bundle savedInstanceState) {
+  public void onCreate(Bundle savedInstanceState) {
+    registerPlugin(ChateamsAuthPlugin.class);
     super.onCreate(savedInstanceState);
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -166,91 +250,6 @@ public class MainActivity extends BridgeActivity {
     }
   }
 
-  private void dispatchJs(final String js) {
-    runOnUiThread(() -> {
-      if (getBridge() != null && getBridge().getWebView() != null) {
-        getBridge().getWebView().evaluateJavascript(js, null);
-      }
-    });
-  }
-
-  private void notifyAuthError(String code, String message) {
-    try {
-      JSONObject err = new JSONObject();
-      err.put("code", code != null ? code : "ERROR");
-      err.put("message", message != null ? message : "Sign-in failed");
-      dispatchJs("window.onNativeGoogleSignInError && window.onNativeGoogleSignInError(" + err.toString() + ");");
-    } catch (Exception ignored) {}
-  }
-
-  public class NativeAuthBridge {
-    @JavascriptInterface
-    public void signInWithGoogle() {
-      runOnUiThread(() -> {
-        try {
-          CredentialManager credentialManager = CredentialManager.create(MainActivity.this);
-          GetSignInWithGoogleOption googleOption = new GetSignInWithGoogleOption.Builder(GOOGLE_WEB_CLIENT_ID)
-            .build();
-          GetCredentialRequest request = new GetCredentialRequest.Builder()
-            .addCredentialOption(googleOption)
-            .build();
-
-          credentialManager.getCredentialAsync(
-            MainActivity.this,
-            request,
-            null,
-            authExecutor,
-            new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
-              @Override
-              public void onResult(@NonNull GetCredentialResponse result) {
-                try {
-                  Credential credential = result.getCredential();
-                  if (credential instanceof CustomCredential &&
-                      GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(credential.getType())) {
-                    GoogleIdTokenCredential googleCred = GoogleIdTokenCredential.createFrom(credential.getData());
-                    JSONObject payload = new JSONObject();
-                    payload.put("idToken", googleCred.getIdToken());
-                    payload.put("email", googleCred.getId());
-                    payload.put("displayName", googleCred.getDisplayName() != null ? googleCred.getDisplayName() : "");
-                    payload.put("photoUrl", googleCred.getProfilePictureUri() != null ? googleCred.getProfilePictureUri().toString() : "");
-                    dispatchJs("window.onNativeGoogleSignInSuccess && window.onNativeGoogleSignInSuccess(" + payload.toString() + ");");
-                  } else {
-                    notifyAuthError("UNEXPECTED_CREDENTIAL", "Unexpected credential type returned.");
-                  }
-                } catch (Exception ex) {
-                  notifyAuthError("PARSE_ERROR", ex.getMessage());
-                }
-              }
-
-              @Override
-              public void onError(@NonNull GetCredentialException e) {
-                notifyAuthError(e.getType(), e.getMessage());
-              }
-            }
-          );
-        } catch (Exception ex) {
-          notifyAuthError("LAUNCH_ERROR", ex.getMessage());
-        }
-      });
-    }
-
-    @JavascriptInterface
-    public void createNewGoogleAccount() {
-      runOnUiThread(() -> {
-        try {
-          Intent addAcc = new Intent(Settings.ACTION_ADD_ACCOUNT);
-          addAcc.putExtra(Settings.EXTRA_ACCOUNT_TYPES, new String[]{"com.google"});
-          startActivity(addAcc);
-        } catch (Exception ex) {
-          try {
-            Intent browser = new Intent(Intent.ACTION_VIEW, Uri.parse("https://accounts.google.com/signup"));
-            startActivity(browser);
-          } catch (Exception ignored) {}
-        }
-      });
-    }
-  }
-
   @Override
   public void onStart() {
     super.onStart();
@@ -261,15 +260,9 @@ public class MainActivity extends BridgeActivity {
       ws.setJavaScriptEnabled(true);
       ws.setDomStorageEnabled(true);
       ws.setJavaScriptCanOpenWindowsAutomatically(true);
-      String cleanUa = ws.getUserAgentString().replace("; wv", "").replace("Version/4.0 ", "");
-      ws.setUserAgentString(cleanUa);
       CookieManager cm = CookieManager.getInstance();
       cm.setAcceptCookie(true);
       cm.setAcceptThirdPartyCookies(getBridge().getWebView(), true);
-      if (!nativeAuthAttached) {
-        getBridge().getWebView().addJavascriptInterface(new NativeAuthBridge(), "ChateamsNativeAuth");
-        nativeAuthAttached = true;
-      }
       getBridge().getWebView().setWebChromeClient(new WebChromeClient() {
         @Override
         public void onPermissionRequest(final PermissionRequest request) {
@@ -299,11 +292,10 @@ public class MainActivity extends BridgeActivity {
   }
 }
 `;
-  fs.writeFileSync(mainAct, javaCode, 'utf8');
-  console.log('Patched MainActivity.java with Native Android Google Account Picker + Create Account launcher.');
-}
+fs.writeFileSync(mainAct, javaCode, 'utf8');
+console.log('Patched MainActivity.java with registerPlugin(ChateamsAuthPlugin.class).');
 
-// 4. Patch AndroidManifest.xml
+// 5. Patch AndroidManifest.xml
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
 if (fs.existsSync(manifestPath)) {
   let xml = fs.readFileSync(manifestPath, 'utf8');
