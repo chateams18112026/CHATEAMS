@@ -1926,7 +1926,7 @@
       </button>
 
       <div style="margin-top:14px;font-size:12.5px;color:var(--ink-muted);text-align:center;line-height:1.45;">
-        Uses your device's Google accounts with 1 tap.<br/>Or tap Create New Google Account to add a fresh one. <span style="opacity:.6;">· v19.7.0</span>
+        Uses your device's Google accounts with 1 tap.<br/>Or tap Create New Google Account to add a fresh one. <span style="opacity:.6;">· v19.8.0</span>
       </div>
 
       <!-- Choose a Style Light / Dark Switcher (261292.jpg) -->
@@ -3543,8 +3543,14 @@
           }
         });
         firebase.auth().onAuthStateChanged((user) => {
-          if (user && user.email && welcomeScreen.classList.contains("open")) {
-            completeSignIn(user.displayName || user.email.split("@")[0], user.email);
+          if (user && user.email) {
+            if (welcomeScreen.classList.contains("open")) {
+              completeSignIn(user.displayName || user.email.split("@")[0], user.email);
+            } else {
+              state.profile.email = user.email.trim().toLowerCase();
+              state.profile.username = "@" + state.profile.email.split("@")[0].replace(/[^a-z0-9._]/g, "");
+              initFirebaseSync("");
+            }
           }
         });
         } catch (e) {}
@@ -4607,6 +4613,10 @@
           }
           if (errEl) errEl.textContent = "Searching Cloud Firestore...";
           lookupFirestoreUser(rawQuery).then((foundUser) => {
+            if (foundUser && foundUser.__error) {
+              if (errEl) errEl.textContent = "Firestore error: " + foundUser.__error;
+              return;
+            }
             if (!foundUser) {
               if (errEl) errEl.textContent = "User not found on CHATEAMS yet. Ask them to Sign In with Google first.";
               return;
@@ -4795,9 +4805,10 @@
             firebase.initializeApp(FIREBASE_CONFIG);
           }
           fbDb = firebase.firestore();
+          try { fbDb.settings({ experimentalForceLongPolling: true, useFetchStreams: false }); } catch (e) {}
           return fbDb;
         } catch (e) {
-          return null;
+          return { __error: (e && (e.code || e.message)) ? String(e.code || e.message) : "firestore-error" };
         }
       }
 
@@ -5040,15 +5051,16 @@
         if (passHash) profilePayload.passHash = passHash;
         db.collection("users").doc(myKey).set(profilePayload, { merge: true }).then(() => {
           setNetUI(true, "Cloud Sync · @" + myKey);
-        }).catch(() => {
-          setNetUI(false, "Offline · Check Internet");
+        }).catch((err) => {
+          const code = (err && (err.code || err.message)) ? String(err.code || err.message) : "sync-failed";
+          setNetUI(false, "Sync Error · " + code);
         });
 
         // 2. Subscribe to all chats involving myKey (auto-discovers incoming messages from new contacts!)
         if (unsubChatsList) { try { unsubChatsList(); } catch (e) {} }
         unsubChatsList = db.collection("chats").where("participants", "array-contains", myKey)
           .onSnapshot((snap) => {
-            setNetUI(true, "Cloud Sync · @" + myKey);
+            if (!snap.metadata || !snap.metadata.fromCache) setNetUI(true, "Cloud Sync · @" + myKey);
             snap.docs.forEach((doc) => {
               const d = doc.data() || {};
               const otherKey = (d.participants || []).find(p => p !== myKey);

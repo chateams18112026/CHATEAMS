@@ -1,7 +1,7 @@
 {
   "name": "chateams",
-  "version": "19.7.0",
-  "description": "CHATEAMS v19.7.0 Monochrome Editorial Messenger \u2014 Official Capacitor Native Google Account Picker Plugin",
+  "version": "19.8.0",
+  "description": "CHATEAMS v19.8.0 \u2014 Android WebView Firestore Long-Polling Fix + 1-Tap CHATEAMS User Directory",
   "license": "MIT",
   "dependencies": {
     "@capacitor/core": "^6.0.0",
