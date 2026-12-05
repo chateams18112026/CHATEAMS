@@ -16,7 +16,8 @@ jobs:
       - run: |
           mkdir -p www/icons
           cp index.html manifest.json sw.js www/
-          cp icons/icon-192.png icons/icon-512.png www/icons/
+          [ -f icons/icon-192.png ] && cp icons/icon-192.png www/icons/ || true
+          [ -f icons/icon-512.png ] && cp icons/icon-512.png www/icons/ || true
       - run: |
           if [ ! -d "android" ]; then npx cap add android; fi
           node apply-android-setup.js
