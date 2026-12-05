@@ -107,7 +107,13 @@ const pluginJava = `package com.chateams.app;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
+import android.content.Context;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.PowerManager;
 import android.provider.Settings;
+import java.util.List;
 import androidx.annotation.NonNull;
 import androidx.credentials.Credential;
 import androidx.credentials.CredentialManager;
@@ -130,6 +136,7 @@ import java.util.concurrent.Executors;
 public class ChateamsAuthPlugin extends Plugin {
   private static final String GOOGLE_WEB_CLIENT_ID = "56399299650-d9fgjvannp5emf7ljtcqrj4dsbv3nmr2.apps.googleusercontent.com";
   private final ExecutorService authExecutor = Executors.newSingleThreadExecutor();
+  private PowerManager.WakeLock proximityWakeLock = null;
 
   @PluginMethod
   public void signInWithGoogle(final PluginCall call) {
@@ -209,6 +216,88 @@ public class ChateamsAuthPlugin extends Plugin {
           call.reject("Could not open account creation", "OPEN_FAILED");
         }
       }
+    });
+  }
+
+  @PluginMethod
+  public void setSpeakerphone(final PluginCall call) {
+    final boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
+    final Activity activity = getActivity();
+    if (activity == null) { call.resolve(); return; }
+    activity.runOnUiThread(() -> {
+      try {
+        AudioManager am = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
+        if (am != null) {
+          am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            int targetType = enabled ? AudioDeviceInfo.TYPE_BUILTIN_SPEAKER : AudioDeviceInfo.TYPE_BUILTIN_EARPIECE;
+            List<AudioDeviceInfo> devices = am.getAvailableCommunicationDevices();
+            boolean set = false;
+            for (AudioDeviceInfo dev : devices) {
+              if (dev.getType() == targetType) {
+                am.setCommunicationDevice(dev);
+                set = true;
+                break;
+              }
+            }
+            if (!set && !enabled) am.clearCommunicationDevice();
+          }
+          am.setSpeakerphoneOn(enabled);
+        }
+      } catch (Exception ignored) {}
+      call.resolve();
+    });
+  }
+
+  @PluginMethod
+  public void setProximityLock(final PluginCall call) {
+    final boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
+    final Activity activity = getActivity();
+    if (activity == null) { call.resolve(); return; }
+    activity.runOnUiThread(() -> {
+      try {
+        PowerManager pm = (PowerManager) activity.getSystemService(Context.POWER_SERVICE);
+        if (pm != null) {
+          if (enabled) {
+            if (proximityWakeLock == null && pm.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) {
+              proximityWakeLock = pm.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "chateams:proximity");
+              proximityWakeLock.setReferenceCounted(false);
+            }
+            if (proximityWakeLock != null && !proximityWakeLock.isHeld()) {
+              proximityWakeLock.acquire(3600000L);
+            }
+          } else {
+            if (proximityWakeLock != null && proximityWakeLock.isHeld()) {
+              proximityWakeLock.release(PowerManager.RELEASE_FLAG_WAIT_FOR_NO_PROXIMITY);
+            }
+          }
+        }
+      } catch (Exception ignored) {}
+      call.resolve();
+    });
+  }
+
+  @PluginMethod
+  public void resetCallAudio(final PluginCall call) {
+    final Activity activity = getActivity();
+    if (activity == null) { call.resolve(); return; }
+    activity.runOnUiThread(() -> {
+      try {
+        if (proximityWakeLock != null && proximityWakeLock.isHeld()) {
+          proximityWakeLock.release();
+        }
+      } catch (Exception ignored) {}
+      try {
+        AudioManager am = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
+        if (am != null) {
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            am.clearCommunicationDevice();
+          }
+          am.setSpeakerphoneOn(false);
+          am.setMode(AudioManager.MODE_NORMAL);
+        }
+      } catch (Exception ignored) {}
+      call.resolve();
     });
   }
 }
@@ -329,7 +418,8 @@ if (fs.existsSync(manifestPath)) {
     'android.permission.RECORD_AUDIO',
     'android.permission.MODIFY_AUDIO_SETTINGS',
     'android.permission.READ_MEDIA_IMAGES',
-    'android.permission.READ_MEDIA_VIDEO'
+    'android.permission.READ_MEDIA_VIDEO',
+    'android.permission.WAKE_LOCK'
   ].forEach(p => {
     if (!xml.includes(p)) xml = xml.replace('<application', `    <uses-permission android:name="${p}" />\n    <application`);
   });
