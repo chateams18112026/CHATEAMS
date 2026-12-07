@@ -1,7 +1,7 @@
 {
   "name": "chateams",
-  "version": "20.4.1",
-  "description": "CHATEAMS v20.4.0 \u2014 Sign-In Profile Avatar Picker Onboarding + 24 Indian Editorial Ink-Line Illustrations",
+  "version": "1.0.0",
+  "description": "CHATEAMS v1.0.0 \u2014 Clean Base (App Icon + Welcome Art Only, Live Location Tag, In-App Calendar, Pro Calling & Firestore Sync)",
   "license": "MIT",
   "dependencies": {
     "@capacitor/core": "^6.0.0",

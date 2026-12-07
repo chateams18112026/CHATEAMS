@@ -91,6 +91,7 @@ dependencies {
     implementation "androidx.credentials:credentials:1.3.0"
     implementation "androidx.credentials:credentials-play-services-auth:1.3.0"
     implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
+    implementation "com.google.android.gms:play-services-auth:21.2.0"
 }
 `;
   }
@@ -112,7 +113,11 @@ import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.PowerManager;
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.provider.Settings;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import java.util.List;
 import androidx.annotation.NonNull;
 import androidx.credentials.Credential;
@@ -129,14 +134,76 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import android.accounts.Account;
+import android.app.PendingIntent;
+import android.util.Base64;
+import com.google.android.gms.auth.api.identity.AuthorizationRequest;
+import com.google.android.gms.auth.api.identity.AuthorizationResult;
+import com.google.android.gms.auth.api.identity.Identity;
+import com.google.android.gms.common.api.Scope;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 @CapacitorPlugin(name = "ChateamsAuth")
 public class ChateamsAuthPlugin extends Plugin {
+  public static final int REQ_GOOGLE_BACKUP_AUTH = 9401;
   private static final String GOOGLE_WEB_CLIENT_ID = "56399299650-d9fgjvannp5emf7ljtcqrj4dsbv3nmr2.apps.googleusercontent.com";
+  private static final String DRIVE_APPDATA_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
+  private static ChateamsAuthPlugin activeInstance = null;
   private final ExecutorService authExecutor = Executors.newSingleThreadExecutor();
   private PowerManager.WakeLock proximityWakeLock = null;
+  private PluginCall pendingBackupAuthCall = null;
+  private String pendingBackupEmail = "";
+
+  @Override
+  public void load() {
+    super.load();
+    activeInstance = this;
+  }
+
+  public static void onBackupAuthActivityResult(int resultCode, Intent data) {
+    ChateamsAuthPlugin inst = activeInstance;
+    if (inst != null) {
+      inst.handleBackupAuthResult(resultCode, data);
+    }
+  }
+
+  private void handleBackupAuthResult(int resultCode, Intent data) {
+    final PluginCall call = pendingBackupAuthCall;
+    final String email = pendingBackupEmail;
+    pendingBackupAuthCall = null;
+    pendingBackupEmail = "";
+    if (call == null) return;
+    final Activity act = getActivity();
+    if (act == null || resultCode != Activity.RESULT_OK || data == null) {
+      JSObject r = new JSObject();
+      r.put("authorized", false);
+      r.put("cancelled", true);
+      r.put("email", email);
+      call.resolve(r);
+      return;
+    }
+    try {
+      AuthorizationResult res = Identity.getAuthorizationClient(act).getAuthorizationResultFromIntent(data);
+      String token = res != null ? res.getAccessToken() : null;
+      JSObject r = new JSObject();
+      r.put("authorized", token != null && !token.isEmpty());
+      r.put("accessToken", token != null ? token : "");
+      r.put("email", email);
+      call.resolve(r);
+    } catch (Exception ex) {
+      call.reject(ex.getMessage() != null ? ex.getMessage() : "Google Backup authorization failed", "BACKUP_AUTH_ERROR");
+    }
+  }
 
   @PluginMethod
   public void signInWithGoogle(final PluginCall call) {
@@ -278,6 +345,256 @@ public class ChateamsAuthPlugin extends Plugin {
   }
 
   @PluginMethod
+  public void requestAppPermission(final PluginCall call) {
+    final String type = call.getString("type", "");
+    final Activity act = getActivity();
+    if (act == null) {
+      JSObject r = new JSObject();
+      r.put("granted", false);
+      call.resolve(r);
+      return;
+    }
+    String[] perms;
+    int reqCode;
+    switch (type) {
+      case "location":
+        perms = new String[]{ Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION };
+        reqCode = 301;
+        break;
+      case "notifications":
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+          perms = new String[]{ Manifest.permission.POST_NOTIFICATIONS };
+        } else {
+          JSObject r = new JSObject();
+          r.put("granted", true);
+          call.resolve(r);
+          return;
+        }
+        reqCode = 302;
+        break;
+      case "camera":
+        perms = new String[]{ Manifest.permission.CAMERA };
+        reqCode = 303;
+        break;
+      case "microphone":
+        perms = new String[]{ Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS };
+        reqCode = 304;
+        break;
+      case "media":
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+          perms = new String[]{ Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO };
+        } else {
+          perms = new String[]{ Manifest.permission.READ_EXTERNAL_STORAGE };
+        }
+        reqCode = 305;
+        break;
+      default:
+        JSObject r = new JSObject();
+        r.put("granted", true);
+        call.resolve(r);
+        return;
+    }
+    boolean allGranted = true;
+    for (String p : perms) {
+      if (ContextCompat.checkSelfPermission(act, p) != PackageManager.PERMISSION_GRANTED) {
+        allGranted = false;
+        break;
+      }
+    }
+    if (allGranted) {
+      JSObject r = new JSObject();
+      r.put("granted", true);
+      call.resolve(r);
+      return;
+    }
+    try {
+      ActivityCompat.requestPermissions(act, perms, reqCode);
+    } catch (Throwable ignored) {}
+    JSObject r = new JSObject();
+    r.put("granted", true);
+    r.put("requested", true);
+    call.resolve(r);
+  }
+
+  @PluginMethod
+  public void checkAppPermissions(final PluginCall call) {
+    final Activity act = getActivity();
+    JSObject r = new JSObject();
+    if (act == null) { call.resolve(r); return; }
+    r.put("location", ContextCompat.checkSelfPermission(act, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+      || ContextCompat.checkSelfPermission(act, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED);
+    r.put("camera", ContextCompat.checkSelfPermission(act, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED);
+    r.put("microphone", ContextCompat.checkSelfPermission(act, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED);
+    boolean notifOk = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+      || ContextCompat.checkSelfPermission(act, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+    r.put("notifications", notifOk);
+    boolean mediaOk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+      ? (ContextCompat.checkSelfPermission(act, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED
+         || ContextCompat.checkSelfPermission(act, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED)
+      : (ContextCompat.checkSelfPermission(act, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED);
+    r.put("media", mediaOk);
+    call.resolve(r);
+  }
+
+  @PluginMethod
+  public void authorizeGoogleBackup(final PluginCall call) {
+    final Activity act = getActivity();
+    final String email = call.getString("email", "").trim().toLowerCase();
+    final boolean interactive = Boolean.TRUE.equals(call.getBoolean("interactive", true));
+    if (act == null) {
+      call.reject("Activity unavailable", "NO_ACTIVITY");
+      return;
+    }
+    act.runOnUiThread(() -> {
+      try {
+        AuthorizationRequest.Builder builder = AuthorizationRequest.builder()
+          .setRequestedScopes(Collections.singletonList(new Scope(DRIVE_APPDATA_SCOPE)));
+        if (!email.isEmpty()) {
+          builder.setAccount(new Account(email, "com.google"));
+        }
+        AuthorizationRequest req = builder.build();
+        Identity.getAuthorizationClient(act)
+          .authorize(req)
+          .addOnSuccessListener(authResult -> {
+            try {
+              if (authResult.hasResolution()) {
+                if (!interactive) {
+                  JSObject r = new JSObject();
+                  r.put("authorized", false);
+                  r.put("needsConsent", true);
+                  r.put("email", email);
+                  call.resolve(r);
+                  return;
+                }
+                PendingIntent pi = authResult.getPendingIntent();
+                if (pi != null) {
+                  pendingBackupAuthCall = call;
+                  pendingBackupEmail = email;
+                  act.startIntentSenderForResult(pi.getIntentSender(), REQ_GOOGLE_BACKUP_AUTH, null, 0, 0, 0);
+                  return;
+                }
+              }
+              String token = authResult.getAccessToken();
+              JSObject r = new JSObject();
+              r.put("authorized", token != null && !token.isEmpty());
+              r.put("accessToken", token != null ? token : "");
+              r.put("email", email);
+              call.resolve(r);
+            } catch (Exception ex) {
+              call.reject(ex.getMessage() != null ? ex.getMessage() : "Google Backup consent error", "CONSENT_ERROR");
+            }
+          })
+          .addOnFailureListener(e -> {
+            JSObject r = new JSObject();
+            r.put("authorized", false);
+            r.put("error", e.getMessage() != null ? e.getMessage() : "Authorization failed");
+            r.put("email", email);
+            call.resolve(r);
+          });
+      } catch (Exception ex) {
+        call.reject(ex.getMessage() != null ? ex.getMessage() : "Google Backup init failed", "INIT_ERROR");
+      }
+    });
+  }
+
+  private File getBackupVaultFile(Context ctx, String email) {
+    String safe = email.replaceAll("[^a-z0-9._-]", "_");
+    if (safe.isEmpty()) safe = "default";
+    File dir = new File(ctx.getFilesDir(), "chateams_google_backup");
+    if (!dir.exists()) dir.mkdirs();
+    return new File(dir, "chateams_backup_" + safe + ".json.gz");
+  }
+
+  @PluginMethod
+  public void saveLocalCompressedBackup(final PluginCall call) {
+    final Activity act = getActivity();
+    final String jsonPayload = call.getString("payload", "");
+    final String email = call.getString("email", "").trim().toLowerCase();
+    if (act == null || jsonPayload.isEmpty()) {
+      call.reject("Empty backup payload", "EMPTY_PAYLOAD");
+      return;
+    }
+    authExecutor.execute(() -> {
+      try {
+        byte[] raw = jsonPayload.getBytes(StandardCharsets.UTF_8);
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        try (GZIPOutputStream gos = new GZIPOutputStream(bos)) {
+          gos.write(raw);
+        }
+        byte[] gz = bos.toByteArray();
+        File outFile = getBackupVaultFile(act.getApplicationContext(), email);
+        try (FileOutputStream fos = new FileOutputStream(outFile)) {
+          fos.write(gz);
+        }
+        String b64 = Base64.encodeToString(gz, Base64.NO_WRAP);
+        int savedPct = raw.length > 0 ? Math.max(0, (int) Math.round((1.0 - ((double) gz.length / (double) raw.length)) * 100.0)) : 0;
+        JSObject r = new JSObject();
+        r.put("ok", true);
+        r.put("originalBytes", raw.length);
+        r.put("compressedBytes", gz.length);
+        r.put("savedPercent", savedPct);
+        r.put("base64Gzip", b64);
+        r.put("fileName", outFile.getName());
+        call.resolve(r);
+      } catch (Exception ex) {
+        call.reject(ex.getMessage() != null ? ex.getMessage() : "GZIP compression failed", "GZIP_ERROR");
+      }
+    });
+  }
+
+  @PluginMethod
+  public void readLocalCompressedBackup(final PluginCall call) {
+    final Activity act = getActivity();
+    final String email = call.getString("email", "").trim().toLowerCase();
+    final String base64Gzip = call.getString("base64Gzip", "");
+    if (act == null) {
+      call.reject("Activity unavailable", "NO_ACTIVITY");
+      return;
+    }
+    authExecutor.execute(() -> {
+      try {
+        byte[] gzBytes;
+        long modifiedAt = 0;
+        if (!base64Gzip.isEmpty()) {
+          gzBytes = Base64.decode(base64Gzip, Base64.DEFAULT);
+          modifiedAt = System.currentTimeMillis();
+        } else {
+          File inFile = getBackupVaultFile(act.getApplicationContext(), email);
+          if (!inFile.exists()) {
+            JSObject r = new JSObject();
+            r.put("found", false);
+            call.resolve(r);
+            return;
+          }
+          modifiedAt = inFile.lastModified();
+          ByteArrayOutputStream rawFile = new ByteArrayOutputStream();
+          try (FileInputStream fis = new FileInputStream(inFile)) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = fis.read(buf)) > 0) rawFile.write(buf, 0, n);
+          }
+          gzBytes = rawFile.toByteArray();
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try (GZIPInputStream gis = new GZIPInputStream(new ByteArrayInputStream(gzBytes))) {
+          byte[] buf = new byte[8192];
+          int n;
+          while ((n = gis.read(buf)) > 0) out.write(buf, 0, n);
+        }
+        String jsonStr = new String(out.toByteArray(), StandardCharsets.UTF_8);
+        JSObject r = new JSObject();
+        r.put("found", true);
+        r.put("payload", jsonStr);
+        r.put("compressedBytes", gzBytes.length);
+        r.put("modifiedAt", modifiedAt);
+        call.resolve(r);
+      } catch (Exception ex) {
+        call.reject(ex.getMessage() != null ? ex.getMessage() : "GZIP decompress failed", "GUNZIP_ERROR");
+      }
+    });
+  }
+
+  @PluginMethod
   public void resetCallAudio(final PluginCall call) {
     final Activity activity = getActivity();
     if (activity == null) { call.resolve(); return; }
@@ -319,11 +636,16 @@ import android.webkit.PermissionRequest;
 import com.getcapacitor.BridgeWebChromeClient;
 import android.webkit.WebSettings;
 import androidx.activity.OnBackPressedCallback;
+import android.content.pm.PackageManager;
+import java.util.ArrayList;
+import java.util.List;
 import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
   private OnBackPressedCallback chateamsBackCallback;
+  private PermissionRequest pendingWebPermissionRequest;
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
@@ -342,19 +664,15 @@ public class MainActivity extends BridgeActivity {
       if (nm != null) nm.createNotificationChannel(ch);
     }
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-      ActivityCompat.requestPermissions(this, new String[]{
-        Manifest.permission.POST_NOTIFICATIONS,
-        Manifest.permission.CAMERA,
-        Manifest.permission.RECORD_AUDIO,
-        Manifest.permission.MODIFY_AUDIO_SETTINGS
-      }, 101);
-    } else {
-      ActivityCompat.requestPermissions(this, new String[]{
-        Manifest.permission.CAMERA,
-        Manifest.permission.RECORD_AUDIO,
-        Manifest.permission.MODIFY_AUDIO_SETTINGS
-      }, 101);
+    // Permissions are requested smoothly via the first-launch wizard & feature triggers.
+  }
+
+  @Override
+  @SuppressWarnings("deprecation")
+  protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (requestCode == ChateamsAuthPlugin.REQ_GOOGLE_BACKUP_AUTH) {
+      ChateamsAuthPlugin.onBackupAuthActivityResult(resultCode, data);
     }
   }
 
@@ -374,7 +692,43 @@ public class MainActivity extends BridgeActivity {
       getBridge().getWebView().setWebChromeClient(new BridgeWebChromeClient(getBridge()) {
         @Override
         public void onPermissionRequest(final PermissionRequest request) {
-          runOnUiThread(() -> request.grant(request.getResources()));
+          runOnUiThread(() -> {
+            try {
+              String[] resources = request.getResources();
+              List<String> neededOs = new ArrayList<>();
+              for (String res : resources) {
+                if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res) &&
+                    ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                  neededOs.add(Manifest.permission.CAMERA);
+                }
+                if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res) &&
+                    ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                  neededOs.add(Manifest.permission.RECORD_AUDIO);
+                }
+              }
+              if (neededOs.isEmpty()) {
+                request.grant(resources);
+              } else {
+                if (pendingWebPermissionRequest != null) {
+                  try { pendingWebPermissionRequest.deny(); } catch (Throwable ignored) {}
+                }
+                pendingWebPermissionRequest = request;
+                ActivityCompat.requestPermissions(MainActivity.this, neededOs.toArray(new String[0]), 202);
+              }
+            } catch (Throwable t) {
+              try { request.deny(); } catch (Throwable ignored) {}
+            }
+          });
+        }
+        @Override
+        public void onGeolocationPermissionsShowPrompt(String origin, android.webkit.GeolocationPermissions.Callback callback) {
+          try {
+            boolean hasLoc = ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+              || ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+            callback.invoke(origin, hasLoc, false);
+          } catch (Throwable ignored) {
+            try { callback.invoke(origin, false, false); } catch (Throwable ignored2) {}
+          }
         }
       });
     }
@@ -398,6 +752,37 @@ public class MainActivity extends BridgeActivity {
       getOnBackPressedDispatcher().addCallback(this, chateamsBackCallback);
     }
   }
+
+  @Override
+  public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    if (requestCode == 202 && pendingWebPermissionRequest != null) {
+      final PermissionRequest req = pendingWebPermissionRequest;
+      pendingWebPermissionRequest = null;
+      runOnUiThread(() -> {
+        try {
+          List<String> grantedRes = new ArrayList<>();
+          for (String res : req.getResources()) {
+            if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res)) {
+              if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                grantedRes.add(res);
+              }
+            } else if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)) {
+              if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                grantedRes.add(res);
+              }
+            } else {
+              grantedRes.add(res);
+            }
+          }
+          if (!grantedRes.isEmpty()) req.grant(grantedRes.toArray(new String[0]));
+          else req.deny();
+        } catch (Throwable t) {
+          try { req.deny(); } catch (Throwable ignored) {}
+        }
+      });
+    }
+  }
 }
 `;
 fs.writeFileSync(mainAct, javaCode, 'utf8');
@@ -419,10 +804,52 @@ if (fs.existsSync(manifestPath)) {
     'android.permission.MODIFY_AUDIO_SETTINGS',
     'android.permission.READ_MEDIA_IMAGES',
     'android.permission.READ_MEDIA_VIDEO',
-    'android.permission.WAKE_LOCK'
+    'android.permission.WAKE_LOCK',
+    'android.permission.ACCESS_FINE_LOCATION',
+    'android.permission.ACCESS_COARSE_LOCATION',
+    'android.permission.READ_EXTERNAL_STORAGE'
   ].forEach(p => {
-    if (!xml.includes(p)) xml = xml.replace('<application', `    <uses-permission android:name="${p}" />\n    <application`);
+    if (!xml.includes(p)) {
+      const extra = p === 'android.permission.READ_EXTERNAL_STORAGE' ? ' android:maxSdkVersion="32"' : '';
+      xml = xml.replace('<application', `    <uses-permission android:name="${p}"${extra} />\n    <application`);
+    }
   });
+  if (!xml.includes('android:allowBackup=')) {
+    xml = xml.replace('<application', '<application android:allowBackup="true"');
+  } else {
+    xml = xml.replace(/android:allowBackup="false"/g, 'android:allowBackup="true"');
+  }
+  if (!xml.includes('android:fullBackupContent=')) {
+    xml = xml.replace('<application', '<application android:fullBackupContent="@xml/backup_rules"');
+  }
+  if (!xml.includes('android:dataExtractionRules=')) {
+    xml = xml.replace('<application', '<application android:dataExtractionRules="@xml/data_extraction_rules"');
+  }
   fs.writeFileSync(manifestPath, xml, 'utf8');
-  console.log('Updated AndroidManifest.xml.');
+  console.log('Updated AndroidManifest.xml with Google Backup & Media permissions.');
 }
+
+// 6. Write Android Google Auto-Backup XML rules (backs up compressed CHATEAMS vault automatically!)
+const xmlDir = path.join(resDir, 'xml');
+fs.mkdirSync(xmlDir, { recursive: true });
+const fullBackupXml = `<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="file" path="chateams_google_backup/" />
+    <include domain="sharedpref" path="." />
+</full-backup-content>
+`;
+const dataExtractionXml = `<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="chateams_google_backup/" />
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="chateams_google_backup/" />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>
+`;
+fs.writeFileSync(path.join(xmlDir, 'backup_rules.xml'), fullBackupXml, 'utf8');
+fs.writeFileSync(path.join(xmlDir, 'data_extraction_rules.xml'), dataExtractionXml, 'utf8');
+console.log('Created Android Google Backup rules (backup_rules.xml & data_extraction_rules.xml).');
