@@ -3783,6 +3783,212 @@
       display: inline-flex; align-items: center; justify-content: center;
     }
     .pin-key:active { background: var(--lime); color: #fff; }
+    @keyframes artFloatA { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
+    @keyframes artFloatB { 0%,100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-9px) rotate(-2deg); } }
+    @keyframes artFloatC { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
+    @keyframes stkBounce { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-6px) scale(1.05); } }
+    @keyframes stkWiggle { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3.5deg); } }
+    @keyframes stkPulse  { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @keyframes stkFloat  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    .welcome-screen {
+      background-image: linear-gradient(var(--glass), var(--glass)), url("assets/custom_art/wallpapers/doodle_crowd.webp");
+      background-size: cover;
+      background-position: center;
+    }
+    .welcome-art-trio {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 14px;
+      position: relative;
+    }
+    .welcome-art-side {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: #fff;
+      box-shadow: var(--shadow-md);
+    }
+    .welcome-art-side.left { animation: artFloatA 3.8s ease-in-out infinite; }
+    .welcome-art-side.right { animation: artFloatB 4.2s ease-in-out infinite; }
+    .welcome-art-center {
+      width: 126px;
+      height: 126px;
+      border-radius: 30px;
+      object-fit: cover;
+      border: 3px solid var(--lime);
+      background: #fff;
+      box-shadow: var(--shadow-float);
+      animation: artFloatC 3.2s ease-in-out infinite;
+    }
+    .brand-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+    .sticker-drawer {
+      flex-direction: column !important;
+      max-height: 290px !important;
+      padding: 8px 10px 10px !important;
+      gap: 8px !important;
+    }
+    .stk-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .stk-tabs::-webkit-scrollbar { display: none; }
+    .stk-tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stk-tab-btn.active {
+      background: var(--lime);
+      color: #fff;
+      border-color: var(--lime);
+    }
+    .stk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 224px;
+      padding: 2px;
+    }
+    .stk-art-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      transition: transform 0.14s ease;
+    }
+    .stk-art-btn:active { transform: scale(0.92); }
+    .stk-art-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      animation: stkFloat 2.8s ease-in-out infinite;
+    }
+    .chat-art-sticker {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 5px;
+      display: block;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .chat-art-sticker.anim-bounce { animation: stkBounce 1.9s ease-in-out infinite; }
+    .chat-art-sticker.anim-wiggle { animation: stkWiggle 2.1s ease-in-out infinite; }
+    .chat-art-sticker.anim-pulse  { animation: stkPulse 2.0s ease-in-out infinite; }
+    .chat-art-sticker.anim-float  { animation: stkFloat 2.6s ease-in-out infinite; }
+    @keyframes stkLaugh  { 0%,100%{transform:translateY(0) rotate(0deg) scale(1)} 20%{transform:translateY(-5px) rotate(-4deg) scale(1.06)} 40%{transform:translateY(0) rotate(4deg) scale(0.98)} 60%{transform:translateY(-4px) rotate(-3deg) scale(1.05)} 80%{transform:translateY(0) rotate(2deg)} }
+    @keyframes stkShock  { 0%,100%{transform:translate(0,0) scale(1)} 15%{transform:translate(-3px,-2px) scale(1.08)} 30%{transform:translate(3px,1px) scale(1.04)} 45%{transform:translate(-3px,1px) scale(1.08)} 60%{transform:translate(3px,-1px) scale(1.03)} }
+    @keyframes stkAngry  { 0%,100%{transform:translateX(0) rotate(0deg)} 15%{transform:translateX(-4px) rotate(-3deg)} 30%{transform:translateX(4px) rotate(3deg)} 45%{transform:translateX(-4px) rotate(-2deg)} 60%{transform:translateX(4px) rotate(2deg)} 75%{transform:translateX(-2px)} }
+    @keyframes stkDizzy  { 0%,100%{transform:rotate(-6deg) scale(1)} 25%{transform:rotate(6deg) scale(1.05)} 50%{transform:rotate(-5deg) scale(0.96)} 75%{transform:rotate(5deg) scale(1.04)} }
+    @keyframes stkSquash { 0%,100%{transform:scale(1,1)} 30%{transform:scale(1.12,0.88)} 55%{transform:scale(0.92,1.1)} 80%{transform:scale(1.04,0.96)} }
+    @keyframes stkJump   { 0%,100%{transform:translateY(0) scale(1)} 35%{transform:translateY(-10px) scale(1.07)} 60%{transform:translateY(0) scale(1.06,0.92)} }
+    @keyframes stkSway   { 0%,100%{transform:rotate(-4deg) translateY(0)} 50%{transform:rotate(4deg) translateY(-4px)} }
+
+    .chat-art-sticker.anim-laugh  { animation: stkLaugh 1.4s ease-in-out infinite; }
+    .chat-art-sticker.anim-shock  { animation: stkShock 1.2s ease-in-out infinite; }
+    .chat-art-sticker.anim-angry  { animation: stkAngry 0.9s ease-in-out infinite; }
+    .chat-art-sticker.anim-dizzy  { animation: stkDizzy 1.8s ease-in-out infinite; }
+    .chat-art-sticker.anim-squash { animation: stkSquash 1.6s ease-in-out infinite; }
+    .chat-art-sticker.anim-jump   { animation: stkJump 1.5s ease-in-out infinite; }
+    .chat-art-sticker.anim-sway   { animation: stkSway 2.4s ease-in-out infinite; }
+
+    .stk-wrap-fused {
+      position: relative;
+      display: inline-block;
+    }
+    .stk-fuse-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      animation: stkBounce 1.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .stk-fuse-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .stk-fuse-bar::-webkit-scrollbar { display: none; }
+    .stk-fuse-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stk-fuse-pill.active {
+      background: var(--lime);
+      color: #fff;
+      border-color: var(--lime);
+    }
+    .av-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    .av-gallery-item {
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      padding: 0;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      cursor: pointer;
+      background: #fff;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .av-gallery-item:active { transform: scale(0.9); }
+    .av-gallery-item.active { border-color: var(--lime); box-shadow: 0 0 0 2px var(--lime); }
+    .av-gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .msg-row.out .msg-bubble {
       background: var(--bg-bubble-out) !important;
       color: #FFFFFF !important;
@@ -3998,15 +4204,16 @@
   <section class="welcome-screen open" id="welcomeScreen">
     <div class="welcome-wrap">
       <div class="brand-mark-row">
-        <div class="brand-emblem">
-          <svg class="ico" style="width:17px;height:17px;" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.8 8.8 0 0 1-3.8-.9L3 21l1.9-5.3A8.3 8.3 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg>
+        <div class="brand-emblem" style="padding:0;overflow:hidden;background:#fff;border:1.5px solid var(--border);">
+          <img src="assets/custom_art/logo/chateams_mascot.webp" alt="CHATEAMS Logo" />
         </div>
         <span class="brand-wordmark">CHATEAMS</span>
       </div>
 
-      <div class="welcome-couple-stage">
-        <img class="ink-art" src="data:image/webp;base64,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" alt="Hello" style="width:154px;height:154px;" />
-        <img class="ink-art" src="data:image/webp;base64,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" alt="Welcome" style="width:154px;height:154px;" />
+      <div class="welcome-art-trio">
+        <img class="welcome-art-side left" src="assets/custom_art/welcome/community_hero.webp" alt="Community" />
+        <img class="welcome-art-center" src="assets/custom_art/logo/chateams_mascot.webp" alt="CHATEAMS Mascot" />
+        <img class="welcome-art-side right" src="assets/custom_art/welcome/friends_group.webp" alt="Friends" />
       </div>
 
       <h1 class="welcome-heading">Stay Connected,<br/>Simply.</h1>
@@ -4132,12 +4339,26 @@
 
       <!-- Plus Drawer (Photo Sharing ONLY + All Messaging Tools) -->
       <div class="sticker-drawer" id="stickerDrawer">
-        <button type="button" class="sticker-tile" data-send-sticker="🎉|Happy Birthday! 🎂"><span class="sticker-anim">🎉</span><span style="font-size:11px;font-weight:700;">Birthday</span></button>
-        <button type="button" class="sticker-tile" data-send-sticker="🚀|On my way!"><span class="sticker-anim">🚀</span><span style="font-size:11px;font-weight:700;">On My Way</span></button>
-        <button type="button" class="sticker-tile" data-send-sticker="☕|Coffee break?"><span class="sticker-anim">☕</span><span style="font-size:11px;font-weight:700;">Coffee</span></button>
-        <button type="button" class="sticker-tile" data-send-sticker="🔥|Awesome work!"><span class="sticker-anim">🔥</span><span style="font-size:11px;font-weight:700;">Awesome</span></button>
-        <button type="button" class="sticker-tile" data-send-sticker="✅|Schedule Done!"><span class="sticker-anim">✅</span><span style="font-size:11px;font-weight:700;">Done!</span></button>
-        <button type="button" class="sticker-tile" data-send-sticker="👋|Hey there!"><span class="sticker-anim">👋</span><span style="font-size:11px;font-weight:700;">Hello!</span></button>
+        <div class="stk-tabs" id="stickerTabs">
+          <button type="button" class="stk-tab-btn active" data-stk-tab="expr">😜 Expressions (20)</button>
+          <button type="button" class="stk-tab-btn" data-stk-tab="react">😄 Reactions (35)</button>
+          <button type="button" class="stk-tab-btn" data-stk-tab="fantasy">🧸 Cozy (24)</button>
+          <button type="button" class="stk-tab-btn" data-stk-tab="chibi">🎀 Chibi (21)</button>
+          <button type="button" class="stk-tab-btn" data-stk-tab="quick">✨ Quick</button>
+        </div>
+        <div class="stk-fuse-bar" id="stickerFuseBar">
+          <span style="font-size:10.5px;font-weight:800;color:var(--ink-muted);flex-shrink:0;">⚡ Fuse:</span>
+          <button type="button" class="stk-fuse-pill active" data-fuse-mode="auto">Auto</button>
+          <button type="button" class="stk-fuse-pill" data-fuse-mode="laugh">😂 Laugh</button>
+          <button type="button" class="stk-fuse-pill" data-fuse-mode="love">😍 Love</button>
+          <button type="button" class="stk-fuse-pill" data-fuse-mode="shock">😱 Shock</button>
+          <button type="button" class="stk-fuse-pill" data-fuse-mode="angry">😡 Angry</button>
+          <button type="button" class="stk-fuse-pill" data-fuse-mode="dizzy">😵‍💫 Dizzy</button>
+          <button type="button" class="stk-fuse-pill" data-fuse-mode="jump">🤩 Joy</button>
+          <button type="button" class="stk-fuse-pill" data-fuse-mode="squash">🤪 Silly</button>
+          <button type="button" class="stk-fuse-pill" data-fuse-mode="sway">😴 Chill</button>
+        </div>
+        <div class="stk-grid" id="stickerGrid"></div>
       </div>
       <div class="illus-drawer" id="illusDrawer">
         <div class="illus-grid" id="illusGrid"></div>
@@ -4271,6 +4492,7 @@
         <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;">
           <button type="button" class="chip-btn lime-primary-btn" id="editProfileNameBtn" style="padding:7px 16px;font-size:12.5px;">✎ Edit Name</button>
           <button type="button" class="chip-btn" data-open-sub="account" style="padding:7px 16px;font-size:12.5px;">Edit Profile</button>
+          <button type="button" class="chip-btn" onclick="openIllustratedAvatarPicker()" style="padding:7px 14px;font-size:12.5px;">🎭 Avatars (101)</button>
         </div>
 
         <div class="prof-info-box">
@@ -5219,6 +5441,118 @@
           light: "radial-gradient(rgba(255,255,255,0.08) 1.2px, transparent 1.2px), linear-gradient(160deg, #2E3440 0%, #242933 60%, #1D212A 100%)",
           dark: "radial-gradient(rgba(255,255,255,0.07) 1.2px, transparent 1.2px), linear-gradient(160deg, #222730 0%, #1B1F27 60%, #14171D 100%)",
           bgSize: "18px 18px, 100% 100%"
+        },
+        {
+          id: "doodle_crowd",
+          name: "Doodle Crowd",
+          thumb: "url('assets/custom_art/wallpapers/doodle_crowd.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)), url('assets/custom_art/wallpapers/doodle_crowd.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.76), rgba(16,18,22,0.76)), url('assets/custom_art/wallpapers/doodle_crowd.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "doodle_blobs",
+          name: "Doodle Blobs",
+          thumb: "url('assets/custom_art/wallpapers/doodle_blobs.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)), url('assets/custom_art/wallpapers/doodle_blobs.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.76), rgba(16,18,22,0.76)), url('assets/custom_art/wallpapers/doodle_blobs.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "happy_faces",
+          name: "Happy Faces",
+          thumb: "url('assets/custom_art/wallpapers/happy_faces.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)), url('assets/custom_art/wallpapers/happy_faces.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.76), rgba(16,18,22,0.76)), url('assets/custom_art/wallpapers/happy_faces.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "editorial_crowd",
+          name: "Art Crowd",
+          thumb: "url('assets/custom_art/wallpapers/editorial_crowd.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)), url('assets/custom_art/wallpapers/editorial_crowd.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.76), rgba(16,18,22,0.76)), url('assets/custom_art/wallpapers/editorial_crowd.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "indie_sketch",
+          name: "Indie Sketch",
+          thumb: "url('assets/custom_art/wallpapers/indie_sketch.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)), url('assets/custom_art/wallpapers/indie_sketch.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.76), rgba(16,18,22,0.76)), url('assets/custom_art/wallpapers/indie_sketch.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "comic_wall",
+          name: "Comic Wall",
+          thumb: "url('assets/custom_art/wallpapers/comic_wall.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)), url('assets/custom_art/wallpapers/comic_wall.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.76), rgba(16,18,22,0.76)), url('assets/custom_art/wallpapers/comic_wall.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "sketch_figures",
+          name: "Sketch Walk",
+          thumb: "url('assets/custom_art/wallpapers/sketch_figures.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)), url('assets/custom_art/wallpapers/sketch_figures.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.76), rgba(16,18,22,0.76)), url('assets/custom_art/wallpapers/sketch_figures.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "vintage_crowd",
+          name: "Vintage Crowd",
+          thumb: "url('assets/custom_art/wallpapers/vintage_crowd.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.70), rgba(255,255,255,0.70)), url('assets/custom_art/wallpapers/vintage_crowd.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.75), rgba(16,18,22,0.75)), url('assets/custom_art/wallpapers/vintage_crowd.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "spirit_doodles",
+          name: "Spirit Doodles",
+          thumb: "url('assets/custom_art/wallpapers/spirit_doodles.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.70), rgba(255,255,255,0.70)), url('assets/custom_art/wallpapers/spirit_doodles.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.75), rgba(16,18,22,0.75)), url('assets/custom_art/wallpapers/spirit_doodles.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "ink_sketchbook",
+          name: "Sketchbook",
+          thumb: "url('assets/custom_art/wallpapers/ink_sketchbook.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.70), rgba(255,255,255,0.70)), url('assets/custom_art/wallpapers/ink_sketchbook.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.75), rgba(16,18,22,0.75)), url('assets/custom_art/wallpapers/ink_sketchbook.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "caricature_notes",
+          name: "Sticky Faces",
+          thumb: "url('assets/custom_art/wallpapers/caricature_notes.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.70), rgba(255,255,255,0.70)), url('assets/custom_art/wallpapers/caricature_notes.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.75), rgba(16,18,22,0.75)), url('assets/custom_art/wallpapers/caricature_notes.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "crosshatch_faces",
+          name: "Crosshatch",
+          thumb: "url('assets/custom_art/wallpapers/crosshatch_faces.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.70), rgba(255,255,255,0.70)), url('assets/custom_art/wallpapers/crosshatch_faces.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.75), rgba(16,18,22,0.75)), url('assets/custom_art/wallpapers/crosshatch_faces.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "epic_fantasy",
+          name: "Epic World",
+          thumb: "url('assets/custom_art/wallpapers/epic_fantasy.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.70), rgba(255,255,255,0.70)), url('assets/custom_art/wallpapers/epic_fantasy.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.75), rgba(16,18,22,0.75)), url('assets/custom_art/wallpapers/epic_fantasy.webp')",
+          bgSize: "cover, cover"
+        },
+        {
+          id: "quirky_grid",
+          name: "Quirky Grid",
+          thumb: "url('assets/custom_art/wallpapers/quirky_grid.webp') center/cover no-repeat",
+          light: "linear-gradient(rgba(255,255,255,0.70), rgba(255,255,255,0.70)), url('assets/custom_art/wallpapers/quirky_grid.webp')",
+          dark: "linear-gradient(rgba(16,18,22,0.75), rgba(16,18,22,0.75)), url('assets/custom_art/wallpapers/quirky_grid.webp')",
+          bgSize: "cover, cover"
         }
       ];
 
@@ -5635,7 +5969,7 @@
         if (!c) {
           messagesScroll.innerHTML = `
             <div style="margin:auto;text-align:center;max-width:280px;padding:24px;">
-              <img class="ink-art" src="${P.hd_wave_hi}" alt="" style="width:150px;height:150px;object-fit:contain;margin-bottom:8px;" />
+              <img src="assets/custom_art/welcome/empty_chats.webp" alt="Start Chatting" style="width:146px;height:146px;object-fit:contain;border-radius:24px;background:#fff;padding:6px;margin-bottom:10px;box-shadow:var(--shadow-sm);animation:artFloatC 3.2s ease-in-out infinite;" />
               <div class="editorial-title" style="font-size:20px;font-weight:700;">Start Your First Chat</div>
               <div style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;line-height:1.45;">Tap the + button in Messages to start a conversation or add friends by username.</div>
             </div>
@@ -5653,6 +5987,7 @@
           }
           let body = "";
           if (m.inkArt) body += `<img class="ink-art chat-ink-sticker" src="${m.inkArt}" alt="Illustration" />`;
+          if (m.artSticker) body += `<div class="stk-wrap-fused"><img class="chat-art-sticker ${esc(m.stickerAnim || "anim-bounce")}" src="${esc(m.artSticker)}" alt="Animated Sticker" />${m.stickerBadge ? `<span class="stk-fuse-badge">${esc(m.stickerBadge)}</span>` : ""}</div>`;
           if (m.voiceNote) body += `<div class="vn-audio-row" data-vn-id="${m.id}"><button class="vn-play-btn" data-play-vn="${m.id}">▶</button><div class="vn-waves"><span style="height:7px"></span><span style="height:14px"></span><span style="height:18px"></span><span style="height:10px"></span><span style="height:16px"></span><span style="height:12px"></span><span style="height:19px"></span><span style="height:9px"></span></div><span style="font-size:11.5px;font-weight:700;">${esc((m.voiceNote && m.voiceNote.dur) || m.dur || "0:01")}</span></div>`;
           if (m.videoNote) body += `<div class="vnote-msg-circle" data-play-vnote="${m.id}">${m.videoNote.url ? `<video src="${m.videoNote.url}" playsinline loop></video>` : `<img class="photo-av" src="${state.profile.avatar}" style="width:74%;height:74%;object-fit:cover;border-radius:50%;" />`}<span class="vnote-dur-pill">▶ ${esc(m.videoNote.dur)}</span></div>`;
           if (m.photo) body += `<img class="shared-photo-img" src="${m.photo}" alt="Shared photo" />`;
@@ -11705,12 +12040,164 @@
         renderActiveNowAndHomeBanners();
       };
 
-      // Animated Stickers Drawer + Send
+      // Animated Illustrated Stickers Studio (100+ Animated Stickers with Reaction Fusion) & 101 Illustrated Avatars
+      const CUSTOM_STICKER_PACKS = {
+        expr: ["expr_01_grin.webp", "expr_02_shock.webp", "expr_03_tongue.webp", "expr_04_laugh.webp", "expr_05_sideeye.webp", "expr_06_sleepy.webp", "expr_07_sad.webp", "expr_08_panic.webp", "expr_09_smirk.webp", "expr_10_dizzy.webp", "expr_11_wink.webp", "expr_12_furious.webp", "expr_13_nervous.webp", "expr_14_goofy.webp", "expr_15_bliss.webp", "expr_16_stretch.webp", "expr_17_love.webp", "expr_18_puppy.webp", "expr_19_joy.webp", "expr_20_glare.webp"],
+        react: ["quirk_01.webp", "quirk_02.webp", "quirk_03.webp", "quirk_04.webp", "quirk_05.webp", "react_01_dance.webp", "react_02_panic.webp", "react_03_dunno.webp", "react_04_yay.webp", "react_05_boohoo.webp", "react_06_grumpy.webp", "react_07_omg.webp", "react_08_haha.webp", "react_09_facepalm.webp", "react_10_sleep.webp", "react_11_eep.webp", "react_12_yes.webp", "react_13_huh.webp", "react_14_nom.webp", "react_15_wooo.webp", "react_16_cheer.webp", "react_17_sighy.webp", "react_18_oops.webp", "react_19_nooo.webp", "react_20_ugh.webp", "react_21_cry.webp", "react_22_groove.webp", "react_23_sad.webp", "react_24_wah.webp", "react_25_strong.webp", "react_26_aww.webp", "react_27_love.webp", "react_28_devil.webp", "react_29_run.webp", "react_30_party.webp"],
+        fantasy: ["cozy_01.webp", "cozy_02.webp", "cozy_03.webp", "cozy_04.webp", "cozy_05.webp", "cozy_06.webp", "cozy_07.webp", "cozy_08.webp", "cozy_09.webp", "cozy_10.webp", "cozy_11.webp", "cozy_12.webp", "cozy_13.webp", "cozy_14.webp", "cozy_15.webp", "cozy_16.webp", "cozy_17.webp", "cozy_18.webp", "cozy_19.webp", "cozy_20.webp", "cozy_21.webp", "cozy_22.webp", "cozy_23.webp", "cozy_24.webp"],
+        chibi: ["chibi_01.webp", "chibi_02.webp", "chibi_03.webp", "chibi_04.webp", "chibi_05.webp", "chibi_06.webp", "chibi_07.webp", "chibi_08.webp", "chibi_09.webp", "chibi_10.webp", "chibi_11.webp", "chibi_12.webp", "chibi_13.webp", "chibi_14.webp", "chibi_15.webp", "chibi_16.webp", "chibi_17.webp", "chibi_18.webp", "chibi_19.webp", "chibi_20.webp", "chibi_21.webp"]
+      };
+      const EXPR_REACTION_MAP = {"expr_01_grin.webp": ["anim-jump", "\ud83d\ude04"], "expr_02_shock.webp": ["anim-shock", "\ud83d\ude31"], "expr_03_tongue.webp": ["anim-wiggle", "\ud83d\ude1c"], "expr_04_laugh.webp": ["anim-laugh", "\ud83d\ude02"], "expr_05_sideeye.webp": ["anim-sway", "\ud83e\udd28"], "expr_06_sleepy.webp": ["anim-sway", "\ud83d\ude34"], "expr_07_sad.webp": ["anim-float", "\ud83d\ude22"], "expr_08_panic.webp": ["anim-angry", "\ud83d\ude31"], "expr_09_smirk.webp": ["anim-pulse", "\ud83d\ude0f"], "expr_10_dizzy.webp": ["anim-dizzy", "\ud83d\ude35\u200d\ud83d\udcab"], "expr_11_wink.webp": ["anim-squash", "\ud83d\ude09"], "expr_12_furious.webp": ["anim-angry", "\ud83d\ude21"], "expr_13_nervous.webp": ["anim-shock", "\ud83d\ude2c"], "expr_14_goofy.webp": ["anim-jump", "\ud83d\ude01"], "expr_15_bliss.webp": ["anim-float", "\u263a\ufe0f"], "expr_16_stretch.webp": ["anim-squash", "\ud83e\udd2a"], "expr_17_love.webp": ["anim-pulse", "\ud83d\ude0d"], "expr_18_puppy.webp": ["anim-wiggle", "\ud83e\udd7a"], "expr_19_joy.webp": ["anim-jump", "\ud83e\udd29"], "expr_20_glare.webp": ["anim-angry", "\ud83d\ude12"]};
+      const FUSE_PRESETS = {
+        laugh:  { anim: "anim-laugh",  badge: "😂" },
+        love:   { anim: "anim-pulse",  badge: "😍" },
+        shock:  { anim: "anim-shock",  badge: "😱" },
+        angry:  { anim: "anim-angry",  badge: "😡" },
+        dizzy:  { anim: "anim-dizzy",  badge: "😵‍💫" },
+        jump:   { anim: "anim-jump",   badge: "🤩" },
+        squash: { anim: "anim-squash", badge: "🤪" },
+        sway:   { anim: "anim-sway",   badge: "😴" }
+      };
+      const CUSTOM_AVATAR_PACKS = {
+        cute: ["cute_01.webp", "cute_02.webp", "cute_03.webp", "cute_04.webp", "cute_05.webp", "cute_06.webp", "cute_07.webp", "cute_08.webp", "cute_09.webp", "cute_10.webp", "cute_11.webp", "cute_12.webp", "cute_13.webp", "cute_14.webp", "cute_15.webp", "cute_16.webp", "cute_17.webp", "cute_18.webp", "cute_19.webp", "cute_20.webp", "cute_21.webp", "cute_22.webp", "cute_23.webp", "cute_24.webp", "cute_25.webp", "cute_26.webp", "cute_27.webp", "cute_28.webp", "cute_29.webp", "cute_30.webp", "cute_31.webp", "cute_32.webp", "cute_33.webp", "cute_34.webp", "cute_35.webp", "cute_36.webp"],
+        editorial: ["editorial_01.webp", "editorial_02.webp", "editorial_03.webp", "editorial_04.webp", "editorial_05.webp", "editorial_06.webp"],
+        mono: ["mono_01.webp", "mono_02.webp", "mono_03.webp", "mono_04.webp", "mono_05.webp", "mono_06.webp", "mono_07.webp", "mono_08.webp", "mono_09.webp", "mono_10.webp", "mono_11.webp", "mono_12.webp", "mono_13.webp", "mono_14.webp", "mono_15.webp", "mono_16.webp", "mono_17.webp", "mono_18.webp", "mono_19.webp", "mono_20.webp", "mono_21.webp", "mono_22.webp", "mono_23.webp", "mono_24.webp", "mono_25.webp", "mono_26.webp", "mono_27.webp", "mono_28.webp", "mono_29.webp", "mono_30.webp", "mono_31.webp", "mono_32.webp", "mono_33.webp", "mono_34.webp", "mono_35.webp"],
+        quirky: ["quirky_01.webp", "quirky_02.webp", "quirky_03.webp", "quirky_04.webp", "quirky_05.webp", "quirky_06.webp", "quirky_07.webp", "quirky_08.webp", "quirky_09.webp", "quirky_10.webp", "quirky_11.webp", "quirky_12.webp", "quirky_13.webp", "quirky_14.webp", "quirky_15.webp", "quirky_16.webp", "quirky_17.webp", "quirky_18.webp", "quirky_19.webp", "quirky_20.webp", "quirky_21.webp", "quirky_22.webp", "quirky_23.webp", "quirky_24.webp"]
+      };
+      let activeStickerTab = "expr";
+      let activeFuseMode = "auto";
+
+      function resolveFusedReaction(tab, filename) {
+        if (activeFuseMode !== "auto" && FUSE_PRESETS[activeFuseMode]) {
+          return FUSE_PRESETS[activeFuseMode];
+        }
+        if (tab === "expr" && EXPR_REACTION_MAP[filename]) {
+          return { anim: EXPR_REACTION_MAP[filename][0], badge: EXPR_REACTION_MAP[filename][1] };
+        }
+        const fn = String(filename || "").toLowerCase();
+        if (fn.includes("haha") || fn.includes("dance") || fn.includes("groove")) return { anim: "anim-laugh", badge: "😂" };
+        if (fn.includes("panic") || fn.includes("omg") || fn.includes("eep")) return { anim: "anim-shock", badge: "😱" };
+        if (fn.includes("grumpy") || fn.includes("ugh") || fn.includes("devil")) return { anim: "anim-angry", badge: "😡" };
+        if (fn.includes("love") || fn.includes("aww")) return { anim: "anim-pulse", badge: "😍" };
+        if (fn.includes("yay") || fn.includes("cheer") || fn.includes("wooo") || fn.includes("party")) return { anim: "anim-jump", badge: "🎉" };
+        if (fn.includes("huh") || fn.includes("dunno") || fn.includes("oops")) return { anim: "anim-dizzy", badge: "😵‍💫" };
+        if (fn.includes("sleep") || fn.includes("sigh") || fn.includes("sad") || fn.includes("boohoo")) return { anim: "anim-sway", badge: "😴" };
+        if (fn.includes("nom") || fn.includes("strong")) return { anim: "anim-squash", badge: "💪" };
+        // Fuse expressive cycle across cozy & chibi art so EVERY art sticker feels alive!
+        const keys = Object.keys(FUSE_PRESETS);
+        let h = 0; for (let i = 0; i < fn.length; i++) h = (h * 31 + fn.charCodeAt(i)) >>> 0;
+        const autoKey = keys[h % keys.length];
+        return { anim: FUSE_PRESETS[autoKey].anim, badge: "" };
+      }
+
+      function renderStickerDrawer(tab) {
+        activeStickerTab = tab || activeStickerTab || "expr";
+        const grid = document.getElementById("stickerGrid");
+        if (!grid) return;
+        document.querySelectorAll("#stickerTabs [data-stk-tab]").forEach(b => b.classList.toggle("active", b.dataset.stkTab === activeStickerTab));
+        document.querySelectorAll("#stickerFuseBar [data-fuse-mode]").forEach(b => b.classList.toggle("active", b.dataset.fuseMode === activeFuseMode));
+        if (activeStickerTab === "quick") {
+          const quick = [
+            ["🎉", "Happy Birthday! 🎂", "Birthday"],
+            ["🚀", "On my way!", "On My Way"],
+            ["☕", "Coffee break?", "Coffee"],
+            ["🔥", "Awesome work!", "Awesome"],
+            ["✅", "Schedule Done!", "Done!"],
+            ["👋", "Hey there!", "Hello!"]
+          ];
+          grid.innerHTML = quick.map(([emo, cap, lbl]) =>
+            `<button type="button" class="sticker-tile" data-send-sticker="${emo}|${cap}" style="padding:10px 6px;"><span class="sticker-anim">${emo}</span><span style="font-size:11px;font-weight:700;">${lbl}</span></button>`
+          ).join("");
+          return;
+        }
+        const folder = activeStickerTab === "expr" ? "stickers_expr" : activeStickerTab === "react" ? "stickers_react" : activeStickerTab === "fantasy" ? "stickers_fantasy" : "stickers_chibi";
+        const list = CUSTOM_STICKER_PACKS[activeStickerTab] || [];
+        grid.innerHTML = list.map(fn => {
+          const url = `assets/custom_art/${folder}/${fn}`;
+          const fused = resolveFusedReaction(activeStickerTab, fn);
+          return `<button type="button" class="stk-art-btn" data-send-art-sticker="${url}" data-stk-anim="${fused.anim}" data-stk-badge="${esc(fused.badge || "")}" style="position:relative;">
+            <img loading="lazy" src="${url}" alt="Sticker" class="${fused.anim}" style="animation-duration:2.2s;" />
+            ${fused.badge ? `<span style="position:absolute;top:2px;right:2px;font-size:12px;line-height:1;">${fused.badge}</span>` : ""}
+          </button>`;
+        }).join("");
+      }
+
+      function openIllustratedAvatarPicker() {
+        let curTab = "cute";
+        function renderPicker() {
+          const list = CUSTOM_AVATAR_PACKS[curTab] || [];
+          actionModalBox.innerHTML = `
+            <div class="editorial-title" style="font-size:18px;font-weight:800;margin-bottom:8px;">Choose Illustrated Avatar (101)</div>
+            <div class="stk-tabs" style="margin-bottom:10px;">
+              <button type="button" class="stk-tab-btn ${curTab === "cute" ? "active" : ""}" data-av-tab="cute">🎨 Cute (${CUSTOM_AVATAR_PACKS.cute.length})</button>
+              <button type="button" class="stk-tab-btn ${curTab === "editorial" ? "active" : ""}" data-av-tab="editorial">✨ Portraits (${CUSTOM_AVATAR_PACKS.editorial.length})</button>
+              <button type="button" class="stk-tab-btn ${curTab === "mono" ? "active" : ""}" data-av-tab="mono">🖤 Mono (${CUSTOM_AVATAR_PACKS.mono.length})</button>
+              <button type="button" class="stk-tab-btn ${curTab === "quirky" ? "active" : ""}" data-av-tab="quirky">🤪 Quirky (${CUSTOM_AVATAR_PACKS.quirky.length})</button>
+            </div>
+            <div class="av-gallery-grid">
+              ${list.map(fn => {
+                const url = "assets/custom_art/avatars/" + fn;
+                const isAct = state.profile.avatar === url;
+                return `<button type="button" class="av-gallery-item ${isAct ? "active" : ""}" data-pick-av="${url}"><img loading="lazy" src="${url}" alt="Avatar" /></button>`;
+              }).join("")}
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+              <button type="button" class="chip-btn" id="cancelModBtn">Close</button>
+            </div>
+          `;
+          actionModal.classList.add("open");
+          document.getElementById("cancelModBtn").onclick = () => actionModal.classList.remove("open");
+          actionModalBox.querySelectorAll("[data-av-tab]").forEach(b => {
+            b.onclick = () => { curTab = b.dataset.avTab; renderPicker(); };
+          });
+          actionModalBox.querySelectorAll("[data-pick-av]").forEach(b => {
+            b.onclick = () => {
+              state.profile.avatar = b.dataset.pickAv;
+              persistAll();
+              renderMyProfile();
+              renderSidebar();
+              actionModal.classList.remove("open");
+              showToast("Profile avatar updated!");
+            };
+          });
+        }
+        renderPicker();
+      }
+      window.openIllustratedAvatarPicker = openIllustratedAvatarPicker;
+
       document.getElementById("openStickerBtn").addEventListener("click", () => {
         plusDrawer.classList.remove("open");
-        document.getElementById("stickerDrawer").classList.toggle("open");
+        const dr = document.getElementById("stickerDrawer");
+        const opening = !dr.classList.contains("open");
+        dr.classList.toggle("open");
+        if (opening) renderStickerDrawer(activeStickerTab);
       });
       document.getElementById("stickerDrawer").addEventListener("click", (e) => {
+        const fuseBtn = e.target.closest("[data-fuse-mode]");
+        if (fuseBtn) {
+          activeFuseMode = fuseBtn.dataset.fuseMode;
+          renderStickerDrawer(activeStickerTab);
+          return;
+        }
+        const tabBtn = e.target.closest("[data-stk-tab]");
+        if (tabBtn) { renderStickerDrawer(tabBtn.dataset.stkTab); return; }
+        const artBtn = e.target.closest("[data-send-art-sticker]");
+        if (artBtn) {
+          const c = getChat();
+          if (!c) return;
+          document.getElementById("stickerDrawer").classList.remove("open");
+          const mid = "astk_" + Date.now();
+          const url = artBtn.dataset.sendArtSticker;
+          const anim = artBtn.dataset.stkAnim || "anim-bounce";
+          const badge = artBtn.dataset.stkBadge || "";
+          c.messages.push({ id: mid, dir: "out", text: "", artSticker: url, stickerAnim: anim, stickerBadge: badge, status: "Sent", reactions: [] });
+          c.time = "Now";
+          playNotifSound("send");
+          trackDataUsage(14500, 0);
+          persistAll(); renderSidebar(); renderMessages();
+          sendFirestoreMessage(c, mid, { text: (badge ? badge + " " : "🎨 ") + "Sticker" });
+          return;
+        }
         const st = e.target.closest("[data-send-sticker]");
         if (!st) return;
         const [emo, caption] = st.dataset.sendSticker.split("|");
