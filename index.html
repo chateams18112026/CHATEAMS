@@ -6,6 +6,9 @@
   <title>CHATEAMS — Editorial Monochrome Edition</title>
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -4195,6 +4198,411 @@
       background: var(--ios-blue) !important;
       color: #FFFFFF !important;
     }
+
+    /* === LARGE COMFORTABLE FLOATING BOTTOM PILL === */
+    .global-dock {
+      width: min(calc(100vw - 24px), 420px) !important;
+      max-width: calc(100vw - 24px) !important;
+      justify-content: space-between !important;
+      padding: 8px 10px !important;
+      gap: 6px !important;
+      bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
+    }
+    .dock-btn {
+      height: 52px !important;
+      flex: 1 1 0 !important;
+      justify-content: center !important;
+      padding: 0 10px !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      gap: 7px !important;
+      white-space: nowrap !important;
+    }
+    .dock-btn svg.ico {
+      width: 24px !important;
+      height: 24px !important;
+      stroke-width: 1.9 !important;
+    }
+    .dock-btn.active {
+      flex: 1.65 1 0 !important;
+      padding: 0 16px !important;
+    }
+    #myProfileLayer .fs-body, #subPageLayer .fs-body {
+      padding-bottom: 108px !important;
+    }
+
+    /* === CHATEAMS SUPER-MESSENGER FLAGSHIP UI === */
+    :root {
+      --brand-a: #4F46E5;
+      --brand-b: #7C3AED;
+      --brand-c: #0EA5E9;
+      --brand-glow: rgba(79, 70, 229, 0.28);
+      --brand-soft: rgba(79, 70, 229, 0.10);
+      --surface-app: #F4F6FB;
+      --surface-card: #FFFFFF;
+      --surface-row-hover: #EEF2FF;
+      --hairline: rgba(15, 23, 42, 0.07);
+    }
+    body[data-accent="emerald"] {
+      --brand-a: #059669; --brand-b: #10B981; --brand-c: #14B8A6;
+      --brand-glow: rgba(16, 185, 129, 0.28); --brand-soft: rgba(16, 185, 129, 0.11);
+      --surface-row-hover: #ECFDF5;
+    }
+    body[data-accent="sky"] {
+      --brand-a: #0284C7; --brand-b: #2563EB; --brand-c: #38BDF8;
+      --brand-glow: rgba(2, 132, 199, 0.28); --brand-soft: rgba(2, 132, 199, 0.11);
+      --surface-row-hover: #EFF6FF;
+    }
+    body[data-accent="plum"] {
+      --brand-a: #6D28D9; --brand-b: #A21CAF; --brand-c: #EC4899;
+      --brand-glow: rgba(109, 40, 217, 0.28); --brand-soft: rgba(109, 40, 217, 0.11);
+      --surface-row-hover: #F5F3FF;
+    }
+    body[data-accent="coral"] {
+      --brand-a: #E11D48; --brand-b: #F97316; --brand-c: #F59E0B;
+      --brand-glow: rgba(225, 29, 72, 0.28); --brand-soft: rgba(225, 29, 72, 0.11);
+      --surface-row-hover: #FFF1F2;
+    }
+    body.dark-mode {
+      --surface-app: #090B12;
+      --surface-card: #121624;
+      --surface-row-hover: rgba(255, 255, 255, 0.05);
+      --hairline: rgba(255, 255, 255, 0.07);
+    }
+
+    /* App Canvas & OLED Dark Mode Depth */
+    body, .app-shell, .sidebar {
+      background: var(--surface-app) !important;
+    }
+    body.dark-mode, body.dark-mode .app-shell, body.dark-mode .sidebar {
+      background: #090B12 !important;
+    }
+
+    /* Bold Signature Brand Header (Slack/Teams + Telegram Energy) */
+    .sidebar-head {
+      background: linear-gradient(135deg, var(--brand-a) 0%, var(--brand-b) 68%, var(--brand-c) 100%) !important;
+      color: #FFFFFF !important;
+      padding: max(18px, env(safe-area-inset-top, 18px)) 16px 22px !important;
+      border-bottom-left-radius: 26px !important;
+      border-bottom-right-radius: 26px !important;
+      box-shadow: 0 10px 28px var(--brand-glow) !important;
+      border-bottom: none !important;
+      margin-bottom: 4px !important;
+    }
+    body.dark-mode .sidebar-head {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--brand-a) 72%, #090B12) 0%, color-mix(in srgb, var(--brand-b) 65%, #090B12) 100%) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+    }
+    .sidebar-head .sidebar-heading,
+    .sidebar-head #sidebarTitle {
+      color: #FFFFFF !important;
+      font-size: 26px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.03em !important;
+    }
+    .sidebar-head .sidebar-sub,
+    .sidebar-head #sidebarSub {
+      color: rgba(255, 255, 255, 0.86) !important;
+      font-weight: 500 !important;
+    }
+    .sidebar-head .mono-icon-btn {
+      background: rgba(255, 255, 255, 0.18) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      backdrop-filter: blur(10px) !important;
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 13px !important;
+    }
+    .sidebar-head .mono-icon-btn svg {
+      stroke: #FFFFFF !important;
+    }
+    .sidebar-head #newChatBtn {
+      display: none !important;
+    }
+
+    /* Sleek Elevated Floating Search Bar Overlapping Header */
+    .search-wrap {
+      margin-top: -16px !important;
+      padding: 0 16px 6px !important;
+      position: relative !important;
+      z-index: 4 !important;
+    }
+    .search-bar {
+      background: var(--surface-card) !important;
+      border: 1px solid var(--hairline) !important;
+      border-radius: 16px !important;
+      padding: 10px 14px !important;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+    }
+    body.dark-mode .search-bar {
+      background: #141928 !important;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    /* Crisp Workspace Filter Pills (Slack + WhatsApp) */
+    .filter-row {
+      padding: 6px 16px 8px !important;
+      gap: 8px !important;
+    }
+    .filter-row .chip-btn {
+      border-radius: 12px !important;
+      padding: 7px 14px !important;
+      font-weight: 700 !important;
+      background: var(--surface-card) !important;
+      border: 1px solid var(--hairline) !important;
+    }
+    .filter-row .chip-btn.active {
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b)) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px var(--brand-glow) !important;
+    }
+
+    /* Vibrant Glowing Story / Active Now Rings (Telegram + Instagram) */
+    .imsg-round-strip {
+      padding: 8px 16px 12px !important;
+      gap: 14px !important;
+    }
+    .imsg-round-av {
+      width: 58px !important;
+      height: 58px !important;
+      padding: 2.5px !important;
+      background: linear-gradient(135deg, var(--brand-a), #EC4899, #10B981) !important;
+      border-radius: 50% !important;
+      box-shadow: 0 6px 14px var(--brand-glow) !important;
+      transition: transform 0.18s ease !important;
+    }
+    .imsg-round-tile:active .imsg-round-av {
+      transform: scale(0.92) !important;
+    }
+    .imsg-round-av img {
+      border: 2.5px solid var(--surface-app) !important;
+      border-radius: 50% !important;
+    }
+    body.dark-mode .imsg-round-av img {
+      border-color: #090B12 !important;
+    }
+    .imsg-round-dot {
+      width: 13px !important;
+      height: 13px !important;
+      background: #10B981 !important;
+      border: 2.5px solid var(--surface-app) !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+    }
+    .imsg-round-name {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      margin-top: 5px !important;
+    }
+
+    /* Edge-to-Edge Native Chat List (WhatsApp + Telegram Fluidity — No Clunky Boxes!) */
+    .ios-recents-title {
+      padding: 6px 18px 4px !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase !important;
+      color: var(--brand-a) !important;
+    }
+    .ios-recents-list {
+      background: var(--surface-card) !important;
+      border-radius: 22px !important;
+      margin: 4px 12px 110px !important;
+      padding: 4px 0 !important;
+      border: 1px solid var(--hairline) !important;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+      overflow: hidden !important;
+    }
+    body.dark-mode .ios-recents-list {
+      background: #111522 !important;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+    }
+    .ios-recent-row {
+      padding: 12px 14px !important;
+      gap: 13px !important;
+      border-radius: 0 !important;
+      border-bottom: 1px solid var(--hairline) !important;
+      transition: background 0.16s ease, transform 0.14s ease !important;
+    }
+    .ios-recent-row:last-child { border-bottom: none !important; }
+    .ios-recent-row:active {
+      transform: scale(0.985) !important;
+      background: var(--surface-row-hover) !important;
+    }
+    .ios-recent-row.active {
+      background: var(--brand-soft) !important;
+    }
+    .ios-recent-av {
+      width: 54px !important;
+      height: 54px !important;
+      border-radius: 50% !important;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.10) !important;
+    }
+    .ios-recent-name {
+      font-size: 15.5px !important;
+      font-weight: 700 !important;
+    }
+    .ios-recent-time.has-unread {
+      color: var(--brand-a) !important;
+      font-weight: 700 !important;
+    }
+    .ios-recent-sub-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+    .super-unread-badge {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px var(--brand-glow);
+    }
+
+    /* Thumb-Reachable Floating New Chat FAB (WhatsApp + Google Chat) */
+    .chateams-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 84px;
+      z-index: 95;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      border: none;
+      background: linear-gradient(135deg, var(--brand-a) 0%, var(--brand-b) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px var(--brand-glow), 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
+    }
+    .chateams-fab svg.ico {
+      width: 26px !important;
+      height: 26px !important;
+      stroke: #FFFFFF !important;
+      stroke-width: 2.1 !important;
+    }
+    .chateams-fab:active {
+      transform: scale(0.9);
+    }
+    .app-shell:not(.mobile-show-list) .chateams-fab {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.7);
+    }
+    @media (min-width: 769px) {
+      .chateams-fab { left: 280px; right: auto; }
+    }
+
+    /* Rich Telegram + iMessage Chat Bubbles & Floating Composer */
+    .msg-row.out .bubble {
+      background: linear-gradient(135deg, var(--brand-a) 0%, var(--brand-b) 100%) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 20px 20px 5px 20px !important;
+      box-shadow: 0 5px 16px var(--brand-glow) !important;
+    }
+    .msg-row.in .bubble {
+      background: var(--surface-card) !important;
+      border: 1px solid var(--hairline) !important;
+      border-radius: 20px 20px 20px 5px !important;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06) !important;
+    }
+    body.dark-mode .msg-row.in .bubble {
+      background: #171C2B !important;
+      color: #F1F5F9 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    .send-lime-btn, .lime-primary-btn, .mono-icon-btn.solid {
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b)) !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 14px var(--brand-glow) !important;
+    }
+
+    /* Vibrant Active Bottom Pill Synced With Brand Mood */
+    .dock-btn.active {
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b)) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 6px 16px var(--brand-glow) !important;
+    }
+    body.dark-mode .global-dock {
+      background: rgba(18, 22, 36, 0.86) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    /* === SUPER-APP FEATURES CSS (Vault, File Card, Bill Split, Scrollable Folders) === */
+    .filter-row {
+      display: flex !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+      -webkit-overflow-scrolling: touch !important;
+      flex-wrap: nowrap !important;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-row .chip-btn { flex-shrink: 0 !important; white-space: nowrap !important; }
+    .vault-chip-btn {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.08), rgba(79, 70, 229, 0.14)) !important;
+      color: var(--brand-a) !important;
+      border-color: var(--brand-glow) !important;
+    }
+    body.dark-mode .vault-chip-btn {
+      background: rgba(99, 102, 241, 0.18) !important;
+      color: #C7D2FE !important;
+    }
+    .super-file-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.08);
+      margin-bottom: 4px;
+      min-width: 205px;
+    }
+    .msg-row.out .super-file-card { background: rgba(255, 255, 255, 0.16); }
+    .super-file-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.24);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10.5px; font-weight: 900; flex-shrink: 0;
+    }
+    .super-file-dl {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      color: inherit; text-decoration: none;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; flex-shrink: 0;
+    }
+    .super-bill-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.07);
+      min-width: 225px;
+      margin-bottom: 4px;
+    }
+    .msg-row.out .super-bill-card { background: rgba(255, 255, 255, 0.15); }
+    .super-bill-row {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; border: none; border-radius: 10px;
+      padding: 7px 10px; font-size: 12px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.22); color: inherit; cursor: pointer;
+    }
+    .super-bill-row.paid { opacity: 0.72; text-decoration: line-through; }
 </style>
 </head>
 <body>
@@ -4269,8 +4677,14 @@
           <div class="editorial-title sidebar-heading" id="sidebarTitle">Chats</div>
           <div class="sidebar-sub" id="sidebarSub" style="display:flex;align-items:center;gap:6px;"><span id="netDot" style="width:8px;height:8px;border-radius:50%;background:#9B9BA1;display:inline-block;"></span><span id="netStatusText">Connecting...</span></div>
         </div>
-        <div style="display:flex;gap:7px;">
-          <button class="mono-icon-btn" id="openSettingsTopBtn" title="Settings" aria-label="Settings">
+        <div style="display:flex;gap:7px;align-items:center;">
+          <button class="mono-icon-btn header-glass-btn" id="quickAccentBtn" title="Change Theme Color" aria-label="Theme Color">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1.5" fill="currentColor" stroke="none"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/></svg>
+          </button>
+          <button class="mono-icon-btn header-glass-btn" id="quickThemeBtn" title="Light / Dark Mode" aria-label="Light / Dark Mode">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="mono-icon-btn header-glass-btn" id="openSettingsTopBtn" title="Settings" aria-label="Settings">
             <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
           <button class="mono-icon-btn solid" id="newChatBtn" title="New Message" aria-label="New Message">
@@ -4287,9 +4701,12 @@
       </div>
 
       <div class="filter-row" id="filterRow">
-        <button class="chip-btn active" data-filter="all">All Chats</button>
+        <button class="chip-btn active" data-filter="all">All</button>
         <button class="chip-btn" data-filter="unread">Unread</button>
+        <button class="chip-btn" data-filter="personal">Personal</button>
         <button class="chip-btn" data-filter="group">Groups</button>
+        <button class="chip-btn" data-filter="work">Work</button>
+        <button class="chip-btn vault-chip-btn" id="openVaultFolderBtn" type="button">🔒 Vault</button>
       </div>
 
       <div id="homeSmartSlots"></div>
@@ -4298,6 +4715,9 @@
       <div class="hub-panel" id="friendsPanel"></div>
       <div class="hub-panel" id="groupsPanel"></div>
       <div class="hub-panel" id="callsPanel"></div>
+      <button type="button" class="chateams-fab" id="floatingNewChatFab" title="New Chat" aria-label="New Chat">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="12" y1="8.5" x2="12" y2="14.5"/><line x1="9" y1="11.5" x2="15" y2="11.5"/></svg>
+      </button>
     </aside>
 
     <!-- ACTIVE CHAT -->
@@ -4398,6 +4818,22 @@
             <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span>Secret Chat</span>
           </button>
+          <button class="plus-tile" data-act="anyfile">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            <span>Share File</span>
+          </button>
+          <button class="plus-tile" data-act="splitbill">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Split Bill</span>
+          </button>
+          <button class="plus-tile" data-act="voicetotext">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <span>Voice→Text</span>
+          </button>
+          <button class="plus-tile" data-act="screenshare">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Screen Share</span>
+          </button>
         </div>
       </div>
 
@@ -4407,6 +4843,7 @@
             <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           </button>
           <div class="composer-box" id="composerBox">
+            <div id="fileUploadProgWrap" style="display:none;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--brand-soft);font-size:12px;font-weight:700;margin-bottom:4px;"><span id="fileUploadProgText">Uploading file...</span><div style="flex:1;height:6px;background:rgba(128,128,128,0.2);border-radius:999px;overflow:hidden;"><div id="fileUploadProgBar" style="width:0%;height:100%;background:linear-gradient(90deg,var(--brand-a),var(--brand-b));transition:width 0.15s;"></div></div></div>
             <div id="schedBanner" style="display:none;align-items:center;justify-content:space-between;background:var(--bg-soft);padding:5px 10px;border-radius:10px;font-size:12px;font-weight:700;">
               <span id="schedText">Send Later: Tomorrow 10:00 AM</span>
               <button id="cancelSchedBtn" type="button" style="border:none;background:none;color:var(--ink);cursor:pointer;font-weight:800;">✕</button>
@@ -4416,7 +4853,7 @@
               <button id="clearPhotoBtn" type="button" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;border:none;background:#0D0D0D;color:#fff;font-size:11px;cursor:pointer;">✕</button>
             </div>
             <div class="composer-line" id="normalComposerLine">
-              <input class="composer-input" id="msgInput" type="text" placeholder="iMessage" autocomplete="off" />
+              <input class="composer-input" id="msgInput" type="text" placeholder="Message CHATEAMS..." autocomplete="off" />
               <button class="mono-icon-btn" id="openStickerBtn" style="width:32px;height:32px;border:none;" title="Animated Stickers">
                 <svg class="ico" style="width:18px;height:18px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
               </button>
@@ -4451,6 +4888,7 @@
 
   <!-- Hidden File Input ONLY for Photo Sharing inside Chat -->
   <input type="file" id="sharePhotoInput" accept="image/*" style="display:none;" />
+  <input type="file" id="shareAnyFileInput" style="display:none;" />
 
   <!-- =========================================================
        FULL-SCREEN MY PROFILE ("Your Profile" — Clean Editorial 261290.jpg)
@@ -4720,8 +5158,14 @@
       <button class="tb-pick-btn" data-tb="check" title="Confirmed">
         <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       </button>
-      <button class="tb-pick-btn" data-tb="bookmark" title="Save Message">
+      <button class="tb-pick-btn" data-tb="bookmark" title="Save to Vault">
         <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="tb-pick-btn" data-tb="todo" title="Convert to To-Do Task">
+        <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg>
+      </button>
+      <button class="tb-pick-btn" data-tb="event" title="Schedule as Event">
+        <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       </button>
     </div>
   </div>
@@ -5237,6 +5681,8 @@
         const filtered = state.chats.filter(c => {
           if (state.filter === "unread" && !c.unread) return false;
           if (state.filter === "group" && !c.isGroup) return false;
+          if (state.filter === "personal" && c.isGroup) return false;
+          if (state.filter === "work" && !(c.folder === "work" || c.isGroup || /team|work|office|project|client/i.test(c.name || ""))) return false;
           if (state.filter === "secret" && !c.isSecret) return false;
           if (state.filter === "unknown") return Boolean(c.isUnknown);
           if (state.privacy.unknownFilter && c.isUnknown && state.filter === "all") return false;
@@ -5258,12 +5704,14 @@
               <span class="ios-recent-body">
                 <span class="ios-recent-top">
                   <span class="ios-recent-name">
-                    ${c.unread > 0 ? '<span class="ios-unread-dot"></span>' : ""}
                     <span>${esc(c.name)}</span>
                   </span>
-                  <span class="ios-recent-time">${esc(c.time)}</span>
+                  <span class="ios-recent-time ${c.unread > 0 ? "has-unread" : ""}">${esc(c.time)}</span>
                 </span>
-                <span class="ios-recent-sub">${esc(prev)}${esc(locHint)}</span>
+                <span class="ios-recent-sub-row">
+                  <span class="ios-recent-sub">${esc(prev)}${esc(locHint)}</span>
+                  ${c.unread > 0 ? `<span class="super-unread-badge">${c.unread > 99 ? "99+" : c.unread}</span>` : ""}
+                </span>
               </span>
               <svg class="ico" style="width:15px;height:15px;color:var(--ink-faint);flex-shrink:0;" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
             </button>
@@ -6009,6 +6457,37 @@
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
                 ${mapHref ? `<a href="${esc(mapHref)}" target="_blank" rel="noopener" class="chip-btn active" style="text-decoration:none;padding:4px 10px;font-size:11.5px;">Open Map ↗</a>` : ""}
                 ${liveActive && m.dir === "out" ? `<button type="button" class="chip-btn" data-stop-live-loc="${m.id}" style="padding:4px 10px;font-size:11.5px;color:var(--danger);border-color:var(--danger);">Stop Sharing</button>` : ""}
+              </div>
+            </div>`;
+          }
+          if (m.fileAttachment) {
+            const fa = m.fileAttachment;
+            const ext = (fa.name || "FILE").split(".").pop().toUpperCase().slice(0, 5);
+            body += `<div class="super-file-card">
+              <div class="super-file-badge">${esc(ext)}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(fa.name || "Document")}</div>
+                <div style="font-size:11px;opacity:0.78;">${esc(fa.sizeLabel || "")}</div>
+              </div>
+              ${fa.url ? `<a href="${esc(fa.url)}" download="${esc(fa.name || "file")}" target="_blank" rel="noopener" class="super-file-dl" title="Download">⬇</a>` : ""}
+            </div>`;
+          }
+          if (m.billSplit) {
+            const bs = m.billSplit;
+            const per = bs.members && bs.members.length ? Math.round((Number(bs.total) || 0) / bs.members.length) : 0;
+            body += `<div class="super-bill-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;opacity:0.8;">💸 Split Bill</span>
+                <span style="font-size:15px;font-weight:900;">₹${esc(String(bs.total || 0))}</span>
+              </div>
+              <div style="font-weight:800;font-size:14px;margin:2px 0 6px;">${esc(bs.title || "Expense")} · <span style="opacity:0.85;">₹${per}/person</span></div>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                ${(bs.members || []).map((mem, idx) => `
+                  <button type="button" class="super-bill-row ${mem.paid ? "paid" : ""}" data-bill-m="${m.id}" data-bill-i="${idx}">
+                    <span>${esc(mem.name)}</span>
+                    <span>${mem.paid ? "✅ Paid" : "₹" + per + " · Tap paid"}</span>
+                  </button>
+                `).join("")}
               </div>
             </div>`;
           }
@@ -8664,6 +9143,15 @@
             <button type="button" class="mono-row" data-live-loc-min="60"><span>Live for 1 hour</span><span>›</span></button>
             <button type="button" class="mono-row" data-live-loc-min="480"><span>Live for 8 hours</span><span>›</span></button>
           </div>
+          <div class="mono-card" style="margin-bottom:12px;">
+            <button type="button" class="mono-row" id="sendArrivalSafeBtn">
+              <div style="text-align:left;">
+                <div style="font-weight:800;color:#10B981;">🛡️ Send "Reached Safely" Check-In</div>
+                <div style="font-size:11.5px;color:var(--ink-muted);">Instant GPS arrival alert with Google Maps pin</div>
+              </div>
+              <span>›</span>
+            </button>
+          </div>
           <div style="display:flex;justify-content:flex-end;">
             <button class="chip-btn" id="cancelModBtn">Cancel</button>
           </div>
@@ -8971,7 +9459,18 @@
           if (m) {
             if (pick.dataset.tb === "bookmark") {
               state.savedItems.unshift({ id: "sv_" + Date.now(), type: "Message", text: m.text || "Saved item", from: c.name });
-              showToast("Saved to Saved Items");
+              if (typeof window.chateamsAddToVault === "function") window.chateamsAddToVault({ type: "Message", title: "From " + c.name, text: m.text || "Saved message" });
+              showToast("🔒 Saved to My Vault");
+            } else if (pick.dataset.tb === "todo") {
+              const taskTxt = (m.text || "Follow up with " + c.name).slice(0, 120);
+              state.calendarEvents = state.calendarEvents || [];
+              state.calendarEvents.unshift({ id: "cev_" + Date.now(), date: (typeof getTodayIso === "function" ? getTodayIso() : new Date().toISOString().slice(0,10)), title: taskTxt, time: "10:00", kind: "todo", tagged: c.handle || c.name, note: "From chat with " + c.name, done: false });
+              if (typeof persistAll === "function") persistAll();
+              if (typeof renderActiveNowAndHomeBanners === "function") renderActiveNowAndHomeBanners();
+              showToast("✅ Added to To-Do List!");
+            } else if (pick.dataset.tb === "event") {
+              const evTxt = (m.text || "Meeting with " + c.name).slice(0, 120);
+              if (typeof window.chateamsOpenQuickEventModal === "function") window.chateamsOpenQuickEventModal(evTxt, c.handle || c.name);
             } else {
               m.reactions = m.reactions || [];
               const idx = m.reactions.indexOf(pick.dataset.tb);
@@ -12674,5 +13173,418 @@
       <button type="button" class="pin-key" data-pin="back">⌫</button>
     </div>
   </div>
+
+    <script>
+      // === CHATEAMS SUPER-MESSENGER UI CONTROLS ===
+      (function initSuperMessengerUI() {
+        const ACCENTS = [
+          { key: "indigo",  label: "CHATEAMS Indigo" },
+          { key: "emerald", label: "WhatsApp Emerald" },
+          { key: "sky",     label: "Telegram Sky" },
+          { key: "plum",    label: "Slack Plum" },
+          { key: "coral",   label: "Sunset Coral" }
+        ];
+        function applyAccent(key) {
+          const valid = ACCENTS.some(a => a.key === key) ? key : "indigo";
+          if (valid === "indigo") document.body.removeAttribute("data-accent");
+          else document.body.setAttribute("data-accent", valid);
+          try { localStorage.setItem("chateams_accent_v1", valid); } catch (e) {}
+          return valid;
+        }
+        try {
+          const saved = localStorage.getItem("chateams_accent_v1");
+          if (saved) applyAccent(saved);
+        } catch (e) {}
+
+        const accentBtn = document.getElementById("quickAccentBtn");
+        if (accentBtn) {
+          accentBtn.addEventListener("click", () => {
+            const cur = document.body.getAttribute("data-accent") || "indigo";
+            const idx = ACCENTS.findIndex(a => a.key === cur);
+            const next = ACCENTS[(idx + 1) % ACCENTS.length];
+            applyAccent(next.key);
+            if (typeof showToast === "function") showToast("🎨 Theme: " + next.label);
+          });
+        }
+
+        const themeBtn = document.getElementById("quickThemeBtn");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", () => {
+            const isDark = document.body.classList.toggle("dark-mode");
+            try {
+              if (typeof state !== "undefined") {
+                state.theme = isDark ? "dark" : "light";
+                if (typeof persistAll === "function") persistAll();
+              }
+            } catch (e) {}
+            if (typeof showToast === "function") showToast(isDark ? "🌙 OLED Dark Mode" : "☀️ Bright Pearl Mode");
+          });
+        }
+
+        const fab = document.getElementById("floatingNewChatFab");
+        if (fab) {
+          fab.addEventListener("click", () => {
+            const orig = document.getElementById("newChatBtn");
+            if (orig) orig.click();
+          });
+        }
+      })();
+    </script>
+
+    <script>
+      // === CHATEAMS ALL-IN-ONE SUPER-APP MODULE ===
+      (function initChateamsSuperApp() {
+        const VAULT_KEY = "chateams_vault_items_v1";
+        const VAULT_PIN_KEY = "chateams_vault_pin_v1";
+        let vaultUnlocked = false;
+
+        function loadVault() {
+          try { return JSON.parse(localStorage.getItem(VAULT_KEY) || "[]"); } catch (e) { return []; }
+        }
+        function saveVault(arr) {
+          try { localStorage.setItem(VAULT_KEY, JSON.stringify(arr.slice(0, 200))); } catch (e) {}
+        }
+        function getVaultPin() {
+          try { return localStorage.getItem(VAULT_PIN_KEY) || ""; } catch (e) { return ""; }
+        }
+
+        window.chateamsAddToVault = function(item) {
+          const arr = loadVault();
+          arr.unshift({
+            id: "v_" + Date.now(),
+            type: item.type || "Note",
+            title: item.title || "Saved Item",
+            text: item.text || "",
+            date: new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+          });
+          saveVault(arr);
+        };
+
+        function openVaultModal() {
+          const pin = getVaultPin();
+          if (pin && !vaultUnlocked) {
+            actionModalBox.innerHTML = `
+              <div class="editorial-title" style="font-size:19px;font-weight:800;margin-bottom:4px;">🔒 Unlock My Vault</div>
+              <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:12px;">Enter your 4-digit PIN to view private notes, links & files.</div>
+              <input id="vaultPinEnterInp" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--ink);font-size:18px;letter-spacing:0.25em;text-align:center;margin-bottom:12px;" />
+              <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button class="chip-btn" id="cancelModBtn" type="button">Cancel</button>
+                <button class="chip-btn active" id="unlockVaultSubmitBtn" type="button">Unlock</button>
+              </div>
+            `;
+            actionModal.classList.add("open");
+            document.getElementById("cancelModBtn").onclick = () => actionModal.classList.remove("open");
+            document.getElementById("unlockVaultSubmitBtn").onclick = () => {
+              const v = (document.getElementById("vaultPinEnterInp").value || "").trim();
+              if (v === pin) {
+                vaultUnlocked = true;
+                openVaultModal();
+              } else {
+                if (typeof showToast === "function") showToast("❌ Wrong PIN");
+              }
+            };
+            return;
+          }
+          const items = loadVault();
+          actionModalBox.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div class="editorial-title" style="font-size:19px;font-weight:800;">🔒 My Personal Vault</div>
+              <button class="chip-btn" id="vaultPinSetBtn" type="button" style="padding:5px 10px;font-size:11.5px;">${pin ? "🔑 Change/Lock PIN" : "🛡️ Set 4-Digit PIN"}</button>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+              <input id="vaultQuickInp" type="text" placeholder="Save a private note, link, or bill..." style="flex:1;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--ink);font-size:13.5px;" />
+              <button class="chip-btn active" id="vaultQuickAddBtn" type="button">Save</button>
+            </div>
+            <div style="max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+              ${items.length ? items.map(it => `
+                <div class="mono-card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:11px;font-weight:800;color:var(--brand-a);text-transform:uppercase;">${esc(it.type)} · ${esc(it.date || "")}</div>
+                    <div style="font-weight:700;font-size:13.5px;margin-top:2px;word-break:break-word;">${esc(it.text || it.title)}</div>
+                  </div>
+                  <button type="button" class="chip-btn" data-del-vault="${it.id}" style="padding:3px 8px;font-size:11px;">✕</button>
+                </div>
+              `).join("") : `<div style="text-align:center;padding:24px;color:var(--ink-muted);font-size:13px;">Your private vault is empty. Save notes, links, or long-press any chat message to bookmark here!</div>`}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              ${pin ? `<button class="chip-btn" id="vaultLockNowBtn" type="button">🔒 Lock Now</button>` : `<span></span>`}
+              <button class="chip-btn" id="cancelModBtn" type="button">Close</button>
+            </div>
+          `;
+          actionModal.classList.add("open");
+          document.getElementById("cancelModBtn").onclick = () => actionModal.classList.remove("open");
+          const lockBtn = document.getElementById("vaultLockNowBtn");
+          if (lockBtn) lockBtn.onclick = () => { vaultUnlocked = false; actionModal.classList.remove("open"); if (typeof showToast === "function") showToast("🔒 Vault Locked"); };
+          document.getElementById("vaultQuickAddBtn").onclick = () => {
+            const val = (document.getElementById("vaultQuickInp").value || "").trim();
+            if (!val) return;
+            window.chateamsAddToVault({ type: /^https?:\/\//i.test(val) ? "Link" : "Note", title: "Personal", text: val });
+            openVaultModal();
+          };
+          document.getElementById("vaultPinSetBtn").onclick = () => {
+            const np = prompt("Enter a new 4-digit PIN for My Vault (leave blank to remove PIN):", "");
+            if (np === null) return;
+            const clean = np.trim();
+            if (!clean) {
+              localStorage.removeItem(VAULT_PIN_KEY);
+              vaultUnlocked = true;
+              if (typeof showToast === "function") showToast("PIN removed");
+            } else {
+              localStorage.setItem(VAULT_PIN_KEY, clean);
+              vaultUnlocked = true;
+              if (typeof showToast === "function") showToast("🛡️ Vault PIN saved!");
+            }
+            openVaultModal();
+          };
+          actionModalBox.querySelectorAll("[data-del-vault]").forEach(btn => {
+            btn.onclick = () => {
+              saveVault(loadVault().filter(x => x.id !== btn.dataset.delVault));
+              openVaultModal();
+            };
+          });
+        }
+
+        const vaultBtn = document.getElementById("openVaultFolderBtn");
+        if (vaultBtn) vaultBtn.addEventListener("click", openVaultModal);
+
+        // Quick Event Scheduler pre-filled from Chat-to-Event
+        window.chateamsOpenQuickEventModal = function(prefillTitle, prefillTag) {
+          const today = (typeof getTodayIso === "function") ? getTodayIso() : new Date().toISOString().slice(0, 10);
+          actionModalBox.innerHTML = `
+            <div class="editorial-title" style="font-size:19px;font-weight:800;margin-bottom:8px;">📅 Schedule Event from Chat</div>
+            <input id="qeTitleInp" type="text" value="${esc(prefillTitle || "")}" placeholder="Event title" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--ink);font-size:14px;margin-bottom:8px;" />
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input id="qeDateInp" type="date" value="${today}" style="flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--ink);" />
+              <input id="qeTimeInp" type="time" value="10:00" style="width:120px;padding:10px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--ink);" />
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button class="chip-btn" id="cancelModBtn" type="button">Cancel</button>
+              <button class="chip-btn active" id="qeSaveBtn" type="button">Save Event & Alarm</button>
+            </div>
+          `;
+          actionModal.classList.add("open");
+          document.getElementById("cancelModBtn").onclick = () => actionModal.classList.remove("open");
+          document.getElementById("qeSaveBtn").onclick = () => {
+            const title = (document.getElementById("qeTitleInp").value || "").trim();
+            if (!title) return;
+            const date = document.getElementById("qeDateInp").value || today;
+            const time = document.getElementById("qeTimeInp").value || "10:00";
+            const ev = { id: "cev_" + Date.now(), date, title, time, kind: "schedule", tagged: prefillTag || "", note: "Created from chat", done: false };
+            state.calendarEvents = state.calendarEvents || [];
+            state.calendarEvents.unshift(ev);
+            if (typeof persistAll === "function") persistAll();
+            if (typeof scheduleAlarmNotification === "function") scheduleAlarmNotification(ev);
+            if (typeof renderActiveNowAndHomeBanners === "function") renderActiveNowAndHomeBanners();
+            actionModal.classList.remove("open");
+            if (typeof showToast === "function") showToast("📅 Event scheduled with alarm ✓");
+          };
+        };
+
+        // Handle new plusDrawer tools: Share File, Split Bill, Voice-to-Text, Screen Share
+        const plusDrawerEl = document.getElementById("plusDrawer");
+        const anyFileInp = document.getElementById("shareAnyFileInput");
+
+        function formatBytes(b) {
+          if (b < 1024) return b + " B";
+          if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+          return (b / 1048576).toFixed(2) + " MB";
+        }
+
+        if (anyFileInp) {
+          anyFileInp.addEventListener("change", () => {
+            const file = anyFileInp.files && anyFileInp.files[0];
+            if (!file) return;
+            const c = (typeof getChat === "function") ? getChat() : null;
+            if (!c) return;
+            const progWrap = document.getElementById("fileUploadProgWrap");
+            const progBar = document.getElementById("fileUploadProgBar");
+            const progTxt = document.getElementById("fileUploadProgText");
+            if (progWrap) { progWrap.style.display = "flex"; progTxt.textContent = "Uploading " + file.name + "..."; progBar.style.width = "20%"; }
+            const reader = new FileReader();
+            reader.onprogress = (ev) => {
+              if (ev.lengthComputable && progBar) progBar.style.width = Math.min(95, Math.round((ev.loaded / ev.total) * 100)) + "%";
+            };
+            reader.onload = () => {
+              if (progBar) progBar.style.width = "100%";
+              setTimeout(() => { if (progWrap) progWrap.style.display = "none"; }, 400);
+              const mid = "f_" + Date.now();
+              const isSmall = file.size <= 450 * 1024;
+              const fileObj = { name: file.name, size: file.size, sizeLabel: formatBytes(file.size), mime: file.type || "application/octet-stream", url: isSmall ? reader.result : URL.createObjectURL(file) };
+              c.messages.push({ id: mid, dir: "out", text: "", fileAttachment: fileObj, status: "Sent", reactions: [] });
+              c.time = "Now";
+              if (typeof persistAll === "function") persistAll();
+              if (typeof renderMessages === "function") renderMessages();
+              if (typeof renderSidebar === "function") renderSidebar();
+              if (typeof sendFirestoreMessage === "function") {
+                sendFirestoreMessage(c, mid, { text: "📎 File: " + file.name + " (" + fileObj.sizeLabel + ")", fileAttachment: isSmall ? fileObj : { name: file.name, sizeLabel: fileObj.sizeLabel } });
+              }
+              if (typeof showToast === "function") showToast("📎 File shared: " + file.name);
+              anyFileInp.value = "";
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        function openSplitBillModal() {
+          const c = (typeof getChat === "function") ? getChat() : null;
+          if (!c) return;
+          const defaultNames = c.isGroup ? "You, Member 1, Member 2" : ("You, " + (c.name || "Friend"));
+          actionModalBox.innerHTML = `
+            <div class="editorial-title" style="font-size:19px;font-weight:800;margin-bottom:8px;">💸 Quick Bill Split</div>
+            <input id="sbTitleInp" type="text" placeholder="What is it for? (e.g., Dinner, Trip, Tickets)" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--ink);font-size:14px;margin-bottom:8px;" />
+            <input id="sbTotalInp" type="number" inputmode="decimal" placeholder="Total Amount in ₹ (e.g., 1200)" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--ink);font-size:14px;margin-bottom:8px;" />
+            <input id="sbMembersInp" type="text" value="${esc(defaultNames)}" placeholder="Names separated by comma" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--ink);font-size:13.5px;margin-bottom:12px;" />
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button class="chip-btn" id="cancelModBtn" type="button">Cancel</button>
+              <button class="chip-btn active" id="sbSendBtn" type="button">Send Split Card</button>
+            </div>
+          `;
+          actionModal.classList.add("open");
+          document.getElementById("cancelModBtn").onclick = () => actionModal.classList.remove("open");
+          document.getElementById("sbSendBtn").onclick = () => {
+            const title = (document.getElementById("sbTitleInp").value || "Group Expense").trim();
+            const total = Number(document.getElementById("sbTotalInp").value || 0);
+            const names = (document.getElementById("sbMembersInp").value || "").split(",").map(s => s.trim()).filter(Boolean);
+            if (total <= 0 || !names.length) { if (typeof showToast === "function") showToast("Enter valid amount & names"); return; }
+            const billSplit = { title, total, members: names.map((n, idx) => ({ name: n, paid: idx === 0 })) };
+            const mid = "bill_" + Date.now();
+            c.messages.push({ id: mid, dir: "out", text: "", billSplit, status: "Sent", reactions: [] });
+            c.time = "Now";
+            if (typeof persistAll === "function") persistAll();
+            if (typeof renderMessages === "function") renderMessages();
+            if (typeof renderSidebar === "function") renderSidebar();
+            if (typeof sendFirestoreMessage === "function") sendFirestoreMessage(c, mid, { text: "💸 Split Bill: " + title + " (₹" + total + ")", billSplit });
+            actionModal.classList.remove("open");
+          };
+        }
+
+        function startVoiceToText() {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            if (typeof showToast === "function") showToast("Voice-to-Text not supported on this WebView");
+            return;
+          }
+          actionModalBox.innerHTML = `
+            <div class="editorial-title" style="font-size:19px;font-weight:800;margin-bottom:6px;">🎙️ Voice-to-Text Dictation</div>
+            <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:10px;">Choose language and speak — text goes straight into your chat box!</div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <button class="chip-btn active" id="vttTaBtn" type="button" style="flex:1;">தமிழ் (Tamil)</button>
+              <button class="chip-btn" id="vttEnBtn" type="button" style="flex:1;">English (IN)</button>
+            </div>
+            <div id="vttLiveOut" style="min-height:60px;padding:10px;border-radius:12px;background:var(--bg-soft);font-size:14px;margin-bottom:12px;">Tap a language above to start speaking...</div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button class="chip-btn" id="cancelModBtn" type="button">Close</button>
+              <button class="chip-btn active" id="vttInsertBtn" type="button">Insert into Chat</button>
+            </div>
+          `;
+          actionModal.classList.add("open");
+          let rec = null;
+          let finalTranscript = "";
+          function listen(lang) {
+            try { if (rec) rec.stop(); } catch (e) {}
+            rec = new SR();
+            rec.lang = lang;
+            rec.interimResults = true;
+            rec.continuous = false;
+            document.getElementById("vttLiveOut").textContent = "🎙️ Listening (" + lang + ")...";
+            rec.onresult = (ev) => {
+              let t = "";
+              for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+              finalTranscript = t;
+              document.getElementById("vttLiveOut").textContent = t;
+            };
+            rec.onerror = () => { document.getElementById("vttLiveOut").textContent = "Could not hear clearly. Tap language to retry."; };
+            rec.start();
+          }
+          document.getElementById("vttTaBtn").onclick = () => listen("ta-IN");
+          document.getElementById("vttEnBtn").onclick = () => listen("en-IN");
+          document.getElementById("cancelModBtn").onclick = () => { try { if (rec) rec.stop(); } catch (e) {} actionModal.classList.remove("open"); };
+          document.getElementById("vttInsertBtn").onclick = () => {
+            try { if (rec) rec.stop(); } catch (e) {}
+            const inp = document.getElementById("msgInput");
+            if (inp && finalTranscript.trim()) {
+              inp.value = (inp.value ? inp.value + " " : "") + finalTranscript.trim();
+              inp.dispatchEvent(new Event("input", { bubbles: true }));
+              inp.focus();
+            }
+            actionModal.classList.remove("open");
+          };
+          listen("ta-IN");
+        }
+
+        if (plusDrawerEl) {
+          plusDrawerEl.addEventListener("click", (e) => {
+            const tile = e.target.closest("[data-act]");
+            if (!tile) return;
+            const act = tile.dataset.act;
+            if (act === "anyfile") {
+              plusDrawerEl.classList.remove("open");
+              if (anyFileInp) anyFileInp.click();
+            } else if (act === "splitbill") {
+              plusDrawerEl.classList.remove("open");
+              openSplitBillModal();
+            } else if (act === "voicetotext") {
+              plusDrawerEl.classList.remove("open");
+              startVoiceToText();
+            } else if (act === "screenshare") {
+              plusDrawerEl.classList.remove("open");
+              const vcBtn = document.getElementById("videoCallBtn");
+              if (vcBtn) vcBtn.click();
+              setTimeout(() => {
+                const ssBtn = document.getElementById("screenShareBtn");
+                if (ssBtn) ssBtn.click();
+              }, 900);
+            }
+          });
+        }
+
+        // Handle Paid toggle inside Bill Split cards
+        const ms = document.getElementById("messagesScroll");
+        if (ms) {
+          ms.addEventListener("click", (e) => {
+            const bRow = e.target.closest("[data-bill-m]");
+            if (!bRow) return;
+            const c = (typeof getChat === "function") ? getChat() : null;
+            const m = c && c.messages.find(x => x.id === bRow.dataset.billM);
+            const idx = Number(bRow.dataset.billI);
+            if (m && m.billSplit && m.billSplit.members && m.billSplit.members[idx]) {
+              m.billSplit.members[idx].paid = !m.billSplit.members[idx].paid;
+              if (typeof persistAll === "function") persistAll();
+              if (typeof renderMessages === "function") renderMessages();
+            }
+          });
+        }
+
+        // Handle "Reached Safely" Arrival Alert button inside Location Modal
+        actionModal.addEventListener("click", (e) => {
+          if (!e.target.closest("#sendArrivalSafeBtn")) return;
+          const c = (typeof getChat === "function") ? getChat() : null;
+          if (!c) return;
+          actionModal.classList.remove("open");
+          const sendSafe = (lat, lng) => {
+            const mid = "safe_" + Date.now();
+            const city = (state.myLocation && state.myLocation.city) || state.profile.locationName || "Destination";
+            const mapsUrl = (lat && lng) ? `https://maps.google.com/?q=${lat},${lng}` : "";
+            const locCard = { mode: "current", label: "🛡️ Reached Safely · " + city, lat, lng, mapsUrl };
+            c.messages.push({ id: mid, dir: "out", text: "🛡️ I've reached safely!", locationCard: locCard, status: "Sent", reactions: [] });
+            c.time = "Now";
+            if (typeof persistAll === "function") persistAll();
+            if (typeof renderMessages === "function") renderMessages();
+            if (typeof renderSidebar === "function") renderSidebar();
+            if (typeof sendFirestoreMessage === "function") sendFirestoreMessage(c, mid, { text: "🛡️ Reached safely at " + city, locationCard: locCard });
+            if (typeof showToast === "function") showToast("🛡️ Arrival Check-In sent!");
+          };
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              pos => sendSafe(pos.coords.latitude.toFixed(5), pos.coords.longitude.toFixed(5)),
+              () => sendSafe("", ""),
+              { timeout: 5000 }
+            );
+          } else {
+            sendSafe("", "");
+          }
+        });
+      })();
+    </script>
 </body>
 </html>

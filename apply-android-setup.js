@@ -22,6 +22,20 @@ if (EMBEDDED_ICONS['pwa/icon-192.png']) {
 console.log('Installed embedded CHATEAMS 3-People Editorial Line-Art Launcher Icon across all densities.');
 // === EMBEDDED_ICONS_END ===
 
+// 0. Ensure web assets (logos, welcome art, 101 avatars, 100+ stickers, wallpapers) and latest PWA icons are synced into www/
+if (fs.existsSync('assets')) {
+  fs.mkdirSync('www', { recursive: true });
+  fs.cpSync('assets', path.join('www', 'assets'), { recursive: true, force: true });
+  console.log('Synced assets/ directory into www/assets/ for Capacitor Android bundle.');
+}
+if (fs.existsSync('icons')) {
+  fs.mkdirSync(path.join('www', 'icons'), { recursive: true });
+  ['icon-192.png', 'icon-512.png'].forEach(f => {
+    const sp = path.join('icons', f);
+    if (fs.existsSync(sp)) fs.copyFileSync(sp, path.join('www', 'icons', f));
+  });
+}
+
 // 1. Copy all custom CHATEAMS monochrome launcher PNGs into mipmap-*
 ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'].forEach(d => {
   const srcD = path.join('icons', 'mipmap-' + d);
@@ -807,7 +821,13 @@ if (fs.existsSync(manifestPath)) {
     'android.permission.WAKE_LOCK',
     'android.permission.ACCESS_FINE_LOCATION',
     'android.permission.ACCESS_COARSE_LOCATION',
-    'android.permission.READ_EXTERNAL_STORAGE'
+    'android.permission.READ_EXTERNAL_STORAGE',
+    'android.permission.FOREGROUND_SERVICE',
+    'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION',
+    'android.permission.FOREGROUND_SERVICE_MICROPHONE',
+    'android.permission.FOREGROUND_SERVICE_CAMERA',
+    'android.permission.FOREGROUND_SERVICE_LOCATION',
+    'android.permission.USE_FULL_SCREEN_INTENT'
   ].forEach(p => {
     if (!xml.includes(p)) {
       const extra = p === 'android.permission.READ_EXTERNAL_STORAGE' ? ' android:maxSdkVersion="32"' : '';
