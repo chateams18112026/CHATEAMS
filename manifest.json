@@ -3,8 +3,8 @@
   "short_name": "CHATEAMS",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#FDFBF3",
+  "theme_color": "#F7C325",
   "icons": [
     {
       "src": "./icons/icon-192.png",
