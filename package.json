@@ -1,15 +1,12 @@
 {
-  "name": "chateams",
-  "version": "1.0.0",
-  "description": "CHATEAMS v1.0.0 \u2014 Clean Base (App Icon + Welcome Art Only, Live Location Tag, In-App Calendar, Pro Calling & Firestore Sync)",
-  "license": "MIT",
-  "dependencies": {
-    "@capacitor/core": "^6.0.0",
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/local-notifications": "^6.0.0",
-    "@capacitor/push-notifications": "^6.0.0"
+  "name": "chateams-functions",
+  "description": "CHATEAMS server-side scheduled message delivery and disappearing message cleanup",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
   },
-  "devDependencies": {
-    "@capacitor/cli": "^6.0.0"
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.1"
   }
 }

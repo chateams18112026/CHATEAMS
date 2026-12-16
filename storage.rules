@@ -1,0 +1,48 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+
+    function myEmailKey() {
+      return request.auth.token.email.lower().replace('[^a-z0-9]', '_');
+    }
+
+    function isChatMember(roomId) {
+      return roomId.matches('^' + myEmailKey() + '__.+')
+          || roomId.matches('.+__' + myEmailKey() + '$');
+    }
+
+    // Chat media (photos, videos, voice notes): strictly chat members; size & MIME validated on create/update; separate delete rule
+    match /chats/{roomId}/{allPaths=**} {
+      allow read: if isSignedIn() && isChatMember(roomId);
+      allow create, update: if isSignedIn()
+        && isChatMember(roomId)
+        && request.resource != null
+        && request.resource.size < 25 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/(jpeg|png|webp|gif)')
+          || request.resource.contentType.matches('video/(mp4|webm|quicktime)')
+          || request.resource.contentType.matches('audio/(webm|ogg|mp4|mpeg|wav)')
+        );
+      allow delete: if isSignedIn() && isChatMember(roomId);
+    }
+
+    // User private assets (note sketches, backups): strictly owner only; separate delete rule
+    match /users/{userKey}/{allPaths=**} {
+      allow read: if isSignedIn() && userKey == myEmailKey();
+      allow create, update: if isSignedIn()
+        && userKey == myEmailKey()
+        && request.resource != null
+        && request.resource.size < 10 * 1024 * 1024;
+      allow delete: if isSignedIn() && userKey == myEmailKey();
+    }
+
+    // Deny everything else by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

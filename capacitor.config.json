@@ -16,7 +16,14 @@
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_launcher",
-      "iconColor": "#0D0D0D"
+      "iconColor": "#FFD53D"
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
     }
   }
 }

@@ -74,25 +74,29 @@ fs.writeFileSync(path.join(anydpiDir, 'ic_launcher.xml'), adaptiveXml, 'utf8');
 fs.writeFileSync(path.join(anydpiDir, 'ic_launcher_round.xml'), adaptiveXml, 'utf8');
 console.log('Installed CHATEAMS Adaptive Launcher Icon for Android 8-15.');
 
-// 2. Copy permanent debug keystore & append signingConfig + Credential Manager dependencies to android/app/build.gradle
-if (fs.existsSync('chateams-debug.keystore')) {
-  fs.copyFileSync('chateams-debug.keystore', 'android/app/chateams-debug.keystore');
-  console.log('Copied permanent chateams-debug.keystore into android/app/.');
-}
-
+// 2. Configure release signingConfig via environment variables (GitHub Secrets) + Credential Manager dependencies
 const appBuildGradle = 'android/app/build.gradle';
 if (fs.existsSync(appBuildGradle)) {
   let gradle = fs.readFileSync(appBuildGradle, 'utf8');
-  if (!gradle.includes('chateams-debug.keystore')) {
+  if (!gradle.includes('CHATEAMS_KEYSTORE_FILE')) {
     gradle += `
 
 android {
     signingConfigs {
-        debug {
-            storeFile file('chateams-debug.keystore')
-            storePassword 'chateams1811'
-            keyAlias 'chateams'
-            keyPassword 'chateams1811'
+        release {
+            def ksFile = System.getenv("CHATEAMS_KEYSTORE_FILE")
+            if (ksFile != null && !ksFile.isEmpty()) {
+                storeFile file(ksFile)
+                storePassword System.getenv("CHATEAMS_STORE_PASSWORD")
+                keyAlias System.getenv("CHATEAMS_KEY_ALIAS")
+                keyPassword System.getenv("CHATEAMS_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
         }
     }
 }
@@ -110,7 +114,7 @@ dependencies {
 `;
   }
   fs.writeFileSync(appBuildGradle, gradle, 'utf8');
-  console.log('Updated android/app/build.gradle with permanent signingConfig + Credential Manager dependencies.');
+  console.log('Updated android/app/build.gradle with env-based release signingConfig + Credential Manager dependencies.');
 }
 
 // 3. Create official Capacitor Plugin: ChateamsAuthPlugin.java
@@ -130,7 +134,6 @@ import android.os.PowerManager;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.provider.Settings;
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import java.util.List;
 import androidx.annotation.NonNull;
@@ -140,6 +143,8 @@ import androidx.credentials.CredentialManagerCallback;
 import androidx.credentials.CustomCredential;
 import androidx.credentials.GetCredentialRequest;
 import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.ClearCredentialStateRequest;
+import androidx.credentials.exceptions.ClearCredentialException;
 import androidx.credentials.exceptions.GetCredentialException;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -276,6 +281,48 @@ public class ChateamsAuthPlugin extends Plugin {
   }
 
   @PluginMethod
+  public void signIn(final PluginCall call) {
+    signInWithGoogle(call);
+  }
+
+  @PluginMethod
+  public void signOut(final PluginCall call) {
+    final Activity activity = getActivity();
+    if (activity == null) {
+      JSObject ret = new JSObject();
+      ret.put("signedOut", true);
+      call.resolve(ret);
+      return;
+    }
+    activity.runOnUiThread(() -> {
+      try {
+        CredentialManager credentialManager = CredentialManager.create(activity);
+        ClearCredentialStateRequest clearReq = new ClearCredentialStateRequest();
+        credentialManager.clearCredentialStateAsync(
+          clearReq,
+          null,
+          authExecutor,
+          new CredentialManagerCallback<Void, ClearCredentialException>() {
+            @Override
+            public void onResult(Void result) {
+              JSObject ret = new JSObject();
+              ret.put("signedOut", true);
+              call.resolve(ret);
+            }
+
+            @Override
+            public void onError(@NonNull ClearCredentialException e) {
+              call.reject(e.getMessage() != null ? e.getMessage() : "Google Sign-Out failed", e.getType());
+            }
+          }
+        );
+      } catch (Exception ex) {
+        call.reject(ex.getMessage() != null ? ex.getMessage() : "Failed to clear credential state", "SIGNOUT_ERROR");
+      }
+    });
+  }
+
+  @PluginMethod
   public void createNewGoogleAccount(final PluginCall call) {
     final Activity activity = getActivity();
     if (activity == null) {
@@ -356,78 +403,6 @@ public class ChateamsAuthPlugin extends Plugin {
       } catch (Exception ignored) {}
       call.resolve();
     });
-  }
-
-  @PluginMethod
-  public void requestAppPermission(final PluginCall call) {
-    final String type = call.getString("type", "");
-    final Activity act = getActivity();
-    if (act == null) {
-      JSObject r = new JSObject();
-      r.put("granted", false);
-      call.resolve(r);
-      return;
-    }
-    String[] perms;
-    int reqCode;
-    switch (type) {
-      case "location":
-        perms = new String[]{ Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION };
-        reqCode = 301;
-        break;
-      case "notifications":
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-          perms = new String[]{ Manifest.permission.POST_NOTIFICATIONS };
-        } else {
-          JSObject r = new JSObject();
-          r.put("granted", true);
-          call.resolve(r);
-          return;
-        }
-        reqCode = 302;
-        break;
-      case "camera":
-        perms = new String[]{ Manifest.permission.CAMERA };
-        reqCode = 303;
-        break;
-      case "microphone":
-        perms = new String[]{ Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS };
-        reqCode = 304;
-        break;
-      case "media":
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-          perms = new String[]{ Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO };
-        } else {
-          perms = new String[]{ Manifest.permission.READ_EXTERNAL_STORAGE };
-        }
-        reqCode = 305;
-        break;
-      default:
-        JSObject r = new JSObject();
-        r.put("granted", true);
-        call.resolve(r);
-        return;
-    }
-    boolean allGranted = true;
-    for (String p : perms) {
-      if (ContextCompat.checkSelfPermission(act, p) != PackageManager.PERMISSION_GRANTED) {
-        allGranted = false;
-        break;
-      }
-    }
-    if (allGranted) {
-      JSObject r = new JSObject();
-      r.put("granted", true);
-      call.resolve(r);
-      return;
-    }
-    try {
-      ActivityCompat.requestPermissions(act, perms, reqCode);
-    } catch (Throwable ignored) {}
-    JSObject r = new JSObject();
-    r.put("granted", true);
-    r.put("requested", true);
-    call.resolve(r);
   }
 
   @PluginMethod
@@ -678,22 +653,7 @@ public class MainActivity extends BridgeActivity {
       if (nm != null) nm.createNotificationChannel(ch);
     }
 
-    // Permissions are requested smoothly via the first-launch wizard & feature triggers.
-  }
-
-  @Override
-  @SuppressWarnings("deprecation")
-  protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
-    super.onActivityResult(requestCode, resultCode, data);
-    if (requestCode == ChateamsAuthPlugin.REQ_GOOGLE_BACKUP_AUTH) {
-      ChateamsAuthPlugin.onBackupAuthActivityResult(resultCode, data);
-    }
-  }
-
-  @Override
-  public void onStart() {
-    super.onStart();
-
+    // Configure WebView, BridgeWebChromeClient, and Android back callback once in onCreate()
     if (getBridge() != null && getBridge().getWebView() != null) {
       WebSettings ws = getBridge().getWebView().getSettings();
       ws.setMediaPlaybackRequiresUserGesture(false);
@@ -768,6 +728,15 @@ public class MainActivity extends BridgeActivity {
   }
 
   @Override
+  @SuppressWarnings("deprecation")
+  protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (requestCode == ChateamsAuthPlugin.REQ_GOOGLE_BACKUP_AUTH) {
+      ChateamsAuthPlugin.onBackupAuthActivityResult(resultCode, data);
+    }
+  }
+
+  @Override
   public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     if (requestCode == 202 && pendingWebPermissionRequest != null) {
@@ -816,18 +785,8 @@ if (fs.existsSync(manifestPath)) {
     'android.permission.CAMERA',
     'android.permission.RECORD_AUDIO',
     'android.permission.MODIFY_AUDIO_SETTINGS',
-    'android.permission.READ_MEDIA_IMAGES',
-    'android.permission.READ_MEDIA_VIDEO',
     'android.permission.WAKE_LOCK',
-    'android.permission.ACCESS_FINE_LOCATION',
-    'android.permission.ACCESS_COARSE_LOCATION',
     'android.permission.READ_EXTERNAL_STORAGE',
-    'android.permission.FOREGROUND_SERVICE',
-    'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION',
-    'android.permission.FOREGROUND_SERVICE_MICROPHONE',
-    'android.permission.FOREGROUND_SERVICE_CAMERA',
-    'android.permission.FOREGROUND_SERVICE_LOCATION',
-    'android.permission.USE_FULL_SCREEN_INTENT'
   ].forEach(p => {
     if (!xml.includes(p)) {
       const extra = p === 'android.permission.READ_EXTERNAL_STORAGE' ? ' android:maxSdkVersion="32"' : '';
