@@ -1,18 +1,22 @@
 name: Build & Publish CHATEAMS Release APK + OTA
 
+
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
 
+
 permissions:
   contents: write
+
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+
 
       - name: Extract Latest CHATEAMS ZIP
         run: |
@@ -22,19 +26,23 @@ jobs:
             unzip -o -q "$ZIP_FILE" -x ".github/*"
           fi
 
+
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
+
 
       - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
+
       - name: Install dependencies & bundle pinned vendor assets
         run: |
           npm install
           npm run build
+
 
       - name: Prepare Capacitor www/ bundle
         run: |
@@ -51,12 +59,14 @@ jobs:
           test -f www/vendor/purify.min.js
           test -f www/vendor/firebase-app-compat.js
 
+
       - name: Sync Capacitor Android project & Native Auto-Updater
         run: |
           if [ ! -d "android" ]; then npx cap add android; fi
           node apply-android-setup.js
           if [ -f "scripts/apply-updater-setup.js" ]; then node scripts/apply-updater-setup.js; fi
           npx cap sync android
+
 
       - name: Configure google-services.json for FCM
         env:
@@ -69,6 +79,7 @@ jobs:
           else
             echo "google-services.json not set; continuing build."
           fi
+
 
       - name: Build APK (Signed Release if Keystore set, else Debug)
         env:
@@ -88,16 +99,19 @@ jobs:
             cp app/build/outputs/apk/debug/app-debug.apk ../apk-out/CHATEAMS-release.apk
           fi
 
+
       - name: Clean up sensitive build files
         if: always()
         run: rm -f android/app/release.keystore android/app/google-services.json
 
+
       - name: Read Version Metadata
         id: meta
         run: |
-          VER=$(node -e "const v = require('./version.json'); console.log(v.version || '4.4.0');")
+          VER=$(node -e "const fs=require('fs'); const v=fs.existsSync('./version.json')?JSON.parse(fs.readFileSync('./version.json','utf8')):{}; console.log(v.version||'4.4.0');")
           echo "version=$VER" >> $GITHUB_OUTPUT
           echo "tag=v$VER" >> $GITHUB_OUTPUT
+
 
       - name: Publish GitHub Release for In-App Auto-Updater
         env:
@@ -114,14 +128,28 @@ jobs:
               --latest
           fi
 
+
+      - name: Check Firebase Hosting Secret
+        id: check_fb
+        env:
+          FB_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$FB_SA" ]; then
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "enabled=false" >> $GITHUB_OUTPUT
+          fi
+
+
       - name: Deploy Live OTA Web Bundle to Firebase Hosting (Optional)
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        if: steps.check_fb.outputs.enabled == 'true'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: chateams1811
           channelId: live
+
 
       - uses: actions/upload-artifact@v7
         with:
