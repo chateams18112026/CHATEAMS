@@ -1,44 +1,47 @@
-name: Build CHATEAMS Release APK
+name: Build & Publish CHATEAMS Release APK + OTA
+
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Extract CHATEAMS ZIP (if uploaded as ZIP)
+
+      - name: Extract Latest CHATEAMS ZIP
         run: |
-          if [ -f "CHATEAMS_v2_fixed.zip" ]; then
-              ZIP_FILE="CHATEAMS_v2_fixed.zip"
-            elif [ -f "CHATEAMS_new_icon_final.zip" ]; then
-              ZIP_FILE="CHATEAMS_new_icon_final.zip"
-            elif [ -f "CHATEAMS_v1_3_Realtime_Fixed.zip" ]; then
-              ZIP_FILE="CHATEAMS_v1_3_Realtime_Fixed.zip"
-            else
-              ZIP_FILE=$(ls -t CHATEAMS*.zip 2>/dev/null | head -n 1)
-            fi
+          ZIP_FILE=$(ls -v CHATEAMS*.zip 2>/dev/null | tail -n 1)
           if [ -n "$ZIP_FILE" ]; then
-            echo "Extracting $ZIP_FILE..."
-            unzip -o "$ZIP_FILE"
+            echo "Extracting latest ZIP: $ZIP_FILE..."
+            unzip -o -q "$ZIP_FILE" -x ".github/*"
           fi
+
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
+
       - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
+
       - name: Install dependencies & bundle pinned vendor assets
         run: |
           npm install
           npm run build
+
       - name: Prepare Capacitor www/ bundle
         run: |
           rm -rf www
           mkdir -p www/icons www/vendor
           cp index.html manifest.json sw.js www/
+          [ -f version.json ] && cp version.json www/ || true
           cp -r vendor/* www/vendor/
           [ -d assets ] && cp -r assets www/ || true
           [ -f icons/icon-192.png ] && cp icons/icon-192.png www/icons/ || true
@@ -47,11 +50,14 @@ jobs:
           test -f www/vendor/lucide.min.js
           test -f www/vendor/purify.min.js
           test -f www/vendor/firebase-app-compat.js
-      - name: Sync Capacitor Android project
+
+      - name: Sync Capacitor Android project & Native Auto-Updater
         run: |
           if [ ! -d "android" ]; then npx cap add android; fi
           node apply-android-setup.js
+          if [ -f "scripts/apply-updater-setup.js" ]; then node scripts/apply-updater-setup.js; fi
           npx cap sync android
+
       - name: Configure google-services.json for FCM
         env:
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
@@ -61,8 +67,9 @@ jobs:
           elif [ -f "google-services.json" ]; then
             cp google-services.json android/app/google-services.json
           else
-            echo "::warning::google-services.json not found; building without FCM push."
+            echo "google-services.json not set; continuing build."
           fi
+
       - name: Build APK (Signed Release if Keystore set, else Debug)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -78,11 +85,44 @@ jobs:
             cp app/build/outputs/apk/release/app-release.apk ../apk-out/CHATEAMS-release.apk
           else
             cd android && chmod +x gradlew && ./gradlew assembleDebug
-            cp app/build/outputs/apk/debug/app-debug.apk ../apk-out/CHATEAMS-debug.apk
+            cp app/build/outputs/apk/debug/app-debug.apk ../apk-out/CHATEAMS-release.apk
           fi
+
       - name: Clean up sensitive build files
         if: always()
         run: rm -f android/app/release.keystore android/app/google-services.json
+
+      - name: Read Version Metadata
+        id: meta
+        run: |
+          VER=$(node -e "const v = require('./version.json'); console.log(v.version || '4.4.0');")
+          echo "version=$VER" >> $GITHUB_OUTPUT
+          echo "tag=v$VER" >> $GITHUB_OUTPUT
+
+      - name: Publish GitHub Release for In-App Auto-Updater
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          VER="${{ steps.meta.outputs.version }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" apk-out/CHATEAMS-release.apk version.json --clobber
+          else
+            gh release create "$TAG" apk-out/CHATEAMS-release.apk version.json \
+              --title "CHATEAMS $TAG" \
+              --notes "Automatic CHATEAMS $TAG release (In-App Auto-Updater compatible)." \
+              --latest
+          fi
+
+      - name: Deploy Live OTA Web Bundle to Firebase Hosting (Optional)
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: chateams1811
+          channelId: live
+
       - uses: actions/upload-artifact@v7
         with:
           name: CHATEAMS-APK
